@@ -17,26 +17,13 @@
       --aurora-magenta: #FF006E;
       --aurora-cyan: #00F0FF;
       --aurora-blue: #3B82F6;
-      --aurora-orchid: #A855F7;
 
       --text-primary: #F8FAFC;
-      --text-secondary: rgba(236, 242, 255, 0.85);
-      --text-muted: rgba(203, 213, 235, 0.65);
+      --text-secondary: rgba(236, 242, 255, 0.86);
+      --text-muted: rgba(203, 213, 235, 0.66);
 
-      --blur-header: 14px;
-      --blur-card: 12px;
-      --blur-menu: 14px;
-
-      --spring: cubic-bezier(0.22, 1.3, 0.36, 1);
-      --spring-soft: cubic-bezier(0.2, 1.15, 0.34, 1);
+      --spring: cubic-bezier(0.22, 1.28, 0.36, 1);
       --glide: cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    /* Chế độ tối ưu tự động cho máy yếu: giữ nguyên vẻ trong suốt lộng lẫy nhưng bỏ blur nặng ở thẻ lớn để đạt 60fps */
-    html.fluent-lite {
-      --blur-header: 8px;
-      --blur-card: 0px;
-      --blur-menu: 8px;
     }
 
     *,
@@ -62,6 +49,7 @@
       -webkit-font-smoothing: antialiased;
       user-select: none;
       -webkit-user-select: none;
+      touch-action: manipulation;
     }
 
     a,
@@ -72,7 +60,7 @@
     }
 
     /* =====================================================================
-       1. TRƯỜNG ÁNH SÁNG CỰC QUANG PHÍA SAU KÍNH (CONTAIN: STRICT — ZERO LAG)
+       1. NỀN CỰC QUANG TĨNH ĐA LỚP + 2 LUỒNG SÁNG NHẸ (0% LAG KHI CUỘN)
        ===================================================================== */
     .aurora-stage {
       position: fixed;
@@ -81,151 +69,126 @@
       overflow: hidden;
       pointer-events: none;
       contain: strict;
+      transform: translateZ(0);
       background:
-        radial-gradient(115% 80% at 12% 8%, rgba(93, 52, 208, 0.58) 0%, transparent 56%),
-        radial-gradient(100% 75% at 88% 16%, rgba(255, 0, 110, 0.46) 0%, transparent 54%),
-        radial-gradient(110% 85% at 50% 94%, rgba(0, 240, 255, 0.34) 0%, transparent 58%),
-        linear-gradient(155deg, #04010E 0%, #14073D 48%, #070316 100%);
+        radial-gradient(95% 65% at 12% 6%, rgba(109, 40, 217, 0.64) 0%, transparent 56%),
+        radial-gradient(85% 60% at 88% 14%, rgba(255, 0, 110, 0.48) 0%, transparent 54%),
+        radial-gradient(95% 70% at 50% 96%, rgba(0, 240, 255, 0.34) 0%, transparent 58%),
+        radial-gradient(60% 45% at 74% 58%, rgba(59, 130, 246, 0.24) 0%, transparent 62%),
+        linear-gradient(155deg, #04010E 0%, #150742 48%, #070316 100%);
     }
 
-    .aurora-orb {
-      position: absolute;
-      border-radius: 50%;
-      will-change: transform;
-      transform: translate3d(0, 0, 0);
+    /* Chỉ chạy chuyển động nền cực quang trên PC mạnh (pointer: fine), điện thoại giữ nền tĩnh siêu mượt */
+    .aurora-glow {
+      display: none;
     }
 
-    .aurora-orb--violet {
-      width: min(80vw, 820px);
-      height: min(80vw, 820px);
-      top: -22%;
-      left: -15%;
-      background: radial-gradient(circle, rgba(139, 92, 246, 0.56) 0%, rgba(93, 52, 208, 0.22) 45%, transparent 70%);
-      animation: orbFloatOne 20s ease-in-out infinite alternate;
+    @media (hover: hover) and (pointer: fine) {
+      .aurora-glow {
+        display: block;
+        position: absolute;
+        border-radius: 50%;
+        pointer-events: none;
+        will-change: transform;
+      }
+
+      .aurora-glow--1 {
+        width: 540px;
+        height: 540px;
+        top: -140px;
+        left: -120px;
+        background: radial-gradient(circle, rgba(139, 92, 246, 0.42) 0%, transparent 68%);
+        animation: glowFloatA 16s ease-in-out infinite alternate;
+      }
+
+      .aurora-glow--2 {
+        width: 480px;
+        height: 480px;
+        bottom: -140px;
+        right: -100px;
+        background: radial-gradient(circle, rgba(0, 240, 255, 0.3) 0%, transparent 68%);
+        animation: glowFloatB 18s ease-in-out infinite alternate;
+      }
+
+      html.fluent-lite .aurora-glow {
+        display: none;
+      }
     }
 
-    .aurora-orb--magenta {
-      width: min(70vw, 700px);
-      height: min(70vw, 700px);
-      top: 12%;
-      right: -18%;
-      background: radial-gradient(circle, rgba(255, 0, 110, 0.5) 0%, rgba(236, 72, 153, 0.18) 45%, transparent 70%);
-      animation: orbFloatTwo 24s ease-in-out infinite alternate;
+    @keyframes glowFloatA {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(5vw, 4vh, 0); }
     }
 
-    .aurora-orb--cyan {
-      width: min(74vw, 760px);
-      height: min(74vw, 760px);
-      bottom: -24%;
-      left: 20%;
-      background: radial-gradient(circle, rgba(0, 240, 255, 0.42) 0%, rgba(59, 130, 246, 0.16) 46%, transparent 70%);
-      animation: orbFloatThree 22s ease-in-out infinite alternate;
-    }
-
-    html.fluent-lite .aurora-orb {
-      animation: none;
-    }
-
-    @keyframes orbFloatOne {
-      0% { transform: translate3d(0, 0, 0) scale(1); }
-      100% { transform: translate3d(5vw, 4vh, 0) scale(1.08); }
-    }
-
-    @keyframes orbFloatTwo {
-      0% { transform: translate3d(0, 0, 0) scale(1.04); }
-      100% { transform: translate3d(-5vw, 6vh, 0) scale(0.96); }
-    }
-
-    @keyframes orbFloatThree {
-      0% { transform: translate3d(0, 0, 0) scale(0.97); }
-      100% { transform: translate3d(4vw, -5vh, 0) scale(1.07); }
+    @keyframes glowFloatB {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-5vw, -4vh, 0); }
     }
 
     /* =====================================================================
-       2. FLUENT LIQUID GLASS UI — VIỀN LĂNG KÍNH BORDER-BOX (KHÔNG MASK NẶNG)
+       2. FLUENT CRYSTAL GLASS UI — TRONG SUỐT PHA LÊ KHÔNG CẦN BLUR NẶNG
        ===================================================================== */
-    .fluent-glass {
+    .fluent-crystal {
       position: relative;
       overflow: hidden;
       border: 1.25px solid transparent;
       background:
-        /* Lớp ánh sáng thủy tinh trong suốt bên trong */
+        /* Ánh sáng kính trong suốt xuyên màu Aurora phía sau */
         linear-gradient(
           148deg,
-          rgba(255, 255, 255, 0.2) 0%,
-          rgba(255, 255, 255, 0.05) 36%,
-          rgba(0, 240, 255, 0.06) 72%,
-          rgba(255, 255, 255, 0.12) 100%
+          rgba(255, 255, 255, 0.22) 0%,
+          rgba(255, 255, 255, 0.06) 34%,
+          rgba(0, 240, 255, 0.06) 68%,
+          rgba(255, 255, 255, 0.14) 100%
         ) padding-box,
-        linear-gradient(rgba(12, 6, 36, 0.24), rgba(12, 6, 36, 0.24)) padding-box,
-        /* Viền khúc xạ lăng kính Fluent Acrylic quanh cạnh */
+        linear-gradient(rgba(16, 8, 46, 0.34), rgba(10, 5, 30, 0.4)) padding-box,
+        /* Viền lăng kính Fluent Acrylic */
         linear-gradient(
           132deg,
-          rgba(255, 255, 255, 0.72) 0%,
-          rgba(0, 240, 255, 0.5) 28%,
-          rgba(255, 255, 255, 0.12) 54%,
-          rgba(255, 0, 110, 0.5) 82%,
-          rgba(255, 255, 255, 0.52) 100%
+          rgba(255, 255, 255, 0.78) 0%,
+          rgba(0, 240, 255, 0.52) 28%,
+          rgba(255, 255, 255, 0.14) 54%,
+          rgba(255, 0, 110, 0.52) 82%,
+          rgba(255, 255, 255, 0.56) 100%
         ) border-box;
       box-shadow:
-        0 18px 46px rgba(2, 1, 12, 0.38),
-        inset 0 1px 0 rgba(255, 255, 255, 0.42),
-        inset 0 16px 30px -22px rgba(255, 255, 255, 0.36);
+        0 10px 26px rgba(2, 1, 12, 0.34),
+        inset 0 1px 0 rgba(255, 255, 255, 0.46),
+        inset 0 14px 24px -18px rgba(255, 255, 255, 0.32);
     }
 
-    /* Chỉ bật backdrop-filter khi var(--blur-card) > 0 */
-    @supports (backdrop-filter: blur(1px)) {
-      .fluent-glass--blur {
-        backdrop-filter: blur(var(--blur-card)) saturate(145%);
-        -webkit-backdrop-filter: blur(var(--blur-card)) saturate(145%);
-      }
-      html.fluent-lite .fluent-glass--blur {
-        backdrop-filter: none;
-        -webkit-backdrop-filter: none;
-        background:
-          linear-gradient(
-            148deg,
-            rgba(255, 255, 255, 0.17) 0%,
-            rgba(255, 255, 255, 0.04) 40%,
-            rgba(0, 240, 255, 0.05) 75%,
-            rgba(255, 255, 255, 0.11) 100%
-          ) padding-box,
-          linear-gradient(rgba(16, 8, 44, 0.52), rgba(12, 6, 34, 0.56)) padding-box,
-          linear-gradient(
-            132deg,
-            rgba(255, 255, 255, 0.72) 0%,
-            rgba(0, 240, 255, 0.5) 28%,
-            rgba(255, 255, 255, 0.12) 54%,
-            rgba(255, 0, 110, 0.5) 82%,
-            rgba(255, 255, 255, 0.52) 100%
-          ) border-box;
+    /* Chỉ bật backdrop-filter nhẹ trên máy tính cấu hình tốt */
+    @media (hover: hover) and (pointer: fine) {
+      html:not(.fluent-lite) .fluent-blur-desktop {
+        backdrop-filter: blur(10px) saturate(135%);
+        -webkit-backdrop-filter: blur(10px) saturate(135%);
       }
     }
 
-    /* Vệt sáng Fluent Sweep chạy bằng transform GPU thuần túy */
-    .fluent-sweep::after {
+    /* Ánh sáng lướt ngang pure CSS */
+    .glass-glint::after {
       content: "";
       position: absolute;
       top: -20%;
       left: 0;
-      width: 44%;
+      width: 42%;
       height: 140%;
       pointer-events: none;
       background: linear-gradient(
         105deg,
         transparent 0%,
-        rgba(255, 255, 255, 0.04) 34%,
-        rgba(255, 255, 255, 0.24) 50%,
-        rgba(255, 255, 255, 0.04) 66%,
+        rgba(255, 255, 255, 0.03) 34%,
+        rgba(255, 255, 255, 0.22) 50%,
+        rgba(255, 255, 255, 0.03) 66%,
         transparent 100%
       );
-      transform: translate3d(-170%, 0, 0) skewX(-18deg);
-      transition: transform 0.72s var(--glide);
+      transform: translate3d(-180%, 0, 0) skewX(-18deg);
+      transition: transform 0.68s var(--glide);
     }
 
     @media (hover: hover) {
-      .fluent-sweep:hover::after {
-        transform: translate3d(330%, 0, 0) skewX(-18deg);
+      .glass-glint:hover::after {
+        transform: translate3d(340%, 0, 0) skewX(-18deg);
       }
     }
 
@@ -236,7 +199,7 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      padding: max(12px, env(safe-area-inset-top)) clamp(12px, 4vw, 40px) 10px;
+      padding: max(10px, env(safe-area-inset-top)) clamp(12px, 4vw, 40px) 8px;
     }
 
     .header-bar {
@@ -248,14 +211,12 @@
       gap: 10px;
       padding: 8px 10px 8px 14px;
       border-radius: 999px;
-      backdrop-filter: blur(var(--blur-header)) saturate(145%);
-      -webkit-backdrop-filter: blur(var(--blur-header)) saturate(145%);
-      animation: navDropIn 0.72s var(--spring) both;
+      animation: navDropIn 0.55s var(--spring) both;
     }
 
     @keyframes navDropIn {
-      0% { opacity: 0; transform: translate3d(0, -20px, 0) scale(0.97); }
-      100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+      0% { opacity: 0; transform: translate3d(0, -16px, 0); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0); }
     }
 
     .brand {
@@ -273,10 +234,8 @@
       border-radius: 12px;
       display: grid;
       place-items: center;
-      background: linear-gradient(135deg, rgba(0, 240, 255, 0.76), rgba(93, 52, 208, 0.84), rgba(255, 0, 110, 0.8));
-      box-shadow:
-        inset 0 1.5px 0 rgba(255, 255, 255, 0.62),
-        0 0 20px rgba(0, 240, 255, 0.42);
+      background: linear-gradient(135deg, rgba(0, 240, 255, 0.78), rgba(93, 52, 208, 0.85), rgba(255, 0, 110, 0.82));
+      box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.62);
     }
 
     .brand-name {
@@ -308,31 +267,27 @@
       white-space: nowrap;
       position: relative;
       overflow: hidden;
-      transition: transform 0.34s var(--spring);
+      transition: transform 0.26s var(--spring);
     }
 
     .zalo-pill--one {
-      background: linear-gradient(135deg, rgba(0, 240, 255, 0.34), rgba(59, 130, 246, 0.44));
-      box-shadow:
-        inset 0 1.5px 0 rgba(255, 255, 255, 0.58),
-        0 6px 18px rgba(0, 240, 255, 0.24);
+      background: linear-gradient(135deg, rgba(0, 240, 255, 0.34), rgba(59, 130, 246, 0.46));
+      box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.56);
     }
 
     .zalo-pill--two {
       background: linear-gradient(135deg, rgba(255, 0, 110, 0.36), rgba(168, 85, 247, 0.46));
-      box-shadow:
-        inset 0 1.5px 0 rgba(255, 255, 255, 0.58),
-        0 6px 18px rgba(255, 0, 110, 0.24);
+      box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.56);
     }
 
     @media (hover: hover) {
       .zalo-pill:hover {
-        transform: translate3d(0, -2px, 0) scale(1.04);
+        transform: translate3d(0, -2px, 0) scale(1.03);
       }
     }
 
     .zalo-pill:active {
-      transform: scale(0.94);
+      transform: scale(0.95);
     }
 
     .zalo-icon {
@@ -342,7 +297,7 @@
     }
 
     /* =====================================================================
-       4. HERO — OVERSIZED AURORA DISPLAY + PARALLAX CỤC BỘ
+       4. HERO — OVERSIZED AURORA DISPLAY (KHÔNG TEXT-SHADOW NẶNG TRÊN CHỮ LỚN)
        ===================================================================== */
     .container {
       width: 100%;
@@ -353,27 +308,22 @@
 
     .hero {
       position: relative;
-      padding: clamp(28px, 5vw, 66px) 0 clamp(20px, 3.5vw, 38px);
-    }
-
-    .hero-parallax {
-      transform: translate3d(0, 0, 0);
-      will-change: transform;
+      padding: clamp(24px, 5vw, 62px) 0 clamp(18px, 3.2vw, 34px);
     }
 
     .hero-stagger {
       opacity: 0;
-      transform: translate3d(0, 22px, 0) scale(0.98);
-      animation: heroGlideUp 0.74s var(--spring-soft) forwards;
+      transform: translate3d(0, 18px, 0);
+      animation: heroGlideUp 0.58s var(--spring) forwards;
     }
 
-    .hero-stagger--1 { animation-delay: 0.05s; }
-    .hero-stagger--2 { animation-delay: 0.13s; }
-    .hero-stagger--3 { animation-delay: 0.21s; }
+    .hero-stagger--1 { animation-delay: 0.04s; }
+    .hero-stagger--2 { animation-delay: 0.1s; }
+    .hero-stagger--3 { animation-delay: 0.16s; }
 
     @keyframes heroGlideUp {
-      0% { opacity: 0; transform: translate3d(0, 22px, 0) scale(0.975); }
-      100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+      0% { opacity: 0; transform: translate3d(0, 18px, 0); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0); }
     }
 
     .hero-eyebrow {
@@ -385,7 +335,7 @@
       font-size: 0.875rem;
       font-weight: 600;
       color: #F8FAFC;
-      margin-bottom: clamp(16px, 3vw, 22px);
+      margin-bottom: clamp(14px, 3vw, 20px);
     }
 
     .hero-pulse {
@@ -393,26 +343,25 @@
       height: 9px;
       border-radius: 50%;
       background: var(--aurora-cyan);
-      box-shadow: 0 0 14px var(--aurora-cyan);
+      box-shadow: 0 0 10px var(--aurora-cyan);
       animation: pulseOrb 2.4s ease-in-out infinite;
     }
 
     @keyframes pulseOrb {
       0%, 100% { transform: scale(1); opacity: 0.85; }
-      50% { transform: scale(1.42); opacity: 1; }
+      50% { transform: scale(1.38); opacity: 1; }
     }
 
     .hero-title {
       font-size: clamp(2.85rem, 13.5vw, 9.4rem);
       font-weight: 900;
-      line-height: 0.93;
+      line-height: 0.94;
       letter-spacing: -0.048em;
-      background: linear-gradient(115deg, #FFFFFF 10%, #E0E7FF 38%, #00F0FF 70%, #FF4DA6 100%);
+      background: linear-gradient(115deg, #FFFFFF 12%, #E0E7FF 40%, #00F0FF 72%, #FF4DA6 100%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
-      text-shadow: 0 0 36px rgba(93, 52, 208, 0.34);
-      margin-bottom: clamp(16px, 3vw, 22px);
+      margin-bottom: clamp(14px, 3vw, 20px);
       word-break: break-word;
     }
 
@@ -422,64 +371,61 @@
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
-      text-shadow: 0 0 28px rgba(0, 240, 255, 0.42);
     }
 
     .hero-lead {
       max-width: 640px;
-      font-size: clamp(1rem, 2vw, 1.18rem);
+      font-size: clamp(1rem, 2vw, 1.16rem);
       color: var(--text-secondary);
-      line-height: 1.64;
+      line-height: 1.62;
     }
 
     /* =====================================================================
-       5. HAI THẺ KÍNH FLUENT CHỌN Ở TRÊN: MỞ THANH CHỌN NHIỆM VỤ & MUA ACC
+       5. HAI THẺ FLUENT CHỌN Ở TRÊN: MỞ THANH CHỌN NHIỆM VỤ & MUA ACC
        ===================================================================== */
     .mode-section {
-      padding: clamp(12px, 3vw, 22px) 0 clamp(26px, 5vw, 48px);
+      padding: clamp(10px, 2.5vw, 18px) 0 clamp(24px, 4.5vw, 44px);
     }
 
     .mode-switcher-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
-      gap: clamp(14px, 2.2vw, 22px);
-      margin-bottom: clamp(22px, 4vw, 32px);
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+      gap: clamp(14px, 2.2vw, 20px);
+      margin-bottom: clamp(20px, 3.5vw, 28px);
     }
 
     .mode-card {
       text-align: left;
       width: 100%;
       cursor: pointer;
-      padding: clamp(22px, 3.2vw, 30px);
-      border-radius: 30px;
+      padding: clamp(20px, 3vw, 28px);
+      border-radius: 28px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 18px;
-      transition: transform 0.4s var(--spring);
+      gap: 16px;
+      transition: transform 0.28s var(--spring);
     }
 
     .mode-card.is-active {
-      border: 1.5px solid transparent;
       background:
         linear-gradient(
           145deg,
-          rgba(255, 255, 255, 0.24) 0%,
-          rgba(0, 240, 255, 0.1) 46%,
+          rgba(255, 255, 255, 0.26) 0%,
+          rgba(0, 240, 255, 0.11) 46%,
           rgba(255, 0, 110, 0.14) 100%
         ) padding-box,
-        linear-gradient(rgba(28, 14, 70, 0.36), rgba(28, 14, 70, 0.36)) padding-box,
-        linear-gradient(132deg, rgba(0, 240, 255, 0.92), rgba(255, 255, 255, 0.65), rgba(255, 0, 110, 0.9)) border-box;
+        linear-gradient(rgba(30, 14, 76, 0.42), rgba(22, 10, 58, 0.44)) padding-box,
+        linear-gradient(132deg, rgba(0, 240, 255, 0.94), rgba(255, 255, 255, 0.72), rgba(255, 0, 110, 0.92)) border-box;
       box-shadow:
-        0 22px 54px rgba(93, 52, 208, 0.32),
-        0 0 28px rgba(0, 240, 255, 0.16),
+        0 14px 32px rgba(93, 52, 208, 0.28),
         inset 0 1.5px 0 rgba(255, 255, 255, 0.58),
-        inset 0 18px 34px -20px rgba(255, 255, 255, 0.34);
+        inset 0 16px 28px -18px rgba(255, 255, 255, 0.34);
     }
 
     @media (hover: hover) {
       .mode-card:hover {
-        transform: translate3d(0, -4px, 0) scale(1.01);
+        transform: translate3d(0, -3px, 0);
       }
     }
 
@@ -496,7 +442,7 @@
     }
 
     .mode-badge {
-      padding: 7px 14px;
+      padding: 6px 13px;
       border-radius: 999px;
       font-size: 0.78rem;
       font-weight: 700;
@@ -511,7 +457,7 @@
     }
 
     .mode-title {
-      font-size: clamp(1.38rem, 2.8vw, 1.82rem);
+      font-size: clamp(1.34rem, 2.8vw, 1.78rem);
       font-weight: 800;
       letter-spacing: -0.03em;
       margin-bottom: 6px;
@@ -530,44 +476,43 @@
       font-size: 0.92rem;
       font-weight: 700;
       color: var(--aurora-cyan);
-      text-shadow: 0 0 16px rgba(0, 240, 255, 0.36);
     }
 
     /* =====================================================================
-       6. STUDIO THANH TRỎ CHỌN DỊCH VỤ + KẾT QUẢ GIÁ & 2 ZALO
+       6. THANH TRỎ CHỌN DỊCH VỤ + KẾT QUẢ GIÁ & 2 ZALO
        ===================================================================== */
     .panel-view {
       display: none;
-      animation: fluentPanelEnter 0.45s var(--spring) both;
     }
 
     .panel-view.is-active {
       display: block;
+      animation: fluentPanelEnter 0.36s var(--spring) both;
     }
 
     @keyframes fluentPanelEnter {
-      0% { opacity: 0; transform: translate3d(0, 16px, 0) scale(0.98); }
-      100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+      0% { opacity: 0; transform: translate3d(0, 12px, 0); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0); }
     }
 
     .dropdown-studio {
-      padding: clamp(22px, 3.8vw, 36px);
-      border-radius: 32px;
+      padding: clamp(20px, 3.6vw, 34px);
+      border-radius: 30px;
     }
 
     .studio-header {
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .studio-title {
-      font-size: clamp(1.38rem, 2.8vw, 1.9rem);
+      font-size: clamp(1.34rem, 2.8vw, 1.85rem);
       font-weight: 800;
       letter-spacing: -0.025em;
       margin-bottom: 6px;
     }
 
     .studio-sub {
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       color: var(--text-secondary);
     }
 
@@ -583,36 +528,25 @@
       align-items: center;
       justify-content: space-between;
       gap: 14px;
-      padding: 18px 22px;
-      border-radius: 22px;
+      padding: 17px 20px;
+      border-radius: 20px;
       text-align: left;
       border: 1.25px solid transparent;
       background:
         linear-gradient(135deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.05)) padding-box,
-        linear-gradient(rgba(12, 6, 34, 0.36), rgba(12, 6, 34, 0.36)) padding-box,
-        linear-gradient(130deg, rgba(255, 255, 255, 0.56), rgba(0, 240, 255, 0.36), rgba(255, 0, 110, 0.36)) border-box;
-      box-shadow:
-        inset 0 1.5px 0 rgba(255, 255, 255, 0.44),
-        0 12px 30px rgba(2, 1, 10, 0.34);
+        linear-gradient(rgba(12, 6, 34, 0.42), rgba(12, 6, 34, 0.42)) padding-box,
+        linear-gradient(130deg, rgba(255, 255, 255, 0.58), rgba(0, 240, 255, 0.4), rgba(255, 0, 110, 0.4)) border-box;
+      box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.46);
       position: relative;
       overflow: hidden;
-      transition: transform 0.34s var(--spring);
+      transition: transform 0.26s var(--spring);
     }
 
     .service-dropdown.is-open .dropdown-trigger {
       background:
         linear-gradient(135deg, rgba(255, 255, 255, 0.24), rgba(0, 240, 255, 0.08)) padding-box,
-        linear-gradient(rgba(14, 7, 40, 0.44), rgba(14, 7, 40, 0.44)) padding-box,
-        linear-gradient(130deg, rgba(0, 240, 255, 0.88), rgba(255, 255, 255, 0.6), rgba(255, 0, 110, 0.78)) border-box;
-      box-shadow:
-        inset 0 1.5px 0 rgba(255, 255, 255, 0.6),
-        0 0 26px rgba(0, 240, 255, 0.24);
-    }
-
-    @media (hover: hover) {
-      .dropdown-trigger:hover {
-        transform: translate3d(0, -2px, 0);
-      }
+        linear-gradient(rgba(16, 8, 44, 0.48), rgba(16, 8, 44, 0.48)) padding-box,
+        linear-gradient(130deg, rgba(0, 240, 255, 0.9), rgba(255, 255, 255, 0.68), rgba(255, 0, 110, 0.82)) border-box;
     }
 
     .dropdown-trigger:active {
@@ -622,7 +556,7 @@
     .dropdown-trigger-main {
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: 2px;
       min-width: 0;
     }
 
@@ -633,7 +567,7 @@
     }
 
     .dropdown-value {
-      font-size: 1.04rem;
+      font-size: 1.02rem;
       font-weight: 700;
       color: #FFFFFF;
       white-space: nowrap;
@@ -646,30 +580,31 @@
       height: 22px;
       flex-shrink: 0;
       color: var(--aurora-cyan);
-      transition: transform 0.38s var(--spring);
+      transition: transform 0.32s var(--spring);
     }
 
     .service-dropdown.is-open .dropdown-chevron {
       transform: rotate(180deg);
     }
 
+    /* Menu trỏ xuống dùng grid-template-rows + opacity mượt trên mọi máy */
     .dropdown-menu-wrap {
       display: grid;
       grid-template-rows: 0fr;
       opacity: 0;
       margin-top: 0;
-      transform: translate3d(0, -8px, 0);
+      transform: translate3d(0, -6px, 0);
       transition:
-        grid-template-rows 0.38s var(--glide),
-        opacity 0.26s ease,
-        margin-top 0.34s var(--glide),
-        transform 0.38s var(--spring);
+        grid-template-rows 0.32s var(--glide),
+        opacity 0.22s ease,
+        margin-top 0.28s var(--glide),
+        transform 0.32s var(--spring);
     }
 
     .service-dropdown.is-open .dropdown-menu-wrap {
       grid-template-rows: 1fr;
       opacity: 1;
-      margin-top: 12px;
+      margin-top: 10px;
       transform: translate3d(0, 0, 0);
     }
 
@@ -681,18 +616,15 @@
       max-height: 360px;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
-      padding: 10px;
-      border-radius: 24px;
+      overscroll-behavior: contain;
+      padding: 8px;
+      border-radius: 22px;
       border: 1.25px solid transparent;
       background:
         linear-gradient(155deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.04)) padding-box,
-        linear-gradient(rgba(12, 6, 36, 0.78), rgba(12, 6, 36, 0.78)) padding-box,
-        linear-gradient(132deg, rgba(255, 255, 255, 0.56), rgba(0, 240, 255, 0.38), rgba(255, 0, 110, 0.38)) border-box;
-      backdrop-filter: blur(var(--blur-menu));
-      -webkit-backdrop-filter: blur(var(--blur-menu));
-      box-shadow:
-        inset 0 1.5px 0 rgba(255, 255, 255, 0.4),
-        0 22px 48px rgba(0, 0, 0, 0.5);
+        linear-gradient(rgba(12, 6, 36, 0.86), rgba(12, 6, 36, 0.86)) padding-box,
+        linear-gradient(132deg, rgba(255, 255, 255, 0.56), rgba(0, 240, 255, 0.4), rgba(255, 0, 110, 0.4)) border-box;
+      box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.4);
       display: flex;
       flex-direction: column;
       gap: 6px;
@@ -706,34 +638,44 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 14px 16px;
-      border-radius: 16px;
+      padding: 13px 15px;
+      border-radius: 14px;
       text-align: left;
       background: rgba(255, 255, 255, 0.05);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09);
-      transition: transform 0.3s var(--spring), background 0.2s ease;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      transition: transform 0.24s var(--spring), background-color 0.18s ease;
+    }
+
+    .service-dropdown.is-open .dropdown-option {
+      animation: optionSlideIn 0.34s var(--spring) both;
+    }
+
+    @keyframes optionSlideIn {
+      0% { opacity: 0; transform: translate3d(0, 8px, 0); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0); }
     }
 
     @media (hover: hover) {
       .dropdown-option:hover {
-        background: linear-gradient(120deg, rgba(93, 52, 208, 0.44), rgba(0, 240, 255, 0.18));
-        transform: translate3d(5px, 0, 0);
+        background: rgba(93, 52, 208, 0.44);
+        transform: translate3d(4px, 0, 0);
       }
     }
 
     .dropdown-option:active {
-      transform: scale(0.985);
+      transform: scale(0.98);
+      background: rgba(93, 52, 208, 0.52);
     }
 
     .dropdown-option.is-chosen {
-      background: linear-gradient(120deg, rgba(93, 52, 208, 0.58), rgba(0, 240, 255, 0.24));
+      background: linear-gradient(120deg, rgba(93, 52, 208, 0.6), rgba(0, 240, 255, 0.24));
       box-shadow:
         inset 0 1.5px 0 rgba(255, 255, 255, 0.48),
-        inset 0 0 0 1px rgba(0, 240, 255, 0.54);
+        inset 0 0 0 1px rgba(0, 240, 255, 0.55);
     }
 
     .dropdown-opt-name {
-      font-size: 0.96rem;
+      font-size: 0.95rem;
       font-weight: 700;
       color: #FFFFFF;
     }
@@ -741,41 +683,38 @@
     .dropdown-opt-desc {
       font-size: 0.8rem;
       color: var(--text-muted);
-      margin-top: 3px;
+      margin-top: 2px;
     }
 
     .dropdown-opt-price {
       font-size: 0.92rem;
       font-weight: 800;
       color: var(--aurora-cyan);
-      text-shadow: 0 0 14px rgba(0, 240, 255, 0.38);
       white-space: nowrap;
       flex-shrink: 0;
     }
 
-    /* Hộp kết quả Fluent Glass trong suốt nở ra khi chọn dịch vụ */
+    /* Hộp kết quả Fluent Glass nở ra ngay khi chọn dịch vụ */
     .selected-result-box {
       display: none;
-      margin-top: 22px;
-      padding: clamp(20px, 3.2vw, 28px);
-      border-radius: 26px;
+      margin-top: 20px;
+      padding: clamp(18px, 3vw, 26px);
+      border-radius: 24px;
       border: 1.25px solid transparent;
       background:
         linear-gradient(140deg, rgba(255, 255, 255, 0.22) 0%, rgba(0, 240, 255, 0.11) 48%, rgba(255, 0, 110, 0.15) 100%) padding-box,
-        linear-gradient(rgba(22, 11, 56, 0.34), rgba(22, 11, 56, 0.34)) padding-box,
-        linear-gradient(132deg, rgba(0, 240, 255, 0.78), rgba(255, 255, 255, 0.54), rgba(255, 0, 110, 0.78)) border-box;
-      box-shadow:
-        inset 0 1.5px 0 rgba(255, 255, 255, 0.54),
-        0 18px 44px rgba(4, 2, 16, 0.36);
+        linear-gradient(rgba(22, 11, 56, 0.4), rgba(18, 9, 46, 0.44)) padding-box,
+        linear-gradient(132deg, rgba(0, 240, 255, 0.82), rgba(255, 255, 255, 0.58), rgba(255, 0, 110, 0.82)) border-box;
+      box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.54);
     }
 
     .selected-result-box.is-shown {
       display: block;
-      animation: resultBloom 0.44s var(--spring) both;
+      animation: resultBloom 0.38s var(--spring) both;
     }
 
     @keyframes resultBloom {
-      0% { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.96); }
+      0% { opacity: 0; transform: translate3d(0, 12px, 0) scale(0.97); }
       100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
     }
 
@@ -784,50 +723,49 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      padding-bottom: 18px;
-      margin-bottom: 18px;
+      gap: 14px;
+      padding-bottom: 16px;
+      margin-bottom: 16px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.18);
     }
 
     .result-name {
-      font-size: clamp(1.18rem, 2.5vw, 1.44rem);
+      font-size: clamp(1.15rem, 2.5vw, 1.4rem);
       font-weight: 800;
       color: #FFFFFF;
       letter-spacing: -0.02em;
     }
 
     .result-desc {
-      font-size: 0.94rem;
+      font-size: 0.93rem;
       color: var(--text-secondary);
-      margin-top: 5px;
+      margin-top: 4px;
       max-width: 620px;
     }
 
     .result-price-wrap {
-      padding: 13px 20px;
-      border-radius: 18px;
-      border: 1px solid rgba(0, 240, 255, 0.42);
+      padding: 12px 18px;
+      border-radius: 16px;
+      border: 1px solid rgba(0, 240, 255, 0.45);
       background:
         linear-gradient(145deg, rgba(255, 255, 255, 0.16), rgba(0, 240, 255, 0.08)),
-        rgba(8, 4, 22, 0.4);
+        rgba(8, 4, 22, 0.45);
       box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.44);
       text-align: right;
     }
 
     .result-price-label {
       display: block;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 600;
       color: var(--text-muted);
       margin-bottom: 2px;
     }
 
     .result-price {
-      font-size: clamp(1.2rem, 2.5vw, 1.48rem);
+      font-size: clamp(1.18rem, 2.5vw, 1.44rem);
       font-weight: 900;
       color: var(--aurora-cyan);
-      text-shadow: 0 0 20px rgba(0, 240, 255, 0.52);
       white-space: nowrap;
     }
 
@@ -840,7 +778,7 @@
     }
 
     .dev-contact-label {
-      font-size: 1rem;
+      font-size: 0.98rem;
       font-weight: 700;
       color: #FFFFFF;
     }
@@ -857,31 +795,27 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 13px 20px;
-      border-radius: 16px;
+      padding: 13px 19px;
+      border-radius: 15px;
       border: 0;
       cursor: pointer;
       text-decoration: none;
-      font-size: 0.94rem;
+      font-size: 0.93rem;
       font-weight: 700;
       color: #FFFFFF;
       position: relative;
       overflow: hidden;
-      transition: transform 0.34s var(--spring);
+      transition: transform 0.26s var(--spring);
     }
 
     .btn-dev--1 {
-      background: linear-gradient(135deg, rgba(0, 210, 255, 0.58), rgba(59, 130, 246, 0.74));
-      box-shadow:
-        inset 0 1.5px 0 rgba(255, 255, 255, 0.58),
-        0 10px 24px rgba(59, 130, 246, 0.34);
+      background: linear-gradient(135deg, rgba(0, 210, 255, 0.6), rgba(59, 130, 246, 0.76));
+      box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.56);
     }
 
     .btn-dev--2 {
-      background: linear-gradient(135deg, rgba(255, 0, 110, 0.6), rgba(147, 51, 234, 0.74));
-      box-shadow:
-        inset 0 1.5px 0 rgba(255, 255, 255, 0.58),
-        0 10px 24px rgba(255, 0, 110, 0.34);
+      background: linear-gradient(135deg, rgba(255, 0, 110, 0.62), rgba(147, 51, 234, 0.76));
+      box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.56);
     }
 
     .btn-reselect {
@@ -889,8 +823,8 @@
       align-items: center;
       justify-content: center;
       gap: 7px;
-      padding: 13px 17px;
-      border-radius: 16px;
+      padding: 13px 16px;
+      border-radius: 15px;
       border: 0;
       cursor: pointer;
       font-size: 0.9rem;
@@ -898,13 +832,13 @@
       color: var(--text-primary);
       background: linear-gradient(135deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.06));
       box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.38);
-      transition: transform 0.32s var(--spring);
+      transition: transform 0.24s var(--spring);
     }
 
     @media (hover: hover) {
       .btn-dev:hover,
       .btn-reselect:hover {
-        transform: translate3d(0, -2px, 0) scale(1.035);
+        transform: translate3d(0, -2px, 0) scale(1.03);
       }
     }
 
@@ -917,29 +851,28 @@
        7. MỤC MUA ACC — COMING SOON...
        ===================================================================== */
     .coming-soon-box {
-      padding: clamp(36px, 6vw, 68px) clamp(20px, 4vw, 40px);
-      border-radius: 32px;
+      padding: clamp(34px, 6vw, 64px) clamp(20px, 4vw, 40px);
+      border-radius: 30px;
       text-align: center;
     }
 
     .coming-soon-title {
-      font-size: clamp(2.1rem, 6.2vw, 4rem);
+      font-size: clamp(2.1rem, 6.2vw, 3.8rem);
       font-weight: 900;
       letter-spacing: -0.04em;
       background: linear-gradient(110deg, var(--aurora-cyan), #FFFFFF, var(--aurora-magenta));
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
-      text-shadow: 0 0 28px rgba(0, 240, 255, 0.38);
       margin-bottom: 12px;
     }
 
     .coming-soon-desc {
       max-width: 520px;
-      margin: 0 auto 26px;
+      margin: 0 auto 24px;
       color: var(--text-secondary);
-      font-size: 1rem;
-      line-height: 1.62;
+      font-size: 0.98rem;
+      line-height: 1.6;
     }
 
     .btn-aurora {
@@ -948,25 +881,23 @@
       justify-content: center;
       gap: 10px;
       padding: 14px 26px;
-      border-radius: 18px;
+      border-radius: 17px;
       border: 0;
       cursor: pointer;
       text-decoration: none;
-      font-size: 0.96rem;
+      font-size: 0.95rem;
       font-weight: 700;
       color: #FFFFFF;
       position: relative;
       overflow: hidden;
       background: linear-gradient(125deg, var(--aurora-violet), var(--aurora-magenta), #00C8FF);
-      box-shadow:
-        inset 0 1.5px 0 rgba(255, 255, 255, 0.54),
-        0 14px 34px rgba(93, 52, 208, 0.42);
-      transition: transform 0.34s var(--spring);
+      box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.54);
+      transition: transform 0.26s var(--spring);
     }
 
     @media (hover: hover) {
       .btn-aurora:hover {
-        transform: translate3d(0, -3px, 0) scale(1.03);
+        transform: translate3d(0, -2px, 0) scale(1.03);
       }
     }
 
@@ -978,16 +909,16 @@
        8. CUỐI TRANG — LUẬT KHI CÀY THUÊ FLUENT GLASS
        ===================================================================== */
     .rules-section {
-      padding: clamp(20px, 4vw, 44px) 0 clamp(44px, 7vw, 72px);
+      padding: clamp(18px, 4vw, 40px) 0 clamp(40px, 7vw, 68px);
     }
 
     .rules-panel {
-      padding: clamp(22px, 3.8vw, 38px);
-      border-radius: 32px;
+      padding: clamp(20px, 3.6vw, 36px);
+      border-radius: 30px;
     }
 
     .section-title {
-      font-size: clamp(1.65rem, 4vw, 2.6rem);
+      font-size: clamp(1.6rem, 4vw, 2.5rem);
       font-weight: 800;
       letter-spacing: -0.035em;
       line-height: 1.08;
@@ -996,81 +927,76 @@
     .section-desc {
       max-width: 560px;
       color: var(--text-secondary);
-      font-size: 0.96rem;
+      font-size: 0.95rem;
       margin-top: 8px;
     }
 
     .rules-list {
       list-style: none;
       display: grid;
-      gap: 14px;
-      margin-top: 22px;
+      gap: 12px;
+      margin-top: 20px;
     }
 
     .rule-item {
       display: flex;
       align-items: flex-start;
       gap: 14px;
-      padding: 17px 19px;
-      border-radius: 20px;
+      padding: 16px 18px;
+      border-radius: 18px;
       border: 1px solid rgba(255, 255, 255, 0.16);
       background:
         linear-gradient(135deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.03)),
-        rgba(12, 6, 32, 0.26);
+        rgba(12, 6, 32, 0.32);
       box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.28);
-      transition: transform 0.32s var(--spring), background 0.22s ease;
+      transition: transform 0.26s var(--spring);
     }
 
     @media (hover: hover) {
       .rule-item:hover {
         transform: translate3d(4px, -2px, 0);
-        background:
-          linear-gradient(135deg, rgba(255, 255, 255, 0.16), rgba(0, 240, 255, 0.06)),
-          rgba(20, 10, 48, 0.38);
       }
     }
 
     .rule-index {
-      width: 32px;
-      height: 32px;
-      border-radius: 11px;
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
       flex-shrink: 0;
       display: grid;
       place-items: center;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 800;
       background: linear-gradient(135deg, var(--aurora-violet), var(--aurora-magenta));
-      box-shadow:
-        inset 0 1.5px 0 rgba(255, 255, 255, 0.48),
-        0 0 16px rgba(255, 0, 110, 0.3);
+      box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.48);
     }
 
     .rule-title {
-      font-size: 1rem;
+      font-size: 0.98rem;
       font-weight: 700;
       color: #FFFFFF;
       margin-bottom: 4px;
     }
 
     .rule-body {
-      font-size: 0.93rem;
+      font-size: 0.92rem;
       color: var(--text-secondary);
-      line-height: 1.58;
+      line-height: 1.56;
     }
 
     .reveal-item {
       opacity: 0;
-      transform: translate3d(0, 22px, 0) scale(0.98);
-      transition: opacity 0.54s var(--glide), transform 0.66s var(--spring);
+      transform: translate3d(0, 18px, 0);
+      transition: opacity 0.45s var(--glide), transform 0.55s var(--spring);
     }
 
     .reveal-item.is-visible {
       opacity: 1;
-      transform: translate3d(0, 0, 0) scale(1);
+      transform: translate3d(0, 0, 0);
     }
 
     .site-footer {
-      padding: 16px 0 max(28px, env(safe-area-inset-bottom));
+      padding: 14px 0 max(26px, env(safe-area-inset-bottom));
       text-align: center;
       color: var(--text-muted);
       font-size: 0.88rem;
@@ -1094,7 +1020,7 @@
 
     #devtools-guard.is-active {
       display: grid;
-      animation: guardPop 0.3s var(--spring);
+      animation: guardPop 0.28s var(--spring);
     }
 
     @keyframes guardPop {
@@ -1106,26 +1032,24 @@
       max-width: 480px;
       width: 100%;
       padding: clamp(24px, 5vw, 36px);
-      border-radius: 30px;
+      border-radius: 28px;
       text-align: center;
     }
 
     .guard-icon {
-      width: 60px;
-      height: 60px;
+      width: 58px;
+      height: 58px;
       margin: 0 auto 18px;
-      border-radius: 18px;
+      border-radius: 17px;
       display: grid;
       place-items: center;
       color: #FF4DA6;
       background: linear-gradient(135deg, rgba(255, 0, 110, 0.28), rgba(93, 52, 208, 0.38));
-      box-shadow:
-        inset 0 1.5px 0 rgba(255, 255, 255, 0.36),
-        0 0 24px rgba(255, 0, 110, 0.36);
+      box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.36);
     }
 
     .guard-title {
-      font-size: 1.45rem;
+      font-size: 1.42rem;
       font-weight: 800;
       letter-spacing: -0.025em;
       margin-bottom: 10px;
@@ -1135,7 +1059,7 @@
       font-size: 0.95rem;
       color: var(--text-secondary);
       line-height: 1.6;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
 
     .guard-status {
@@ -1201,23 +1125,19 @@
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
       }
-      .hero-parallax {
-        transform: none !important;
-      }
     }
   </style>
 </head>
 <body>
   <div class="aurora-stage" aria-hidden="true">
-    <div class="aurora-orb aurora-orb--violet"></div>
-    <div class="aurora-orb aurora-orb--magenta"></div>
-    <div class="aurora-orb aurora-orb--cyan"></div>
+    <div class="aurora-glow aurora-glow--1"></div>
+    <div class="aurora-glow aurora-glow--2"></div>
   </div>
 
   <!-- Toàn bộ giao diện đặt trong #app-shell để tách khỏi DOM khi bị soi code / bật F12 -->
   <div id="app-shell">
     <header class="site-header">
-      <div class="header-bar fluent-glass">
+      <div class="header-bar fluent-crystal fluent-blur-desktop">
         <a href="#top" class="brand">
           <span class="brand-mark" aria-hidden="true">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
@@ -1232,7 +1152,7 @@
         <nav class="header-zalo-group" aria-label="Zalo hỗ trợ">
           <a
             id="header-zalo-1"
-            class="zalo-pill zalo-pill--one fluent-sweep"
+            class="zalo-pill zalo-pill--one glass-glint"
             href="https://zaloapp.com/qr/p/1j3vgsm62rqom"
             target="_blank"
             rel="noopener noreferrer"
@@ -1245,7 +1165,7 @@
 
           <a
             id="header-zalo-2"
-            class="zalo-pill zalo-pill--two fluent-sweep"
+            class="zalo-pill zalo-pill--two glass-glint"
             href="https://zaloapp.com/qr/p/tmdo55wkhkvz"
             target="_blank"
             rel="noopener noreferrer"
@@ -1262,21 +1182,19 @@
     <main id="top">
       <section class="hero">
         <div class="container">
-          <div class="hero-parallax" id="hero-parallax">
-            <div class="hero-eyebrow fluent-glass fluent-glass--blur hero-stagger hero-stagger--1">
-              <span class="hero-pulse" aria-hidden="true"></span>
-              <span>Hỗ trợ trực tiếp qua Zalo Dev 1 &amp; Zalo Dev 2</span>
-            </div>
-
-            <h1 class="hero-title hero-stagger hero-stagger--2">
-              BLOX FRUITS
-              <span class="hero-title-accent">CÀY THUÊ</span>
-            </h1>
-
-            <p class="hero-lead hero-stagger hero-stagger--3">
-              Bấm mở thanh chọn nhiệm vụ bên dưới để trỏ danh sách dịch vụ, xem ngay mức giá và liên hệ trực tiếp Zalo của Dev 1 hoặc Dev 2.
-            </p>
+          <div class="hero-eyebrow fluent-crystal hero-stagger hero-stagger--1">
+            <span class="hero-pulse" aria-hidden="true"></span>
+            <span>Hỗ trợ trực tiếp qua Zalo Dev 1 &amp; Zalo Dev 2</span>
           </div>
+
+          <h1 class="hero-title hero-stagger hero-stagger--2">
+            BLOX FRUITS
+            <span class="hero-title-accent">CÀY THUÊ</span>
+          </h1>
+
+          <p class="hero-lead hero-stagger hero-stagger--3">
+            Bấm mở thanh chọn nhiệm vụ bên dưới để trỏ danh sách dịch vụ, xem ngay mức giá và liên hệ trực tiếp Zalo của Dev 1 hoặc Dev 2.
+          </p>
         </div>
       </section>
 
@@ -1284,7 +1202,7 @@
       <section class="mode-section" id="chon-muc">
         <div class="container">
           <div class="mode-switcher-grid" role="tablist" aria-label="Chọn dịch vụ chính">
-            <button type="button" class="mode-card fluent-glass fluent-glass--blur fluent-sweep is-active" id="tab-open-tasks" role="tab" aria-selected="true">
+            <button type="button" class="mode-card fluent-crystal glass-glint is-active" id="tab-open-tasks" role="tab" aria-selected="true">
               <div>
                 <div class="mode-card-head">
                   <span class="mode-badge">Đang nhận đơn</span>
@@ -1302,7 +1220,7 @@
               </span>
             </button>
 
-            <button type="button" class="mode-card fluent-glass fluent-glass--blur fluent-sweep" id="tab-mua-acc" role="tab" aria-selected="false">
+            <button type="button" class="mode-card fluent-crystal glass-glint" id="tab-mua-acc" role="tab" aria-selected="false">
               <div>
                 <div class="mode-card-head">
                   <span class="mode-badge mode-badge--soon">Coming soon...</span>
@@ -1323,7 +1241,7 @@
 
           <!-- PANEL CHÍNH: THANH TRỎ CHỌN DỊCH VỤ FLUENT GLASS -->
           <div class="panel-view is-active" id="panel-cay-thue">
-            <div class="dropdown-studio fluent-glass fluent-glass--blur" id="dropdown-studio">
+            <div class="dropdown-studio fluent-crystal" id="dropdown-studio">
               <div class="studio-header">
                 <h2 class="studio-title">Thanh chọn dịch vụ cày thuê</h2>
                 <p class="studio-sub">
@@ -1334,7 +1252,7 @@
               <div class="service-dropdown" id="service-dropdown">
                 <button
                   type="button"
-                  class="dropdown-trigger fluent-sweep"
+                  class="dropdown-trigger glass-glint"
                   id="dropdown-trigger"
                   aria-expanded="false"
                   aria-controls="dropdown-list"
@@ -1350,7 +1268,7 @@
 
                 <div class="dropdown-menu-wrap">
                   <div class="dropdown-menu-inner">
-                    <div class="dropdown-list" id="dropdown-list" role="listbox" aria-label="Danh sách dịch vụ cày thuê"></div>
+                    <div class="dropdown-list fluent-blur-desktop" id="dropdown-list" role="listbox" aria-label="Danh sách dịch vụ cày thuê"></div>
                   </div>
                 </div>
               </div>
@@ -1371,14 +1289,14 @@
                 <div class="dev-contact-row">
                   <span class="dev-contact-label">Liên hệ để được cày thuê:</span>
                   <div class="dev-contact-buttons">
-                    <a id="dev-1-link" class="btn-dev btn-dev--1 fluent-sweep" href="#" target="_blank" rel="noopener noreferrer">
+                    <a id="dev-1-link" class="btn-dev btn-dev--1 glass-glint" href="#" target="_blank" rel="noopener noreferrer">
                       <svg class="zalo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
                       </svg>
                       <span>Zalo của Dev 1</span>
                     </a>
 
-                    <a id="dev-2-link" class="btn-dev btn-dev--2 fluent-sweep" href="#" target="_blank" rel="noopener noreferrer">
+                    <a id="dev-2-link" class="btn-dev btn-dev--2 glass-glint" href="#" target="_blank" rel="noopener noreferrer">
                       <svg class="zalo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
                       </svg>
@@ -1396,12 +1314,12 @@
 
           <!-- PANEL MUA ACC (COMING SOON...) -->
           <div class="panel-view" id="panel-mua-acc">
-            <div class="coming-soon-box fluent-glass fluent-glass--blur fluent-sweep">
+            <div class="coming-soon-box fluent-crystal">
               <h2 class="coming-soon-title">Coming soon...</h2>
               <p class="coming-soon-desc">
                 Mục Mua acc hiện đang được hoàn thiện và sẽ mở sớm. Trong lúc chờ, bạn có thể quay lại thanh chọn dịch vụ cày thuê hoặc nhắn qua Zalo Dev 1 và Zalo Dev 2.
               </p>
-              <button type="button" class="btn-aurora fluent-sweep" id="back-to-boost-btn">
+              <button type="button" class="btn-aurora glass-glint" id="back-to-boost-btn">
                 <span>Quay lại mở thanh chọn nhiệm vụ</span>
               </button>
             </div>
@@ -1412,7 +1330,7 @@
       <!-- CUỐI TRANG: LUẬT KHI CÀY THUÊ (TỰ GHI TRONG MẢNG HIRE_RULES Ở SCRIPT) -->
       <section class="rules-section" id="luat-cay-thue">
         <div class="container">
-          <div class="rules-panel fluent-glass fluent-glass--blur reveal-item">
+          <div class="rules-panel fluent-crystal reveal-item">
             <h2 class="section-title">Luật khi cày thuê</h2>
             <p class="section-desc">
               Vui lòng đọc kỹ các quy định dưới đây trước khi giao tài khoản và bắt đầu cày thuê.
@@ -1432,7 +1350,7 @@
 
   <!-- Màn hình cảnh báo khi bật F12 / DevTools / Soi code -->
   <div id="devtools-guard" role="alertdialog" aria-modal="true" aria-labelledby="guard-title">
-    <div class="guard-card fluent-glass fluent-glass--blur">
+    <div class="guard-card fluent-crystal">
       <div class="guard-icon" aria-hidden="true">
         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
           <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
@@ -1445,7 +1363,7 @@
         Nội dung trang đã được tạm ẩn để bảo vệ mã nguồn. Vui lòng đóng F12 / Công cụ cho nhà phát triển để tiếp tục sử dụng trang bình thường.
       </p>
       <p class="guard-status" id="guard-status">Đang tạm ẩn giao diện...</p>
-      <button type="button" class="btn-aurora fluent-sweep" id="guard-resume-btn">
+      <button type="button" class="btn-aurora glass-glint" id="guard-resume-btn">
         Quay lại trang
       </button>
     </div>
@@ -1455,32 +1373,14 @@
     (() => {
       'use strict';
 
-      // =========================================================================
-      // TỐI ƯU HIỆU NĂNG TỰ ĐỘNG CHO MỌI MÁY MẠNH / YẾU (60/120FPS)
-      // =========================================================================
+      // Tối ưu tự động cho thiết bị yếu
       const rootEl = document.documentElement;
+      const isTouchDevice = window.matchMedia('(pointer: coarse)').matches || navigator.maxTouchPoints > 0;
       const lowMem = typeof navigator.deviceMemory === 'number' && navigator.deviceMemory <= 4;
       const lowCpu = typeof navigator.hardwareConcurrency === 'number' && navigator.hardwareConcurrency <= 4;
-      if (lowMem || lowCpu) {
+
+      if (isTouchDevice || lowMem || lowCpu) {
         rootEl.classList.add('fluent-lite');
-      } else {
-        // Đo khung hình thực tế trong ~350ms đầu; nếu máy bị sụt khung hình tự bật chế độ nhẹ
-        let frames = 0;
-        let firstTs = 0;
-        const probeFps = (ts) => {
-          if (!firstTs) firstTs = ts;
-          frames++;
-          const elapsed = ts - firstTs;
-          if (elapsed < 380) {
-            requestAnimationFrame(probeFps);
-            return;
-          }
-          const fps = (frames * 1000) / elapsed;
-          if (fps < 46) {
-            rootEl.classList.add('fluent-lite');
-          }
-        };
-        requestAnimationFrame(probeFps);
       }
 
       // =========================================================================
@@ -1611,7 +1511,6 @@
         dev1Link: document.getElementById('dev-1-link'),
         dev2Link: document.getElementById('dev-2-link'),
 
-        heroParallax: document.getElementById('hero-parallax'),
         tabOpenTasks: document.getElementById('tab-open-tasks'),
         tabMuaAcc: document.getElementById('tab-mua-acc'),
         panelCayThue: document.getElementById('panel-cay-thue'),
@@ -1701,10 +1600,11 @@
       });
 
       function renderDropdownOptions() {
-        els.dropdownList.innerHTML = SERVICE_CATALOG.map((item) => {
+        els.dropdownList.innerHTML = SERVICE_CATALOG.map((item, idx) => {
           const isChosen = state.dropdownSelectedId === item.id;
+          const delay = Math.min(idx * 24, 150);
           return `
-            <button type="button" class="dropdown-option ${isChosen ? 'is-chosen' : ''}" role="option" aria-selected="${isChosen}" data-dropdown-id="${escapeHtml(item.id)}">
+            <button type="button" class="dropdown-option ${isChosen ? 'is-chosen' : ''}" role="option" aria-selected="${isChosen}" data-dropdown-id="${escapeHtml(item.id)}" style="animation-delay: ${delay}ms">
               <div>
                 <div class="dropdown-opt-name">${escapeHtml(item.title)}</div>
                 <div class="dropdown-opt-desc">${escapeHtml(item.desc)}</div>
@@ -1791,30 +1691,9 @@
               }
             });
           },
-          { threshold: 0.08, rootMargin: '0px 0px -20px 0px' }
+          { threshold: 0.06, rootMargin: '0px 0px -16px 0px' }
         );
         items.forEach((el) => observer.observe(el));
-      }
-
-      // Parallax cục bộ chỉ chạy trên máy không giảm chuyển động và không vào chế độ lite
-      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (!reducedMotion && els.heroParallax) {
-        let ticking = false;
-        window.addEventListener(
-          'scroll',
-          () => {
-            if (ticking || rootEl.classList.contains('fluent-lite')) return;
-            ticking = true;
-            requestAnimationFrame(() => {
-              const y = window.scrollY || 0;
-              if (y <= 620) {
-                els.heroParallax.style.transform = `translate3d(0, ${(y * 0.11).toFixed(1)}px, 0)`;
-              }
-              ticking = false;
-            });
-          },
-          { passive: true }
-        );
       }
 
       // =========================================================================
@@ -1964,7 +1843,7 @@
           }
         });
 
-        setInterval(checkEnvironment, 900);
+        setInterval(checkEnvironment, 1000);
       }
 
       // Khởi tạo
@@ -1976,3 +1855,5 @@
   </script>
 </body>
 </html>
+
+<!-- By Huy and Khánh -->
