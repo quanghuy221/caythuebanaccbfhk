@@ -139,6 +139,8 @@
     .fluent-crystal {
       position: relative;
       overflow: hidden;
+      min-width: 0;
+      max-width: 100%;
       border: 1.25px solid transparent;
       background:
         linear-gradient(
@@ -229,6 +231,7 @@
       gap: 10px;
       text-decoration: none;
       min-width: 0;
+      flex: 1 1 auto;
     }
 
     .brand-mark {
@@ -307,7 +310,7 @@
       width: 100%;
       max-width: 1200px;
       margin: 0 auto;
-      padding: 0 clamp(16px, 4vw, 40px);
+      padding: 0 clamp(14px, 4vw, 40px);
     }
 
     .hero {
@@ -340,11 +343,13 @@
       font-weight: 600;
       color: #F8FAFC;
       margin-bottom: clamp(14px, 3vw, 20px);
+      overflow-wrap: anywhere;
     }
 
     .hero-pulse {
       width: 9px;
       height: 9px;
+      flex-shrink: 0;
       border-radius: 50%;
       background: var(--aurora-cyan);
       box-shadow: 0 0 8px var(--aurora-cyan);
@@ -357,7 +362,7 @@
     }
 
     .hero-title {
-      font-size: clamp(2.85rem, 13.5vw, 9.4rem);
+      font-size: clamp(2.65rem, 13.5vw, 9.4rem);
       font-weight: 900;
       line-height: 0.94;
       letter-spacing: -0.048em;
@@ -366,7 +371,7 @@
       background-clip: text;
       color: transparent;
       margin-bottom: clamp(14px, 3vw, 20px);
-      word-break: break-word;
+      overflow-wrap: anywhere;
     }
 
     .hero-title-accent {
@@ -378,10 +383,11 @@
     }
 
     .hero-lead {
-      max-width: 660px;
-      font-size: clamp(1rem, 2vw, 1.15rem);
+      max-width: 680px;
+      font-size: clamp(0.98rem, 2vw, 1.15rem);
       color: var(--text-secondary);
       line-height: 1.62;
+      overflow-wrap: anywhere;
     }
 
     /* =====================================================================
@@ -461,17 +467,19 @@
     }
 
     .mode-title {
-      font-size: clamp(1.22rem, 2.2vw, 1.52rem);
+      font-size: clamp(1.2rem, 2.2vw, 1.5rem);
       font-weight: 800;
       letter-spacing: -0.028em;
-      line-height: 1.2;
+      line-height: 1.22;
       margin-bottom: 6px;
+      overflow-wrap: anywhere;
     }
 
     .mode-desc {
       font-size: 0.92rem;
       color: var(--text-secondary);
       line-height: 1.54;
+      overflow-wrap: anywhere;
     }
 
     .mode-foot {
@@ -485,6 +493,7 @@
 
     /* =====================================================================
        6. THANH TRỎ CHỌN DỊCH VỤ + HOẶC TỰ ĐIỀN DỊCH VỤ + XÁC NHẬN
+       (CHỐNG TRÀN TUYỆT ĐỐI KHI TITLE / DESC / PRICE DÀI)
        ===================================================================== */
     .panel-view {
       display: none;
@@ -501,7 +510,7 @@
     }
 
     .dropdown-studio {
-      padding: clamp(20px, 3.6vw, 34px);
+      padding: clamp(18px, 3.6vw, 34px);
       border-radius: 30px;
     }
 
@@ -510,7 +519,7 @@
     }
 
     .studio-title {
-      font-size: clamp(1.34rem, 2.8vw, 1.85rem);
+      font-size: clamp(1.3rem, 2.8vw, 1.85rem);
       font-weight: 800;
       letter-spacing: -0.025em;
       margin-bottom: 6px;
@@ -524,16 +533,18 @@
     .service-dropdown {
       position: relative;
       width: 100%;
+      min-width: 0;
     }
 
     .dropdown-trigger {
       width: 100%;
+      min-width: 0;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-      padding: 17px 20px;
+      gap: 12px;
+      padding: 16px 18px;
       border-radius: 20px;
       text-align: left;
       border: 1.25px solid transparent;
@@ -563,6 +574,7 @@
       flex-direction: column;
       gap: 2px;
       min-width: 0;
+      flex: 1 1 auto;
     }
 
     .dropdown-label {
@@ -572,7 +584,7 @@
     }
 
     .dropdown-value {
-      font-size: 1.02rem;
+      font-size: 1rem;
       font-weight: 700;
       color: #FFFFFF;
       white-space: nowrap;
@@ -609,8 +621,9 @@
     }
 
     .dropdown-list {
-      max-height: 360px;
+      max-height: 390px;
       overflow-y: auto;
+      overflow-x: hidden;
       -webkit-overflow-scrolling: touch;
       overscroll-behavior: contain;
       padding: 8px;
@@ -623,19 +636,21 @@
       box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.4);
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 8px;
     }
 
+    /* Thẻ chọn trong dropdown xếp dọc gọn gàng để chữ dài & giá dài không bao giờ tràn */
     .dropdown-option {
       width: 100%;
+      min-width: 0;
       border: 0;
       cursor: pointer;
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 13px 15px;
-      border-radius: 14px;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 14px 15px;
+      border-radius: 15px;
       text-align: left;
       background: rgba(255, 255, 255, 0.05);
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
@@ -654,40 +669,59 @@
     @media (hover: hover) {
       .dropdown-option:hover {
         background: rgba(93, 52, 208, 0.44);
-        transform: translate3d(4px, 0, 0);
+        transform: translate3d(3px, 0, 0);
       }
     }
 
     .dropdown-option:active {
-      transform: scale(0.98);
+      transform: scale(0.985);
       background: rgba(93, 52, 208, 0.52);
     }
 
     .dropdown-option.is-chosen {
-      background: linear-gradient(120deg, rgba(93, 52, 208, 0.6), rgba(0, 240, 255, 0.24));
+      background: linear-gradient(120deg, rgba(93, 52, 208, 0.6), rgba(0, 240, 255, 0.22));
       box-shadow:
         inset 0 1.5px 0 rgba(255, 255, 255, 0.48),
         inset 0 0 0 1px rgba(0, 240, 255, 0.55);
     }
 
+    .dropdown-opt-head {
+      width: 100%;
+      min-width: 0;
+    }
+
     .dropdown-opt-name {
-      font-size: 0.95rem;
+      font-size: 0.96rem;
       font-weight: 700;
       color: #FFFFFF;
+      line-height: 1.35;
+      overflow-wrap: anywhere;
+      word-break: break-word;
     }
 
     .dropdown-opt-desc {
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       color: var(--text-muted);
-      margin-top: 2px;
+      margin-top: 3px;
+      line-height: 1.45;
+      overflow-wrap: anywhere;
+      word-break: break-word;
     }
 
     .dropdown-opt-price {
-      font-size: 0.92rem;
-      font-weight: 800;
-      color: var(--aurora-cyan);
-      white-space: nowrap;
-      flex-shrink: 0;
+      display: inline-block;
+      max-width: 100%;
+      padding: 6px 12px;
+      border-radius: 11px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      line-height: 1.45;
+      color: #9CF8FF;
+      background: rgba(0, 240, 255, 0.11);
+      border: 1px solid rgba(0, 240, 255, 0.28);
+      white-space: normal;
+      overflow-wrap: anywhere;
+      word-break: break-word;
     }
 
     /* Dải phân cách "Hoặc" + Khung tự điền dịch vụ & nút Xác nhận */
@@ -722,17 +756,18 @@
     }
 
     .custom-input-wrap {
-      flex: 1 1 240px;
+      flex: 1 1 220px;
+      min-width: 0;
       position: relative;
     }
 
     .custom-service-input {
       width: 100%;
       height: 100%;
-      min-height: 54px;
-      padding: 14px 18px;
+      min-height: 52px;
+      padding: 13px 16px;
       border-radius: 18px;
-      font-size: 0.96rem;
+      font-size: 0.95rem;
       font-weight: 500;
       color: #FFFFFF;
       outline: none;
@@ -775,12 +810,12 @@
     }
 
     .btn-confirm {
-      min-height: 54px;
-      padding: 14px 26px;
+      min-height: 52px;
+      padding: 13px 24px;
       border-radius: 18px;
       border: 0;
       cursor: pointer;
-      font-size: 0.96rem;
+      font-size: 0.95rem;
       font-weight: 800;
       color: #FFFFFF;
       white-space: nowrap;
@@ -814,12 +849,14 @@
       animation: optionSlideIn 0.24s var(--spring) both;
     }
 
-    /* Hộp kết quả Fluent Glass nở ra ngay khi chọn hoặc xác nhận dịch vụ */
+    /* Hộp kết quả Fluent Glass: tự co giãn đẹp khi tên/mô tả/giá dài trên mọi màn hình */
     .selected-result-box {
       display: none;
       margin-top: 20px;
-      padding: clamp(18px, 3vw, 26px);
+      padding: clamp(16px, 3vw, 26px);
       border-radius: 24px;
+      min-width: 0;
+      max-width: 100%;
       border: 1.25px solid transparent;
       background:
         linear-gradient(140deg, rgba(255, 255, 255, 0.22) 0%, rgba(0, 240, 255, 0.11) 48%, rgba(255, 0, 110, 0.15) 100%) padding-box,
@@ -840,54 +877,68 @@
 
     .result-top {
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
+      flex-direction: column;
+      align-items: stretch;
       gap: 14px;
       padding-bottom: 16px;
       margin-bottom: 16px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+      min-width: 0;
+    }
+
+    .result-info {
+      min-width: 0;
     }
 
     .result-name {
-      font-size: clamp(1.15rem, 2.5vw, 1.4rem);
+      font-size: clamp(1.12rem, 2.4vw, 1.38rem);
       font-weight: 800;
       color: #FFFFFF;
       letter-spacing: -0.02em;
+      line-height: 1.3;
+      overflow-wrap: anywhere;
       word-break: break-word;
     }
 
     .result-desc {
-      font-size: 0.93rem;
+      font-size: 0.92rem;
       color: var(--text-secondary);
-      margin-top: 4px;
-      max-width: 620px;
+      margin-top: 5px;
+      line-height: 1.55;
+      overflow-wrap: anywhere;
+      word-break: break-word;
     }
 
     .result-price-wrap {
-      padding: 12px 18px;
+      width: 100%;
+      min-width: 0;
+      padding: 12px 16px;
       border-radius: 16px;
-      border: 1px solid rgba(0, 240, 255, 0.45);
+      border: 1px solid rgba(0, 240, 255, 0.42);
       background:
         linear-gradient(145deg, rgba(255, 255, 255, 0.16), rgba(0, 240, 255, 0.08)),
         rgba(8, 4, 22, 0.45);
       box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.44);
-      text-align: right;
+      text-align: left;
     }
 
     .result-price-label {
       display: block;
-      font-size: 0.75rem;
+      font-size: 0.76rem;
       font-weight: 600;
       color: var(--text-muted);
-      margin-bottom: 2px;
+      margin-bottom: 4px;
     }
 
     .result-price {
-      font-size: clamp(1.15rem, 2.4vw, 1.4rem);
-      font-weight: 900;
+      display: block;
+      font-size: clamp(0.96rem, 2.1vw, 1.18rem);
+      font-weight: 800;
+      line-height: 1.48;
       color: var(--aurora-cyan);
-      white-space: nowrap;
+      white-space: normal;
+      overflow-wrap: anywhere;
+      word-break: break-word;
     }
 
     .dev-contact-row {
@@ -895,11 +946,11 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 12px;
     }
 
     .dev-contact-label {
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       font-weight: 700;
       color: #FFFFFF;
     }
@@ -916,12 +967,12 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 13px 19px;
+      padding: 13px 18px;
       border-radius: 15px;
       border: 0;
       cursor: pointer;
       text-decoration: none;
-      font-size: 0.93rem;
+      font-size: 0.92rem;
       font-weight: 700;
       color: #FFFFFF;
       position: relative;
@@ -987,6 +1038,8 @@
       background: rgba(255, 0, 110, 0.2);
       border: 1px solid rgba(255, 0, 110, 0.36);
       margin-bottom: 14px;
+      max-width: 100%;
+      overflow-wrap: anywhere;
     }
 
     .coming-soon-title {
@@ -1046,12 +1099,12 @@
     }
 
     .rules-panel {
-      padding: clamp(20px, 3.6vw, 36px);
+      padding: clamp(18px, 3.6vw, 36px);
       border-radius: 30px;
     }
 
     .section-title {
-      font-size: clamp(1.6rem, 4vw, 2.5rem);
+      font-size: clamp(1.55rem, 4vw, 2.5rem);
       font-weight: 800;
       letter-spacing: -0.035em;
       line-height: 1.08;
@@ -1060,7 +1113,7 @@
     .section-desc {
       max-width: 560px;
       color: var(--text-secondary);
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       margin-top: 8px;
     }
 
@@ -1074,9 +1127,10 @@
     .rule-item {
       display: flex;
       align-items: flex-start;
-      gap: 14px;
-      padding: 16px 18px;
+      gap: 12px;
+      padding: 15px 16px;
       border-radius: 18px;
+      min-width: 0;
       border: 1px solid rgba(255, 255, 255, 0.16);
       background:
         linear-gradient(135deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.03)),
@@ -1104,17 +1158,27 @@
       box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.48);
     }
 
+    .rule-content {
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
     .rule-title {
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       font-weight: 700;
       color: #FFFFFF;
       margin-bottom: 4px;
+      line-height: 1.38;
+      overflow-wrap: anywhere;
+      word-break: break-word;
     }
 
     .rule-body {
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       color: var(--text-secondary);
-      line-height: 1.56;
+      line-height: 1.55;
+      overflow-wrap: anywhere;
+      word-break: break-word;
     }
 
     .reveal-item {
@@ -1238,11 +1302,6 @@
         width: 100%;
       }
 
-      .result-price-wrap {
-        width: 100%;
-        text-align: left;
-      }
-
       .dev-contact-buttons {
         width: 100%;
       }
@@ -1330,12 +1389,12 @@
           </h1>
 
           <p class="hero-lead hero-stagger hero-stagger--3">
-            Bấm mở thanh chọn dịch vụ bên dưới để chọn dịch vụ có sẵn hoặc tự điền dịch vụ bạn muốn cày, sau đó bấm xác nhận để hiện thông tin liên hệ Zalo Dev 1 và Dev 2. Chưa nhận Levi và Bán trái ! -> Coming soon
+            Bấm mở thanh chọn dịch vụ bên dưới để chọn dịch vụ có sẵn hoặc tự điền dịch vụ bạn muốn cày, sau đó bấm xác nhận để hiện thông tin liên hệ Zalo Dev 1 và Dev 2. Chưa nhận Levi và Bán trái ! -&gt; Coming soon
           </p>
         </div>
       </section>
 
-      <!-- CHỌN Ở TRÊN: MỞ THANH CHỌN NHIỆM VỤ | MUA ACC | MUA TRÁI ÁC QUỶ RƯƠNG VÀ VĨNH VIỄN -->
+      <!-- CHỌN Ở TRÊN: MỞ THANH CHỌN DỊCH VỤ | MUA ACC | MUA TRÁI ÁC QUỶ RƯƠNG VÀ VĨNH VIỄN -->
       <section class="mode-section" id="chon-muc">
         <div class="container">
           <div class="mode-switcher-grid" role="tablist" aria-label="Chọn dịch vụ chính">
@@ -1459,7 +1518,7 @@
               <!-- Hiện giá + 2 nút Zalo của Dev 1 và Dev 2 ngay khi chọn hoặc xác nhận dịch vụ -->
               <div class="selected-result-box" id="selected-result-box" aria-live="polite">
                 <div class="result-top">
-                  <div>
+                  <div class="result-info">
                     <div class="result-name" id="result-name"></div>
                     <p class="result-desc" id="result-desc"></p>
                   </div>
@@ -1504,7 +1563,7 @@
                 Mục Mua acc hiện đang được hoàn thiện và sẽ mở sớm. Trong lúc chờ, bạn có thể quay lại thanh chọn dịch vụ cày thuê hoặc nhắn qua Zalo Dev 1 và Zalo Dev 2.
               </p>
               <button type="button" class="btn-aurora glass-glint" data-back-boost>
-                <span>Quay lại mở thanh chọn nhiệm vụ</span>
+                <span>Quay lại mở thanh chọn dịch vụ</span>
               </button>
             </div>
           </div>
@@ -1518,7 +1577,7 @@
                 Mục Mua trái ác quỷ rương và vĩnh viễn hiện đang chuẩn bị ra mắt. Trong lúc chờ, bạn có thể quay lại thanh chọn dịch vụ cày thuê hoặc liên hệ Zalo Dev 1 và Zalo Dev 2.
               </p>
               <button type="button" class="btn-aurora glass-glint" data-back-boost>
-                <span>Quay lại mở thanh chọn nhiệm vụ</span>
+                <span>Quay lại mở thanh chọn dịch vụ</span>
               </button>
             </div>
           </div>
@@ -1601,97 +1660,75 @@
       };
 
       // =========================================================================
-      // 2. DANH SÁCH DỊCH VỤ TRONG THANH TRỎ XUỐNG (BẠN TỰ ĐIỀN GIÁ VÀO ĐÂY)
-      //
-      // HƯỚNG DẪN SỬA & THÊM MỚI:
-      // - id: Mã riêng không trùng nhau
-      // - title: Tên dịch vụ / nhiệm vụ hiện trong thanh trỏ xuống
-      // - desc: Mô tả ngắn hiện khi khách chọn xong dịch vụ đó
-      // - price: ĐIỀN GIÁ CỦA BẠN VÀO ĐÂY (vd: '25.000đ', '50.000đ / lần')
-      //
-      // MẪU THÊM DỊCH VỤ MỚI (copy đoạn dưới, bỏ dấu // đầu dòng):
-      // {
-      //   id: 'ten-ma-moi',
-      //   title: 'Tên nhiệm vụ cày thuê',
-      //   desc: 'Mô tả công việc bạn sẽ làm.',
-      //   price: '50.000đ'
-      // },
+      // 2. DANH SÁCH DỊCH VỤ TRONG THANH TRỎ XUỐNG (GIỮ NGUYÊN THÔNG TIN CỦA BẠN)
       // =========================================================================
       const SERVICE_CATALOG = [
         {
           id: 'cay-level-sea1-3',
           title: 'Cày Level (Sea 1 / Sea 2 / Sea 3)',
           desc: 'Cày cấp theo mốc bạn yêu cầu hoặc cày lên cấp tối đa, qua Sea mới theo tiến độ.',
-          price: '[5000 VND / 500 level]' // -- Ví dụ: '20.000đ / 500 Level'
+          price: '[5000 VND / 500 level]'
         },
         {
           id: 'up-toc-v4',
           title: 'Up Tộc V2 / V3 / V4',
           desc: 'Hỗ trợ mở khóa tộc, gạt cần, đi Trial và nâng cấp bánh răng Tộc V4.',
-          price: '[Up V2: 5000 VND | V3:5000 VND | V4: 20000 VND / 1 Gear]' // -- Ví dụ: '50.000đ / 1 Gear'
+          price: '[Up V2: 5000 VND | V3:5000 VND | V4: 20000 VND / 1 Gear]'
         },
         {
           id: 'san-kiem-haki',
           title: 'Lấy Song Kiếm Oden (CDK) / Lưỡi Hái',
           desc: 'Làm đủ điều kiện lấy Yama, Tushita và hoàn thành chuỗi nhiệm vụ Song Kiếm.',
-          price: '[40000 VND / (50000 VND nếu chưa làm nhiệm vụ)]' // -- Ví dụ: '70.000đ'
+          price: '[40000 VND / (50000 VND nếu chưa làm nhiệm vụ)]'
         },
         {
           id: 'lay-vo-godhuman',
           title: 'Lấy võ God Human',
           desc: 'Cày đủ điểm thông thạo các thế võ tiền đề và nguyên liệu mở khóa võ.',
-          price: '[Đã đủ điều kiện: 15000 VND (Chưa đủ điều kiện: 35000 VND)]' // -- Ví dụ: '80.000đ'
+          price: '[Đã đủ điều kiện: 15000 VND (Chưa đủ điều kiện: 35000 VND)]'
         },
         {
           id: 'di-raid-thuc-tinh',
           title: 'Raid & Thức Tỉnh Trái Ác Quỷ',
           desc: 'Đi Raid thường hoặc Raid đặc biệt (Dough / Phoenix) để lấy Fragment thức tỉnh.',
-          price: '[Raid thường (5000 VND / Skill) Dough / Phoenix 10000 VND / Skill (Nếu chưa đủ điều kiện -> 13000 VND / Skill]' // -- Ví dụ: '30.000đ / Full chiêu'
+          price: '[Raid thường (5000 VND / Skill) Dough / Phoenix 10000 VND / Skill (Nếu chưa đủ điều kiện -> 13000 VND / Skill]'
         },
-        
         {
           id: 'farm-beli-fragment',
           title: 'Farm Beli & Điểm F (Fragment)',
           desc: 'Farm số lượng Beli và Fragment theo gói để quay trái, mua vật phẩm hoặc nâng cấp.',
-          price: '[1M Beli -> 6000 VND | 10000 F -> 10000 VND]' // -- Ví dụ: '25.000đ / 10.000 Fragment'
+          price: '[1M Beli -> 6000 VND | 10000 F -> 10000 VND]'
         },
         {
           id: 'cay-thong-thao',
           title: 'Cày Thông Thạo (Mastery) Trái / Kiếm / Súng',
           desc: 'Cày điểm thông thạo để mở toàn bộ kỹ năng cho trái ác quỷ hoặc vũ khí đang dùng.',
-          price: '[1 - 300 mastery -> 15000 VND | 300 - 600 Mastery -> 15000 VND | 1 - 600 mastery -> 35000 VND]' // -- Ví dụ: '20.000đ / 300 Mastery'
+          price: '[1 - 300 mastery -> 15000 VND | 300 - 600 Mastery -> 15000 VND | 1 - 600 mastery -> 35000 VND]'
         }
       ];
 
       // =========================================================================
-      // 3. LUẬT KHI CÀY THUÊ Ở CUỐI TRANG (BẠN TỰ GHI CHI TIẾT VÀO ĐÂY)
-      //
-      // HƯỚNG DẪN TỰ GHI LUẬT:
-      // - Mỗi khối { title: '...', detail: '...' } là 1 điều luật hiện ở cuối trang.
-      // - Sửa chữ bên trong dấu nháy đơn '...' ở title (tiêu đề luật) và detail (nội dung chi tiết).
-      // - Muốn thêm luật mới: copy 1 khối { title: '...', detail: '...' } dán xuống dưới,
-      //   nhớ có dấu phẩy (,) giữa các khối.
-      // - Muốn bớt luật: xóa cả khối đó đi.
+      // 3. LUẬT KHI CÀY THUÊ Ở CUỐI TRANG (GIỮ NGUYÊN THÔNG TIN CỦA BẠN)
       // =========================================================================
       const HIRE_RULES = [
         {
-          title: 'Cày Level và Item. Chưa Trade trái / bán trái và cày Levi -> Coming soon', // -- Sửa tiêu đề luật 1 tại đây
+          title: 'Cày Level và Item. Chưa Trade trái / bán trái và cày Levi -> Coming soon',
           detail: 'Chỉ cày Level và Lấy Item | Nâng cấp acc. Chưa Nhận Bán trái và Levi -> Coming soon'
         },
         {
-          title: 'Tắt xác minh 2 bước trước khi đưa acc', // -- Sửa tiêu đề luật 2 tại đây
+          title: 'Tắt xác minh 2 bước trước khi đưa acc',
           detail: 'Hãy tắt xác minh 2 bước trước khi đưa acc để Dev có thể vô cày cho bạn!'
         },
         {
-          title: 'Đưa tiền trước khi cày', // -- Sửa tiêu đề luật 3 tại đây
+          title: 'Đưa tiền trước khi cày',
           detail: 'Đưa tiền để Dev có thể vô cày cho bạn!'
         },
         {
-          title: 'Acc bị ban đền acc mới (Không tự ý xoá tài khoản)', // -- Sửa tiêu đề luật 4 tại đây
+          title: 'Acc bị ban đền acc mới (Không tự ý xoá tài khoản)',
           detail: 'Nếu acc bị ban sau khi cày thuê -> Đền acc mới (Không xoá tài khoản!)'
         },
         {
-          title: 'Đang cày mà vô game 3 lần -> Huỷ đơn + Không Hoàn tiền', // -- Sửa tiêu đề luật 4 tại đây
+          title: 'Đang cày mà vô game 3 lần -> Huỷ đơn + Không Hoàn tiền',
           detail: 'Nếu Dev đang cày mà bạn vô acc 3 lần -> Dev sẽ huỷ đơn không cày nữa + không hoàn tiền!'
         }
       ];
@@ -1834,7 +1871,7 @@
           const delay = Math.min(idx * 14, 90);
           return `
             <button type="button" class="dropdown-option ${isChosen ? 'is-chosen' : ''}" role="option" aria-selected="${isChosen}" data-dropdown-id="${escapeHtml(item.id)}" style="animation-delay: ${delay}ms">
-              <div>
+              <div class="dropdown-opt-head">
                 <div class="dropdown-opt-name">${escapeHtml(item.title)}</div>
                 <div class="dropdown-opt-desc">${escapeHtml(item.desc)}</div>
               </div>
@@ -1849,7 +1886,7 @@
         if (!found) return;
 
         state.dropdownSelectedId = found.id;
-        els.dropdownCurrentText.textContent = `${found.title} — ${found.price}`;
+        els.dropdownCurrentText.textContent = found.title;
         els.customInput.classList.remove('is-error');
         els.customHint.classList.remove('is-shown');
 
@@ -1933,7 +1970,7 @@
         els.rulesList.innerHTML = HIRE_RULES.map((rule, index) => `
           <li class="rule-item">
             <span class="rule-index">${index + 1}</span>
-            <div>
+            <div class="rule-content">
               <h3 class="rule-title">${escapeHtml(rule.title)}</h3>
               <p class="rule-body">${escapeHtml(rule.detail)}</p>
             </div>
