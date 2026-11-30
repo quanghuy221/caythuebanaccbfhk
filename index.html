@@ -199,7 +199,7 @@
     }
 
     /* =====================================================================
-       3. HEADER FLUENT GLASS — GÓC PHẢI: ZALO DEV 1 & ZALO DEV 2
+       3. HEADER FLUENT GLASS — ZALO DEV 1 & 2 + KHUNG NGÀY GIỜ VN GÓC PHẢI
        ===================================================================== */
     .site-header {
       position: sticky;
@@ -208,21 +208,30 @@
       padding: max(10px, env(safe-area-inset-top)) clamp(12px, 4vw, 40px) 8px;
     }
 
-    .header-bar {
+    .header-shell {
       max-width: 1200px;
       margin: 0 auto;
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      justify-content: space-between;
+      justify-content: flex-end;
       gap: 10px;
-      padding: 8px 10px 8px 14px;
-      border-radius: 999px;
       animation: navDropIn 0.5s var(--spring) both;
     }
 
     @keyframes navDropIn {
       0% { opacity: 0; transform: translate3d(0, -14px, 0); }
       100% { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+
+    .header-bar {
+      flex: 1 1 560px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 10px 8px 14px;
+      border-radius: 999px;
     }
 
     .brand {
@@ -303,6 +312,101 @@
       flex-shrink: 0;
     }
 
+    /* Khung Ngày Giờ Tháng Năm (Giờ Việt Nam) góc phải */
+    .vn-clock-card {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 15px;
+      border-radius: 999px;
+      transition: transform 0.28s var(--spring);
+    }
+
+    @media (hover: hover) {
+      .vn-clock-card:hover {
+        transform: translate3d(0, -2px, 0);
+      }
+    }
+
+    .vn-clock-badge {
+      width: 28px;
+      height: 28px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: var(--aurora-cyan);
+      background: linear-gradient(135deg, rgba(0, 240, 255, 0.22), rgba(93, 52, 208, 0.38));
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    }
+
+    .vn-clock-meta {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.18;
+      min-width: 0;
+    }
+
+    .vn-clock-time-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .vn-clock-time {
+      font-size: 0.92rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: #FFFFFF;
+    }
+
+    .vn-clock-colon {
+      display: inline-block;
+      color: var(--aurora-cyan);
+      animation: colonPulse 1s ease-in-out infinite;
+    }
+
+    @keyframes colonPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+
+    .vn-clock-sec {
+      display: inline-block;
+      min-width: 1.45em;
+      color: #A5F3FC;
+      transition: transform 0.22s var(--spring), opacity 0.22s ease;
+    }
+
+    .vn-clock-sec.is-tick {
+      animation: secPop 0.32s var(--spring);
+    }
+
+    @keyframes secPop {
+      0% { transform: translate3d(0, -3px, 0); opacity: 0.55; }
+      100% { transform: translate3d(0, 0, 0); opacity: 1; }
+    }
+
+    .vn-clock-zone {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+      color: #A5F3FC;
+      background: rgba(0, 240, 255, 0.14);
+      border: 1px solid rgba(0, 240, 255, 0.3);
+    }
+
+    .vn-clock-date {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      margin-top: 1px;
+    }
+
     /* =====================================================================
        4. HERO — OVERSIZED AURORA DISPLAY
        ===================================================================== */
@@ -315,7 +419,7 @@
 
     .hero {
       position: relative;
-      padding: clamp(22px, 4.5vw, 58px) 0 clamp(16px, 3vw, 32px);
+      padding: clamp(20px, 4.2vw, 54px) 0 clamp(16px, 3vw, 32px);
     }
 
     .hero-stagger {
@@ -493,7 +597,6 @@
 
     /* =====================================================================
        6. THANH TRỎ CHỌN DỊCH VỤ + HOẶC TỰ ĐIỀN DỊCH VỤ + XÁC NHẬN
-       (CHỐNG TRÀN TUYỆT ĐỐI KHI TITLE / DESC / PRICE DÀI)
        ===================================================================== */
     .panel-view {
       display: none;
@@ -639,7 +742,6 @@
       gap: 8px;
     }
 
-    /* Thẻ chọn trong dropdown xếp dọc gọn gàng để chữ dài & giá dài không bao giờ tràn */
     .dropdown-option {
       width: 100%;
       min-width: 0;
@@ -724,7 +826,6 @@
       word-break: break-word;
     }
 
-    /* Dải phân cách "Hoặc" + Khung tự điền dịch vụ & nút Xác nhận */
     .or-divider {
       display: flex;
       align-items: center;
@@ -849,7 +950,6 @@
       animation: optionSlideIn 0.24s var(--spring) both;
     }
 
-    /* Hộp kết quả Fluent Glass: tự co giãn đẹp khi tên/mô tả/giá dài trên mọi màn hình */
     .selected-result-box {
       display: none;
       margin-top: 20px;
@@ -1266,8 +1366,18 @@
       margin-bottom: 16px;
     }
 
-    /* Tối ưu màn hình nhỏ điện thoại */
+    /* Tối ưu màn hình tablet / điện thoại nhỏ */
+    @media (max-width: 920px) {
+      .header-bar {
+        flex-basis: 100%;
+      }
+    }
+
     @media (max-width: 560px) {
+      .header-shell {
+        gap: 7px;
+      }
+
       .header-bar {
         padding: 7px 9px;
         gap: 6px;
@@ -1296,6 +1406,24 @@
       .zalo-icon {
         width: 13px;
         height: 13px;
+      }
+
+      .vn-clock-card {
+        padding: 6px 12px;
+        gap: 8px;
+      }
+
+      .vn-clock-badge {
+        width: 24px;
+        height: 24px;
+      }
+
+      .vn-clock-time {
+        font-size: 0.82rem;
+      }
+
+      .vn-clock-date {
+        font-size: 0.68rem;
       }
 
       .btn-confirm {
@@ -1333,45 +1461,65 @@
   <!-- Toàn bộ giao diện đặt trong #app-shell để tách khỏi DOM khi bị soi code / bật F12 -->
   <div id="app-shell">
     <header class="site-header">
-      <div class="header-bar fluent-crystal fluent-blur-desktop">
-        <a href="#top" class="brand">
-          <span class="brand-mark" aria-hidden="true">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+      <div class="header-shell">
+        <div class="header-bar fluent-crystal fluent-blur-desktop">
+          <a href="#top" class="brand">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+              </svg>
+            </span>
+            <span class="brand-name" id="brand-name-text">Cày Thuê Blox Fruits</span>
+          </a>
+
+          <!-- ZALO DEV 1 & ZALO DEV 2 -->
+          <nav class="header-zalo-group" aria-label="Zalo hỗ trợ">
+            <a
+              id="header-zalo-1"
+              class="zalo-pill zalo-pill--one glass-glint"
+              href="https://zaloapp.com/qr/p/1j3vgsm62rqom"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg class="zalo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+              </svg>
+              <span>Zalo Dev 1</span>
+            </a>
+
+            <a
+              id="header-zalo-2"
+              class="zalo-pill zalo-pill--two glass-glint"
+              href="https://zaloapp.com/qr/p/tmdo55wkhkvz"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg class="zalo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+              </svg>
+              <span>Zalo Dev 2</span>
+            </a>
+          </nav>
+        </div>
+
+        <!-- KHUNG NGÀY GIỜ THÁNG NĂM (GIỜ VIỆT NAM) Ở GÓC PHẢI -->
+        <div class="vn-clock-card fluent-crystal fluent-blur-desktop glass-glint" aria-label="Ngày giờ Việt Nam hiện tại">
+          <span class="vn-clock-badge" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10" />
+              <polyline points="12 6 12 12 16 14" />
             </svg>
           </span>
-          <span class="brand-name" id="brand-name-text">Cày Thuê Blox Fruits</span>
-        </a>
-
-        <!-- GÓC PHẢI: ZALO DEV 1 & ZALO DEV 2 -->
-        <!-- Dán link Zalo vào href="..." bên dưới HOẶC điền ở SITE_CONFIG trong phần <script> -->
-        <nav class="header-zalo-group" aria-label="Zalo hỗ trợ">
-          <a
-            id="header-zalo-1"
-            class="zalo-pill zalo-pill--one glass-glint"
-            href="https://zaloapp.com/qr/p/1j3vgsm62rqom"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <svg class="zalo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
-            </svg>
-            <span>Zalo Dev 1</span>
-          </a>
-
-          <a
-            id="header-zalo-2"
-            class="zalo-pill zalo-pill--two glass-glint"
-            href="https://zaloapp.com/qr/p/tmdo55wkhkvz"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <svg class="zalo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
-            </svg>
-            <span>Zalo Dev 2</span>
-          </a>
-        </nav>
+          <div class="vn-clock-meta">
+            <div class="vn-clock-time-row">
+              <span class="vn-clock-time">
+                <span id="vn-hour">--</span><span class="vn-clock-colon">:</span><span id="vn-min">--</span><span class="vn-clock-colon">:</span><span id="vn-sec" class="vn-clock-sec">--</span>
+              </span>
+              <span class="vn-clock-zone">Giờ VN</span>
+            </div>
+            <div class="vn-clock-date" id="vn-date">Đang cập nhật ngày...</div>
+          </div>
+        </div>
       </div>
     </header>
 
@@ -1463,7 +1611,6 @@
                 </p>
               </div>
 
-              <!-- Thanh trỏ xuống chọn dịch vụ có sẵn -->
               <div class="service-dropdown" id="service-dropdown">
                 <button
                   type="button"
@@ -1584,7 +1731,7 @@
         </div>
       </section>
 
-      <!-- CUỐI TRANG: LUẬT KHI CÀY THUÊ (TỰ GHI TRONG MẢNG HIRE_RULES Ở SCRIPT) -->
+      <!-- CUỐI TRANG: LUẬT KHI CÀY THUÊ -->
       <section class="rules-section" id="luat-cay-thue">
         <div class="container">
           <div class="rules-panel fluent-crystal reveal-item">
@@ -1745,6 +1892,11 @@
         dev1Link: document.getElementById('dev-1-link'),
         dev2Link: document.getElementById('dev-2-link'),
 
+        vnHour: document.getElementById('vn-hour'),
+        vnMin: document.getElementById('vn-min'),
+        vnSec: document.getElementById('vn-sec'),
+        vnDate: document.getElementById('vn-date'),
+
         tabOpenTasks: document.getElementById('tab-open-tasks'),
         tabMuaAcc: document.getElementById('tab-mua-acc'),
         tabMuaTrai: document.getElementById('tab-mua-trai'),
@@ -1771,6 +1923,64 @@
 
         rulesList: document.getElementById('rules-list')
       };
+
+      // =========================================================================
+      // ĐỒNG HỒ NGÀY GIỜ THÁNG NĂM VIỆT NAM (ASIA/HO_CHI_MINH) — NHẸ & MƯỢT
+      // =========================================================================
+      const vnTimeFmt = new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Asia/Ho_Chi_Minh',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: false
+      });
+
+      const vnDateFmt = new Intl.DateTimeFormat('vi-VN', {
+        timeZone: 'Asia/Ho_Chi_Minh',
+        weekday: 'long',
+        day: '2-digit',
+        month: '2-digit',
+        year: 'numeric'
+      });
+
+      let lastSec = '';
+      let lastDateStr = '';
+
+      function updateVietnamClock() {
+        const now = new Date();
+        const parts = vnTimeFmt.formatToParts(now);
+        let hh = '--';
+        let mm = '--';
+        let ss = '--';
+
+        for (let i = 0; i < parts.length; i++) {
+          const p = parts[i];
+          if (p.type === 'hour') hh = p.value;
+          else if (p.type === 'minute') mm = p.value;
+          else if (p.type === 'second') ss = p.value;
+        }
+
+        if (els.vnHour.textContent !== hh) els.vnHour.textContent = hh;
+        if (els.vnMin.textContent !== mm) els.vnMin.textContent = mm;
+
+        if (lastSec !== ss) {
+          lastSec = ss;
+          els.vnSec.textContent = ss;
+          if (!rootEl.classList.contains('fluent-lite')) {
+            els.vnSec.classList.remove('is-tick');
+            requestAnimationFrame(() => {
+              els.vnSec.classList.add('is-tick');
+            });
+          }
+        }
+
+        const rawDate = vnDateFmt.format(now);
+        const formattedDate = rawDate.charAt(0).toUpperCase() + rawDate.slice(1);
+        if (lastDateStr !== formattedDate) {
+          lastDateStr = formattedDate;
+          els.vnDate.textContent = formattedDate;
+        }
+      }
 
       function applySiteConfig() {
         if (SITE_CONFIG.brandName) {
@@ -1901,7 +2111,6 @@
         setDropdownOpen(false);
       }
 
-      // Xử lý khi người dùng tự điền dịch vụ và bấm Xác nhận
       els.customForm.addEventListener('submit', (e) => {
         e.preventDefault();
         const customValue = els.customInput.value.trim();
@@ -2150,6 +2359,18 @@
 
       // Khởi tạo
       applySiteConfig();
+      updateVietnamClock();
+      setInterval(() => {
+        if (!isLocked && !document.hidden) {
+          updateVietnamClock();
+        }
+      }, 1000);
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && !isLocked) {
+          updateVietnamClock();
+        }
+      });
+
       renderDropdownOptions();
       renderRules();
       observeReveals();
