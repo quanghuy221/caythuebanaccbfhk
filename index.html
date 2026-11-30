@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#04010E" />
-  <title>Dịch Vụ Cày Thuê Blox Fruits</title>
+  <title>Dịch Vụ Cày Thuê Blox Fruits by H và K</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -22,7 +22,7 @@
       --text-secondary: rgba(236, 242, 255, 0.86);
       --text-muted: rgba(203, 213, 235, 0.66);
 
-      --spring: cubic-bezier(0.22, 1.28, 0.36, 1);
+      --spring: cubic-bezier(0.22, 1.26, 0.36, 1);
       --glide: cubic-bezier(0.16, 1, 0.3, 1);
     }
 
@@ -60,7 +60,7 @@
     }
 
     /* =====================================================================
-       1. NỀN CỰC QUANG TĨNH ĐA LỚP + 2 LUỒNG SÁNG NHẸ (0% LAG KHI CUỘN)
+       1. NỀN CỰC QUANG TĨNH ĐA LỚP (CONTAIN: STRICT — 0% LAG KHI CUỘN)
        ===================================================================== */
     .aurora-stage {
       position: fixed;
@@ -71,14 +71,13 @@
       contain: strict;
       transform: translateZ(0);
       background:
-        radial-gradient(95% 65% at 12% 6%, rgba(109, 40, 217, 0.64) 0%, transparent 56%),
-        radial-gradient(85% 60% at 88% 14%, rgba(255, 0, 110, 0.48) 0%, transparent 54%),
-        radial-gradient(95% 70% at 50% 96%, rgba(0, 240, 255, 0.34) 0%, transparent 58%),
+        radial-gradient(95% 65% at 12% 6%, rgba(109, 40, 217, 0.66) 0%, transparent 56%),
+        radial-gradient(85% 60% at 88% 14%, rgba(255, 0, 110, 0.5) 0%, transparent 54%),
+        radial-gradient(95% 70% at 50% 96%, rgba(0, 240, 255, 0.36) 0%, transparent 58%),
         radial-gradient(60% 45% at 74% 58%, rgba(59, 130, 246, 0.24) 0%, transparent 62%),
         linear-gradient(155deg, #04010E 0%, #150742 48%, #070316 100%);
     }
 
-    /* Chỉ chạy chuyển động nền cực quang trên PC mạnh (pointer: fine), điện thoại giữ nền tĩnh siêu mượt */
     .aurora-glow {
       display: none;
     }
@@ -93,8 +92,8 @@
       }
 
       .aurora-glow--1 {
-        width: 540px;
-        height: 540px;
+        width: 520px;
+        height: 520px;
         top: -140px;
         left: -120px;
         background: radial-gradient(circle, rgba(139, 92, 246, 0.42) 0%, transparent 68%);
@@ -102,8 +101,8 @@
       }
 
       .aurora-glow--2 {
-        width: 480px;
-        height: 480px;
+        width: 460px;
+        height: 460px;
         bottom: -140px;
         right: -100px;
         background: radial-gradient(circle, rgba(0, 240, 255, 0.3) 0%, transparent 68%);
@@ -126,38 +125,35 @@
     }
 
     /* =====================================================================
-       2. FLUENT CRYSTAL GLASS UI — TRONG SUỐT PHA LÊ KHÔNG CẦN BLUR NẶNG
+       2. FLUENT CRYSTAL GLASS UI — TRONG SUỐT PHA LÊ MƯỢT MỌI THIẾT BỊ
        ===================================================================== */
     .fluent-crystal {
       position: relative;
       overflow: hidden;
       border: 1.25px solid transparent;
       background:
-        /* Ánh sáng kính trong suốt xuyên màu Aurora phía sau */
         linear-gradient(
           148deg,
-          rgba(255, 255, 255, 0.22) 0%,
+          rgba(255, 255, 255, 0.24) 0%,
           rgba(255, 255, 255, 0.06) 34%,
-          rgba(0, 240, 255, 0.06) 68%,
+          rgba(0, 240, 255, 0.07) 68%,
           rgba(255, 255, 255, 0.14) 100%
         ) padding-box,
         linear-gradient(rgba(16, 8, 46, 0.34), rgba(10, 5, 30, 0.4)) padding-box,
-        /* Viền lăng kính Fluent Acrylic */
         linear-gradient(
           132deg,
-          rgba(255, 255, 255, 0.78) 0%,
-          rgba(0, 240, 255, 0.52) 28%,
+          rgba(255, 255, 255, 0.8) 0%,
+          rgba(0, 240, 255, 0.54) 28%,
           rgba(255, 255, 255, 0.14) 54%,
-          rgba(255, 0, 110, 0.52) 82%,
-          rgba(255, 255, 255, 0.56) 100%
+          rgba(255, 0, 110, 0.54) 82%,
+          rgba(255, 255, 255, 0.58) 100%
         ) border-box;
       box-shadow:
-        0 10px 26px rgba(2, 1, 12, 0.34),
-        inset 0 1px 0 rgba(255, 255, 255, 0.46),
-        inset 0 14px 24px -18px rgba(255, 255, 255, 0.32);
+        0 10px 24px rgba(2, 1, 12, 0.32),
+        inset 0 1px 0 rgba(255, 255, 255, 0.48),
+        inset 0 14px 24px -18px rgba(255, 255, 255, 0.34);
     }
 
-    /* Chỉ bật backdrop-filter nhẹ trên máy tính cấu hình tốt */
     @media (hover: hover) and (pointer: fine) {
       html:not(.fluent-lite) .fluent-blur-desktop {
         backdrop-filter: blur(10px) saturate(135%);
@@ -165,7 +161,6 @@
       }
     }
 
-    /* Ánh sáng lướt ngang pure CSS */
     .glass-glint::after {
       content: "";
       position: absolute;
@@ -178,12 +173,12 @@
         105deg,
         transparent 0%,
         rgba(255, 255, 255, 0.03) 34%,
-        rgba(255, 255, 255, 0.22) 50%,
+        rgba(255, 255, 255, 0.24) 50%,
         rgba(255, 255, 255, 0.03) 66%,
         transparent 100%
       );
       transform: translate3d(-180%, 0, 0) skewX(-18deg);
-      transition: transform 0.68s var(--glide);
+      transition: transform 0.65s var(--glide);
     }
 
     @media (hover: hover) {
@@ -211,11 +206,11 @@
       gap: 10px;
       padding: 8px 10px 8px 14px;
       border-radius: 999px;
-      animation: navDropIn 0.55s var(--spring) both;
+      animation: navDropIn 0.5s var(--spring) both;
     }
 
     @keyframes navDropIn {
-      0% { opacity: 0; transform: translate3d(0, -16px, 0); }
+      0% { opacity: 0; transform: translate3d(0, -14px, 0); }
       100% { opacity: 1; transform: translate3d(0, 0, 0); }
     }
 
@@ -267,16 +262,16 @@
       white-space: nowrap;
       position: relative;
       overflow: hidden;
-      transition: transform 0.26s var(--spring);
+      transition: transform 0.24s var(--spring);
     }
 
     .zalo-pill--one {
-      background: linear-gradient(135deg, rgba(0, 240, 255, 0.34), rgba(59, 130, 246, 0.46));
+      background: linear-gradient(135deg, rgba(0, 240, 255, 0.36), rgba(59, 130, 246, 0.46));
       box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.56);
     }
 
     .zalo-pill--two {
-      background: linear-gradient(135deg, rgba(255, 0, 110, 0.36), rgba(168, 85, 247, 0.46));
+      background: linear-gradient(135deg, rgba(255, 0, 110, 0.38), rgba(168, 85, 247, 0.48));
       box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.56);
     }
 
@@ -297,7 +292,7 @@
     }
 
     /* =====================================================================
-       4. HERO — OVERSIZED AURORA DISPLAY (KHÔNG TEXT-SHADOW NẶNG TRÊN CHỮ LỚN)
+       4. HERO — OVERSIZED AURORA DISPLAY
        ===================================================================== */
     .container {
       width: 100%;
@@ -308,21 +303,21 @@
 
     .hero {
       position: relative;
-      padding: clamp(24px, 5vw, 62px) 0 clamp(18px, 3.2vw, 34px);
+      padding: clamp(22px, 4.5vw, 58px) 0 clamp(16px, 3vw, 32px);
     }
 
     .hero-stagger {
       opacity: 0;
-      transform: translate3d(0, 18px, 0);
-      animation: heroGlideUp 0.58s var(--spring) forwards;
+      transform: translate3d(0, 16px, 0);
+      animation: heroGlideUp 0.52s var(--spring) forwards;
     }
 
-    .hero-stagger--1 { animation-delay: 0.04s; }
-    .hero-stagger--2 { animation-delay: 0.1s; }
-    .hero-stagger--3 { animation-delay: 0.16s; }
+    .hero-stagger--1 { animation-delay: 0.03s; }
+    .hero-stagger--2 { animation-delay: 0.08s; }
+    .hero-stagger--3 { animation-delay: 0.14s; }
 
     @keyframes heroGlideUp {
-      0% { opacity: 0; transform: translate3d(0, 18px, 0); }
+      0% { opacity: 0; transform: translate3d(0, 16px, 0); }
       100% { opacity: 1; transform: translate3d(0, 0, 0); }
     }
 
@@ -330,7 +325,7 @@
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      padding: 9px 18px;
+      padding: 8px 17px;
       border-radius: 999px;
       font-size: 0.875rem;
       font-weight: 600;
@@ -343,13 +338,13 @@
       height: 9px;
       border-radius: 50%;
       background: var(--aurora-cyan);
-      box-shadow: 0 0 10px var(--aurora-cyan);
+      box-shadow: 0 0 8px var(--aurora-cyan);
       animation: pulseOrb 2.4s ease-in-out infinite;
     }
 
     @keyframes pulseOrb {
       0%, 100% { transform: scale(1); opacity: 0.85; }
-      50% { transform: scale(1.38); opacity: 1; }
+      50% { transform: scale(1.36); opacity: 1; }
     }
 
     .hero-title {
@@ -374,14 +369,14 @@
     }
 
     .hero-lead {
-      max-width: 640px;
-      font-size: clamp(1rem, 2vw, 1.16rem);
+      max-width: 660px;
+      font-size: clamp(1rem, 2vw, 1.15rem);
       color: var(--text-secondary);
       line-height: 1.62;
     }
 
     /* =====================================================================
-       5. HAI THẺ FLUENT CHỌN Ở TRÊN: MỞ THANH CHỌN NHIỆM VỤ & MUA ACC
+       5. BA MỤC CHÍNH: CÀY THUÊ | MUA ACC | MUA TRÁI ÁC QUỶ RƯƠNG & VĨNH VIỄN
        ===================================================================== */
     .mode-section {
       padding: clamp(10px, 2.5vw, 18px) 0 clamp(24px, 4.5vw, 44px);
@@ -389,8 +384,8 @@
 
     .mode-switcher-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
-      gap: clamp(14px, 2.2vw, 20px);
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+      gap: clamp(12px, 2vw, 18px);
       margin-bottom: clamp(20px, 3.5vw, 28px);
     }
 
@@ -398,28 +393,28 @@
       text-align: left;
       width: 100%;
       cursor: pointer;
-      padding: clamp(20px, 3vw, 28px);
-      border-radius: 28px;
+      padding: clamp(18px, 2.6vw, 24px);
+      border-radius: 26px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 16px;
-      transition: transform 0.28s var(--spring);
+      transition: transform 0.25s var(--spring);
     }
 
     .mode-card.is-active {
       background:
         linear-gradient(
           145deg,
-          rgba(255, 255, 255, 0.26) 0%,
-          rgba(0, 240, 255, 0.11) 46%,
-          rgba(255, 0, 110, 0.14) 100%
+          rgba(255, 255, 255, 0.28) 0%,
+          rgba(0, 240, 255, 0.12) 46%,
+          rgba(255, 0, 110, 0.15) 100%
         ) padding-box,
         linear-gradient(rgba(30, 14, 76, 0.42), rgba(22, 10, 58, 0.44)) padding-box,
-        linear-gradient(132deg, rgba(0, 240, 255, 0.94), rgba(255, 255, 255, 0.72), rgba(255, 0, 110, 0.92)) border-box;
+        linear-gradient(132deg, rgba(0, 240, 255, 0.96), rgba(255, 255, 255, 0.74), rgba(255, 0, 110, 0.94)) border-box;
       box-shadow:
-        0 14px 32px rgba(93, 52, 208, 0.28),
-        inset 0 1.5px 0 rgba(255, 255, 255, 0.58),
+        0 14px 30px rgba(93, 52, 208, 0.26),
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.6),
         inset 0 16px 28px -18px rgba(255, 255, 255, 0.34);
     }
 
@@ -444,7 +439,7 @@
     .mode-badge {
       padding: 6px 13px;
       border-radius: 999px;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
       background: linear-gradient(135deg, rgba(0, 240, 255, 0.26), rgba(59, 130, 246, 0.3));
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.46);
@@ -457,29 +452,30 @@
     }
 
     .mode-title {
-      font-size: clamp(1.34rem, 2.8vw, 1.78rem);
+      font-size: clamp(1.22rem, 2.2vw, 1.52rem);
       font-weight: 800;
-      letter-spacing: -0.03em;
+      letter-spacing: -0.028em;
+      line-height: 1.2;
       margin-bottom: 6px;
     }
 
     .mode-desc {
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       color: var(--text-secondary);
-      line-height: 1.56;
+      line-height: 1.54;
     }
 
     .mode-foot {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 700;
       color: var(--aurora-cyan);
     }
 
     /* =====================================================================
-       6. THANH TRỎ CHỌN DỊCH VỤ + KẾT QUẢ GIÁ & 2 ZALO
+       6. THANH TRỎ CHỌN DỊCH VỤ (100% GPU COMPOSITOR — ZERO REFLOW LAG)
        ===================================================================== */
     .panel-view {
       display: none;
@@ -487,11 +483,11 @@
 
     .panel-view.is-active {
       display: block;
-      animation: fluentPanelEnter 0.36s var(--spring) both;
+      animation: fluentPanelEnter 0.32s var(--spring) both;
     }
 
     @keyframes fluentPanelEnter {
-      0% { opacity: 0; transform: translate3d(0, 12px, 0); }
+      0% { opacity: 0; transform: translate3d(0, 10px, 0); }
       100% { opacity: 1; transform: translate3d(0, 0, 0); }
     }
 
@@ -539,14 +535,14 @@
       box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.46);
       position: relative;
       overflow: hidden;
-      transition: transform 0.26s var(--spring);
+      transition: transform 0.24s var(--spring);
     }
 
     .service-dropdown.is-open .dropdown-trigger {
       background:
         linear-gradient(135deg, rgba(255, 255, 255, 0.24), rgba(0, 240, 255, 0.08)) padding-box,
         linear-gradient(rgba(16, 8, 44, 0.48), rgba(16, 8, 44, 0.48)) padding-box,
-        linear-gradient(130deg, rgba(0, 240, 255, 0.9), rgba(255, 255, 255, 0.68), rgba(255, 0, 110, 0.82)) border-box;
+        linear-gradient(130deg, rgba(0, 240, 255, 0.92), rgba(255, 255, 255, 0.68), rgba(255, 0, 110, 0.84)) border-box;
     }
 
     .dropdown-trigger:active {
@@ -580,36 +576,28 @@
       height: 22px;
       flex-shrink: 0;
       color: var(--aurora-cyan);
-      transition: transform 0.32s var(--spring);
+      transition: transform 0.28s var(--spring);
     }
 
     .service-dropdown.is-open .dropdown-chevron {
       transform: rotate(180deg);
     }
 
-    /* Menu trỏ xuống dùng grid-template-rows + opacity mượt trên mọi máy */
+    /* Dùng display + transform GPU thay cho grid-template-rows để không gây layout lag trên máy yếu */
     .dropdown-menu-wrap {
-      display: grid;
-      grid-template-rows: 0fr;
-      opacity: 0;
-      margin-top: 0;
-      transform: translate3d(0, -6px, 0);
-      transition:
-        grid-template-rows 0.32s var(--glide),
-        opacity 0.22s ease,
-        margin-top 0.28s var(--glide),
-        transform 0.32s var(--spring);
+      display: none;
+      margin-top: 10px;
+      transform-origin: top center;
     }
 
     .service-dropdown.is-open .dropdown-menu-wrap {
-      grid-template-rows: 1fr;
-      opacity: 1;
-      margin-top: 10px;
-      transform: translate3d(0, 0, 0);
+      display: block;
+      animation: menuSpringOpen 0.28s var(--spring) both;
     }
 
-    .dropdown-menu-inner {
-      overflow: hidden;
+    @keyframes menuSpringOpen {
+      0% { opacity: 0; transform: translate3d(0, -8px, 0) scale(0.985); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
     }
 
     .dropdown-list {
@@ -622,7 +610,7 @@
       border: 1.25px solid transparent;
       background:
         linear-gradient(155deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.04)) padding-box,
-        linear-gradient(rgba(12, 6, 36, 0.86), rgba(12, 6, 36, 0.86)) padding-box,
+        linear-gradient(rgba(12, 6, 36, 0.88), rgba(12, 6, 36, 0.88)) padding-box,
         linear-gradient(132deg, rgba(255, 255, 255, 0.56), rgba(0, 240, 255, 0.4), rgba(255, 0, 110, 0.4)) border-box;
       box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.4);
       display: flex;
@@ -643,15 +631,15 @@
       text-align: left;
       background: rgba(255, 255, 255, 0.05);
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
-      transition: transform 0.24s var(--spring), background-color 0.18s ease;
+      transition: transform 0.22s var(--spring), background-color 0.16s ease;
     }
 
     .service-dropdown.is-open .dropdown-option {
-      animation: optionSlideIn 0.34s var(--spring) both;
+      animation: optionSlideIn 0.26s var(--spring) both;
     }
 
     @keyframes optionSlideIn {
-      0% { opacity: 0; transform: translate3d(0, 8px, 0); }
+      0% { opacity: 0; transform: translate3d(0, 6px, 0); }
       100% { opacity: 1; transform: translate3d(0, 0, 0); }
     }
 
@@ -710,11 +698,11 @@
 
     .selected-result-box.is-shown {
       display: block;
-      animation: resultBloom 0.38s var(--spring) both;
+      animation: resultBloom 0.34s var(--spring) both;
     }
 
     @keyframes resultBloom {
-      0% { opacity: 0; transform: translate3d(0, 12px, 0) scale(0.97); }
+      0% { opacity: 0; transform: translate3d(0, 10px, 0) scale(0.97); }
       100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
     }
 
@@ -805,7 +793,7 @@
       color: #FFFFFF;
       position: relative;
       overflow: hidden;
-      transition: transform 0.26s var(--spring);
+      transition: transform 0.24s var(--spring);
     }
 
     .btn-dev--1 {
@@ -832,7 +820,7 @@
       color: var(--text-primary);
       background: linear-gradient(135deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.06));
       box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.38);
-      transition: transform 0.24s var(--spring);
+      transition: transform 0.22s var(--spring);
     }
 
     @media (hover: hover) {
@@ -848,12 +836,24 @@
     }
 
     /* =====================================================================
-       7. MỤC MUA ACC — COMING SOON...
+       7. PANEL COMING SOON... (MUA ACC & MUA TRÁI ÁC QUỶ RƯƠNG VÀ VĨNH VIỄN)
        ===================================================================== */
     .coming-soon-box {
-      padding: clamp(34px, 6vw, 64px) clamp(20px, 4vw, 40px);
+      padding: clamp(32px, 5.5vw, 60px) clamp(20px, 4vw, 40px);
       border-radius: 30px;
       text-align: center;
+    }
+
+    .coming-soon-kicker {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #FBCFE8;
+      background: rgba(255, 0, 110, 0.2);
+      border: 1px solid rgba(255, 0, 110, 0.36);
+      margin-bottom: 14px;
     }
 
     .coming-soon-title {
@@ -868,7 +868,7 @@
     }
 
     .coming-soon-desc {
-      max-width: 520px;
+      max-width: 540px;
       margin: 0 auto 24px;
       color: var(--text-secondary);
       font-size: 0.98rem;
@@ -892,7 +892,7 @@
       overflow: hidden;
       background: linear-gradient(125deg, var(--aurora-violet), var(--aurora-magenta), #00C8FF);
       box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.54);
-      transition: transform 0.26s var(--spring);
+      transition: transform 0.24s var(--spring);
     }
 
     @media (hover: hover) {
@@ -949,7 +949,7 @@
         linear-gradient(135deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.03)),
         rgba(12, 6, 32, 0.32);
       box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.28);
-      transition: transform 0.26s var(--spring);
+      transition: transform 0.24s var(--spring);
     }
 
     @media (hover: hover) {
@@ -986,8 +986,8 @@
 
     .reveal-item {
       opacity: 0;
-      transform: translate3d(0, 18px, 0);
-      transition: opacity 0.45s var(--glide), transform 0.55s var(--spring);
+      transform: translate3d(0, 16px, 0);
+      transition: opacity 0.42s var(--glide), transform 0.48s var(--spring);
     }
 
     .reveal-item.is-visible {
@@ -1020,7 +1020,7 @@
 
     #devtools-guard.is-active {
       display: grid;
-      animation: guardPop 0.28s var(--spring);
+      animation: guardPop 0.26s var(--spring);
     }
 
     @keyframes guardPop {
@@ -1198,7 +1198,7 @@
         </div>
       </section>
 
-      <!-- CHỌN Ở TRÊN: MỞ THANH CHỌN NHIỆM VỤ & MUA ACC (COMING SOON...) -->
+      <!-- CHỌN Ở TRÊN: MỞ THANH CHỌN NHIỆM VỤ | MUA ACC | MUA TRÁI ÁC QUỶ RƯƠNG VÀ VĨNH VIỄN -->
       <section class="mode-section" id="chon-muc">
         <div class="container">
           <div class="mode-switcher-grid" role="tablist" aria-label="Chọn dịch vụ chính">
@@ -1237,10 +1237,28 @@
                 </svg>
               </span>
             </button>
+
+            <button type="button" class="mode-card fluent-crystal glass-glint" id="tab-mua-trai" role="tab" aria-selected="false">
+              <div>
+                <div class="mode-card-head">
+                  <span class="mode-badge mode-badge--soon">Coming soon...</span>
+                </div>
+                <h2 class="mode-title" style="margin-top: 14px;">Mua trái ác quỷ rương và vĩnh viễn</h2>
+                <p class="mode-desc">
+                  Mục mua trái ác quỷ rương và trái vĩnh viễn hiện đang ở trạng thái Coming soon...
+                </p>
+              </div>
+              <span class="mode-foot">
+                <span>Xem trạng thái</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6" />
+                </svg>
+              </span>
+            </button>
           </div>
 
-          <!-- PANEL CHÍNH: THANH TRỎ CHỌN DỊCH VỤ FLUENT GLASS -->
-          <div class="panel-view is-active" id="panel-cay-thue">
+          <!-- PANEL 1: THANH TRỎ CHỌN DỊCH VỤ CÀY THUÊ -->
+          <div class="panel-view is-active" id="panel-cay-thue" role="tabpanel">
             <div class="dropdown-studio fluent-crystal" id="dropdown-studio">
               <div class="studio-header">
                 <h2 class="studio-title">Thanh chọn dịch vụ cày thuê</h2>
@@ -1267,9 +1285,7 @@
                 </button>
 
                 <div class="dropdown-menu-wrap">
-                  <div class="dropdown-menu-inner">
-                    <div class="dropdown-list fluent-blur-desktop" id="dropdown-list" role="listbox" aria-label="Danh sách dịch vụ cày thuê"></div>
-                  </div>
+                  <div class="dropdown-list fluent-blur-desktop" id="dropdown-list" role="listbox" aria-label="Danh sách dịch vụ cày thuê"></div>
                 </div>
               </div>
 
@@ -1312,14 +1328,29 @@
             </div>
           </div>
 
-          <!-- PANEL MUA ACC (COMING SOON...) -->
-          <div class="panel-view" id="panel-mua-acc">
+          <!-- PANEL 2: MUA ACC (COMING SOON...) -->
+          <div class="panel-view" id="panel-mua-acc" role="tabpanel">
             <div class="coming-soon-box fluent-crystal">
+              <span class="coming-soon-kicker">Mua acc</span>
               <h2 class="coming-soon-title">Coming soon...</h2>
               <p class="coming-soon-desc">
                 Mục Mua acc hiện đang được hoàn thiện và sẽ mở sớm. Trong lúc chờ, bạn có thể quay lại thanh chọn dịch vụ cày thuê hoặc nhắn qua Zalo Dev 1 và Zalo Dev 2.
               </p>
-              <button type="button" class="btn-aurora glass-glint" id="back-to-boost-btn">
+              <button type="button" class="btn-aurora glass-glint" data-back-boost>
+                <span>Quay lại mở thanh chọn nhiệm vụ</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- PANEL 3: MUA TRÁI ÁC QUỶ RƯƠNG VÀ VĨNH VIỄN (COMING SOON...) -->
+          <div class="panel-view" id="panel-mua-trai" role="tabpanel">
+            <div class="coming-soon-box fluent-crystal">
+              <span class="coming-soon-kicker">Mua trái ác quỷ rương và vĩnh viễn</span>
+              <h2 class="coming-soon-title">Coming soon...</h2>
+              <p class="coming-soon-desc">
+                Mục Mua trái ác quỷ rương và vĩnh viễn hiện đang chuẩn bị ra mắt. Trong lúc chờ, bạn có thể quay lại thanh chọn dịch vụ cày thuê hoặc liên hệ Zalo Dev 1 và Zalo Dev 2.
+              </p>
+              <button type="button" class="btn-aurora glass-glint" data-back-boost>
                 <span>Quay lại mở thanh chọn nhiệm vụ</span>
               </button>
             </div>
@@ -1513,9 +1544,10 @@
 
         tabOpenTasks: document.getElementById('tab-open-tasks'),
         tabMuaAcc: document.getElementById('tab-mua-acc'),
+        tabMuaTrai: document.getElementById('tab-mua-trai'),
         panelCayThue: document.getElementById('panel-cay-thue'),
         panelMuaAcc: document.getElementById('panel-mua-acc'),
-        backToBoostBtn: document.getElementById('back-to-boost-btn'),
+        panelMuaTrai: document.getElementById('panel-mua-trai'),
 
         dropdownStudio: document.getElementById('dropdown-studio'),
         dropdown: document.getElementById('service-dropdown'),
@@ -1562,17 +1594,21 @@
 
       function switchMode(mode, autoOpenDropdown = false) {
         state.activeMode = mode;
-        const isBoost = mode === 'cay-thue';
 
-        els.tabOpenTasks.classList.toggle('is-active', isBoost);
-        els.tabOpenTasks.setAttribute('aria-selected', String(isBoost));
-        els.tabMuaAcc.classList.toggle('is-active', !isBoost);
-        els.tabMuaAcc.setAttribute('aria-selected', String(!isBoost));
+        const modeMap = {
+          'cay-thue': { tab: els.tabOpenTasks, panel: els.panelCayThue },
+          'mua-acc': { tab: els.tabMuaAcc, panel: els.panelMuaAcc },
+          'mua-trai': { tab: els.tabMuaTrai, panel: els.panelMuaTrai }
+        };
 
-        els.panelCayThue.classList.toggle('is-active', isBoost);
-        els.panelMuaAcc.classList.toggle('is-active', !isBoost);
+        Object.entries(modeMap).forEach(([key, entry]) => {
+          const active = key === mode;
+          entry.tab.classList.toggle('is-active', active);
+          entry.tab.setAttribute('aria-selected', String(active));
+          entry.panel.classList.toggle('is-active', active);
+        });
 
-        if (isBoost && autoOpenDropdown) {
+        if (mode === 'cay-thue' && autoOpenDropdown) {
           setDropdownOpen(true);
           els.dropdownStudio.scrollIntoView({ behavior: 'smooth', block: 'center' });
         }
@@ -1595,14 +1631,21 @@
         switchMode('mua-acc', false);
       });
 
-      els.backToBoostBtn.addEventListener('click', () => {
-        switchMode('cay-thue', true);
+      els.tabMuaTrai.addEventListener('click', () => {
+        setDropdownOpen(false);
+        switchMode('mua-trai', false);
+      });
+
+      document.querySelectorAll('[data-back-boost]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          switchMode('cay-thue', true);
+        });
       });
 
       function renderDropdownOptions() {
         els.dropdownList.innerHTML = SERVICE_CATALOG.map((item, idx) => {
           const isChosen = state.dropdownSelectedId === item.id;
-          const delay = Math.min(idx * 24, 150);
+          const delay = Math.min(idx * 14, 90);
           return `
             <button type="button" class="dropdown-option ${isChosen ? 'is-chosen' : ''}" role="option" aria-selected="${isChosen}" data-dropdown-id="${escapeHtml(item.id)}" style="animation-delay: ${delay}ms">
               <div>
@@ -1657,7 +1700,7 @@
           els.dropdown.contains(e.target) ||
           els.tabOpenTasks.contains(e.target) ||
           els.reselectBtn.contains(e.target) ||
-          els.backToBoostBtn.contains(e.target);
+          Boolean(e.target.closest('[data-back-boost]'));
 
         if (!clickedInside && els.dropdown.classList.contains('is-open')) {
           setDropdownOpen(false);
@@ -1855,5 +1898,3 @@
   </script>
 </body>
 </html>
-
-<!-- By Huy and Khánh -->
