@@ -49,16 +49,26 @@
       -webkit-font-smoothing: antialiased;
       user-select: none;
       -webkit-user-select: none;
+      -webkit-touch-callout: none;
       touch-action: manipulation;
     }
 
-    /* Cho phép gõ, chọn và dán chữ mượt trên iOS/Android & PC */
+    /* Chặn in / xuất PDF qua Ctrl+P hoặc menu trình duyệt */
+    @media print {
+      html, body {
+        display: none !important;
+        visibility: hidden !important;
+      }
+    }
+
+    /* Cho phép gõ, chọn và dán chữ mượt riêng trong ô nhập dịch vụ */
     input,
     textarea {
       font-family: inherit;
       color: inherit;
       user-select: text;
       -webkit-user-select: text;
+      -webkit-touch-callout: default;
     }
 
     a,
@@ -66,6 +76,7 @@
       font-family: inherit;
       color: inherit;
       -webkit-tap-highlight-color: transparent;
+      -webkit-user-drag: none;
     }
 
     /* =====================================================================
@@ -342,7 +353,6 @@
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
     }
 
-    /* Vòng cung ánh sáng xoay đều 60 giây quanh icon đồng hồ */
     .vn-clock-ring {
       position: absolute;
       inset: 0;
@@ -388,7 +398,7 @@
       opacity: 0.92;
     }
 
-    /* Hộp cuộn số 2 lớp cho giây (cố định chiều cao & rộng, không nhảy giật) */
+    /* Hộp cuộn số 2 lớp cho giây (cố định kích thước, zero-reflow) */
     .vn-sec-reel {
       position: relative;
       display: inline-block;
@@ -1349,7 +1359,7 @@
     }
 
     /* =====================================================================
-       9. CẢNH BÁO F12 / DEVTOOLS / SOI CODE
+       9. CẢNH BÁO F12 / DEVTOOLS / CTRL+S / CTRL+U / CTRL+P / SOI SOURCE
        ===================================================================== */
     #devtools-guard {
       position: fixed;
@@ -1808,7 +1818,7 @@
     </footer>
   </div>
 
-  <!-- Màn hình cảnh báo khi bật F12 / DevTools / Soi code -->
+  <!-- Màn hình cảnh báo khi bật F12 / DevTools / Ctrl+S / Ctrl+U / Soi source -->
   <div id="devtools-guard" role="alertdialog" aria-modal="true" aria-labelledby="guard-title">
     <div class="guard-card fluent-crystal">
       <div class="guard-icon" aria-hidden="true">
@@ -1818,9 +1828,9 @@
           <line x1="12" y1="16" x2="12.01" y2="16" />
         </svg>
       </div>
-      <h2 class="guard-title" id="guard-title">Đã phát hiện công cụ kiểm tra</h2>
+      <h2 class="guard-title" id="guard-title">Bảo vệ mã nguồn trang</h2>
       <p class="guard-text" id="guard-message">
-        Nội dung trang đã được tạm ẩn để bảo vệ mã nguồn. Vui lòng đóng F12 / Công cụ cho nhà phát triển để tiếp tục sử dụng trang bình thường.
+        Nội dung trang đã được tạm ẩn để bảo vệ mã nguồn. Vui lòng đóng công cụ kiểm tra hoặc thao tác sao chép/lưu trang để tiếp tục sử dụng.
       </p>
       <p class="guard-status" id="guard-status">Đang tạm ẩn giao diện...</p>
       <button type="button" class="btn-aurora glass-glint" id="guard-resume-btn">
@@ -1987,7 +1997,7 @@
       };
 
       // =========================================================================
-      // ĐỒNG HỒ GIỜ VIỆT NAM (CUỘN SỐ 2 LỚP MƯỢT KHÔNG GIẬT + ĐỒNG BỘ GIÂY THỰC)
+      // ĐỒNG HỒ GIỜ VIỆT NAM (CUỘN SỐ 2 LỚP ZERO-REFLOW + ĐỒNG BỘ GIÂY THỰC)
       // =========================================================================
       const vnTimeFmt = new Intl.DateTimeFormat('en-GB', {
         timeZone: 'Asia/Ho_Chi_Minh',
@@ -2026,16 +2036,17 @@
         const incoming = activeSlotIsA ? els.vnSecB : els.vnSecA;
         activeSlotIsA = !activeSlotIsA;
 
-        // Đặt sẵn số mới ở vị trí chờ dưới (không transition)
         incoming.style.transition = 'none';
         incoming.textContent = nextSec;
         incoming.className = 'vn-sec-slot';
-        // Đọc nhẹ transform trên đúng phần tử nhỏ này để chốt vị trí bắt đầu trước khi trượt vào
-        void incoming.offsetHeight;
-        incoming.style.transition = '';
 
-        outgoing.className = 'vn-sec-slot is-leaving';
-        incoming.className = 'vn-sec-slot is-current';
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            incoming.style.transition = '';
+            outgoing.className = 'vn-sec-slot is-leaving';
+            incoming.className = 'vn-sec-slot is-current';
+          });
+        });
       }
 
       function updateVietnamClock(instantSnap = false) {
@@ -2310,7 +2321,7 @@
       }
 
       // =========================================================================
-      // BẢO VỆ CHỐNG SOI CODE / BẬT F12 / ẨN ELEMENT & TỰ THẢ RA KHI ĐÓNG
+      // 4. BẢO VỆ MÃ NGUỒN TOÀN DIỆN (F12, CTRL+S, CTRL+U, CTRL+P, COPY, IFRAME)
       // =========================================================================
       const appShell = document.getElementById('app-shell');
       const guardEl = document.getElementById('devtools-guard');
@@ -2329,11 +2340,15 @@
         window.matchMedia('(pointer: fine)').matches &&
         !/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
 
+      function isEditableTarget(target) {
+        return target && (target === els.customInput || target.tagName === 'INPUT' || target.tagName === 'TEXTAREA');
+      }
+
       function detectDockedDevtools() {
         if (!isDesktopFinePointer) return false;
         const zoomScale = window.visualViewport ? window.visualViewport.scale : 1;
         if (Math.abs(zoomScale - 1) > 0.08) return false;
-        return (window.outerWidth - window.innerWidth > 180) || (window.outerHeight - window.innerHeight > 180);
+        return (window.outerWidth - window.innerWidth > 175) || (window.outerHeight - window.innerHeight > 175);
       }
 
       function detectTimingDevtools() {
@@ -2359,8 +2374,10 @@
         guardTitle.textContent = title;
         guardMessage.textContent = msg;
 
-        if (reason === 'devtools') {
-          guardStatus.textContent = 'Đóng F12 / Công cụ kiểm tra, trang sẽ tự mở lại ngay.';
+        if (reason === 'devtools' || reason === 'iframe') {
+          guardStatus.textContent = reason === 'iframe'
+            ? 'Không cho phép nhúng trang qua khung ngoài.'
+            : 'Đóng F12 / Công cụ kiểm tra, trang sẽ tự mở lại ngay.';
           guardResumeBtn.style.display = 'none';
         } else {
           guardStatus.textContent = 'Trang sẽ tự mở lại sau giây lát hoặc bạn bấm nút bên dưới.';
@@ -2369,12 +2386,13 @@
             if (!detectDockedDevtools()) {
               unlockPage();
             }
-          }, 2600);
+          }, 2400);
         }
       }
 
       function unlockPage() {
         if (!isLocked) return;
+        if (lockReason === 'iframe') return;
         if (detectDockedDevtools()) return;
 
         clearTimeout(shortcutAutoReleaseTimer);
@@ -2388,31 +2406,86 @@
         }
       }
 
+      // Chặn nhúng iframe từ website khác
+      if (window.top !== window.self) {
+        lockPage(
+          'iframe',
+          'Truy cập không hợp lệ',
+          'Trang này không hỗ trợ nhúng trong khung ngoài để bảo vệ mã nguồn.'
+        );
+      }
+
+      // Chặn chuột phải
       document.addEventListener('contextmenu', (e) => {
+        if (isEditableTarget(e.target)) return;
         e.preventDefault();
+        e.stopPropagation();
         lockPage(
           'contextmenu',
           'Chuột phải đã bị khóa',
-          'Chức năng chuột phải và kiểm tra phần tử tạm thời bị chặn trên trang này.'
+          'Chức năng chuột phải và kiểm tra phần tử bị chặn trên trang này.'
         );
-      });
+      }, true);
 
-      document.addEventListener('keydown', (e) => {
-        const key = (e.key || '').toUpperCase();
-        const isCtrlOrCmd = e.ctrlKey || e.metaKey;
-        const isDevShortcut =
-          key === 'F12' ||
-          (isCtrlOrCmd && e.shiftKey && ['I', 'J', 'C', 'K'].includes(key)) ||
-          (e.metaKey && e.altKey && ['I', 'J', 'C', 'U'].includes(key)) ||
-          (isCtrlOrCmd && key === 'U');
+      // Chặn bôi đen nội dung ngoài ô nhập dịch vụ
+      document.addEventListener('selectstart', (e) => {
+        if (isEditableTarget(e.target)) return;
+        e.preventDefault();
+      }, true);
 
-        if (isDevShortcut) {
+      // Chặn kéo thả link/nội dung ra ngoài
+      document.addEventListener('dragstart', (e) => {
+        e.preventDefault();
+      }, true);
+
+      // Chặn Copy / Cut ngoài ô nhập dịch vụ
+      ['copy', 'cut'].forEach((evtName) => {
+        document.addEventListener(evtName, (e) => {
+          if (isEditableTarget(document.activeElement) || isEditableTarget(e.target)) return;
           e.preventDefault();
           e.stopPropagation();
           lockPage(
             'shortcut',
-            'Phát hiện phím tắt kiểm tra mã nguồn',
-            'Vui lòng không dùng F12 hoặc phím tắt DevTools. Thả ra để tiếp tục sử dụng trang.'
+            'Sao chép nội dung đã bị khóa',
+            'Không thể sao chép nội dung hoặc mã nguồn từ trang này.'
+          );
+        }, true);
+      });
+
+      // Chặn in trang qua menu trình duyệt
+      window.addEventListener('beforeprint', () => {
+        lockPage(
+          'shortcut',
+          'Chức năng in / lưu PDF bị khóa',
+          'Không thể in hoặc xuất trang thành PDF để bảo vệ mã nguồn.'
+        );
+      });
+
+      // Chặn toàn bộ phím tắt soi source, lưu trang (Ctrl+S), xem source (Ctrl+U), in (Ctrl+P), DevTools
+      document.addEventListener('keydown', (e) => {
+        const key = (e.key || '').toUpperCase();
+        const isCtrlOrCmd = e.ctrlKey || e.metaKey;
+        const inInput = isEditableTarget(document.activeElement) || isEditableTarget(e.target);
+
+        const isDevToolsKey =
+          key === 'F12' ||
+          key === 'CONTEXTMENU' ||
+          (e.shiftKey && key === 'F10') ||
+          (isCtrlOrCmd && e.shiftKey && ['I', 'J', 'C', 'K', 'E', 'M'].includes(key)) ||
+          (e.metaKey && e.altKey && ['I', 'J', 'C', 'U', 'S'].includes(key));
+
+        const isSourceActionKey =
+          (isCtrlOrCmd && ['S', 'U', 'P'].includes(key)) ||
+          (isCtrlOrCmd && e.shiftKey && ['S', 'P'].includes(key)) ||
+          (!inInput && isCtrlOrCmd && ['A', 'C', 'X'].includes(key));
+
+        if (isDevToolsKey || isSourceActionKey) {
+          e.preventDefault();
+          e.stopPropagation();
+          lockPage(
+            'shortcut',
+            'Thao tác bảo vệ mã nguồn đã kích hoạt',
+            'Các phím tắt mở F12, xem mã nguồn, lưu trang (Ctrl+S) hoặc in trang đều bị chặn.'
           );
         }
       }, true);
@@ -2457,7 +2530,7 @@
           }
         });
 
-        setInterval(checkEnvironment, 1000);
+        setInterval(checkEnvironment, 900);
       }
 
       // Khởi tạo
@@ -2478,6 +2551,4 @@
   </script>
 </body>
 </html>
-
-
 <!-- Web By Huy and Khánh -->
