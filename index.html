@@ -22,8 +22,8 @@
       --text-secondary: rgba(236, 242, 255, 0.86);
       --text-muted: rgba(203, 213, 235, 0.66);
 
-      --spring: cubic-bezier(0.22, 1.26, 0.36, 1);
-      --glide: cubic-bezier(0.16, 1, 0.3, 1);
+      --spring: cubic-bezier(0.22, 1.2, 0.36, 1);
+      --glide: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     *,
@@ -199,7 +199,7 @@
     }
 
     /* =====================================================================
-       3. HEADER FLUENT GLASS — ZALO DEV 1 & 2 + KHUNG NGÀY GIỜ VN GÓC PHẢI
+       3. HEADER FLUENT GLASS — ZALO DEV 1 & 2 + ĐỒNG HỒ GIỜ VN MƯỢT MÀ
        ===================================================================== */
     .site-header {
       position: sticky;
@@ -216,7 +216,7 @@
       align-items: center;
       justify-content: flex-end;
       gap: 10px;
-      animation: navDropIn 0.5s var(--spring) both;
+      animation: navDropIn 0.5s var(--glide) both;
     }
 
     @keyframes navDropIn {
@@ -312,15 +312,15 @@
       flex-shrink: 0;
     }
 
-    /* Khung Ngày Giờ Tháng Năm (Giờ Việt Nam) góc phải */
+    /* Khung Ngày Giờ Tháng Năm (Giờ Việt Nam) — Cuộn số mượt không giật */
     .vn-clock-card {
       flex: 0 0 auto;
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      padding: 7px 15px;
+      padding: 7px 15px 7px 10px;
       border-radius: 999px;
-      transition: transform 0.28s var(--spring);
+      transition: transform 0.26s var(--glide);
     }
 
     @media (hover: hover) {
@@ -330,73 +330,122 @@
     }
 
     .vn-clock-badge {
-      width: 28px;
-      height: 28px;
+      position: relative;
+      width: 32px;
+      height: 32px;
       flex-shrink: 0;
       border-radius: 50%;
       display: grid;
       place-items: center;
       color: var(--aurora-cyan);
-      background: linear-gradient(135deg, rgba(0, 240, 255, 0.22), rgba(93, 52, 208, 0.38));
+      background: linear-gradient(135deg, rgba(0, 240, 255, 0.18), rgba(93, 52, 208, 0.36));
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    }
+
+    /* Vòng cung ánh sáng xoay đều 60 giây quanh icon đồng hồ */
+    .vn-clock-ring {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      animation: clockOrbit 60s linear infinite;
+      animation-delay: var(--sec-offset, 0s);
+    }
+
+    @keyframes clockOrbit {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
     }
 
     .vn-clock-meta {
       display: flex;
       flex-direction: column;
-      line-height: 1.18;
+      line-height: 1.2;
       min-width: 0;
     }
 
     .vn-clock-time-row {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
       font-variant-numeric: tabular-nums;
     }
 
     .vn-clock-time {
-      font-size: 0.92rem;
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.94rem;
       font-weight: 800;
-      letter-spacing: 0.02em;
+      letter-spacing: 0.015em;
       color: #FFFFFF;
     }
 
     .vn-clock-colon {
       display: inline-block;
+      margin: 0 1px;
       color: var(--aurora-cyan);
-      animation: colonPulse 1s ease-in-out infinite;
+      opacity: 0.92;
     }
 
-    @keyframes colonPulse {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.35; }
-    }
-
-    .vn-clock-sec {
+    /* Hộp cuộn số 2 lớp cho giây (cố định chiều cao & rộng, không nhảy giật) */
+    .vn-sec-reel {
+      position: relative;
       display: inline-block;
-      min-width: 1.45em;
-      color: #A5F3FC;
-      transition: transform 0.22s var(--spring), opacity 0.22s ease;
+      width: 2.1ch;
+      height: 1.24em;
+      overflow: hidden;
+      vertical-align: bottom;
     }
 
-    .vn-clock-sec.is-tick {
-      animation: secPop 0.32s var(--spring);
+    .vn-sec-slot {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      color: #9CF8FF;
+      will-change: transform, opacity;
+      transform: translate3d(0, 100%, 0);
+      opacity: 0;
     }
 
-    @keyframes secPop {
-      0% { transform: translate3d(0, -3px, 0); opacity: 0.55; }
-      100% { transform: translate3d(0, 0, 0); opacity: 1; }
+    .vn-sec-slot.is-current {
+      transform: translate3d(0, 0, 0);
+      opacity: 1;
+      transition: transform 0.34s var(--glide), opacity 0.28s ease;
+    }
+
+    .vn-sec-slot.is-leaving {
+      transform: translate3d(0, -100%, 0);
+      opacity: 0;
+      transition: transform 0.34s var(--glide), opacity 0.24s ease;
     }
 
     .vn-clock-zone {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
       font-size: 0.68rem;
       font-weight: 700;
-      padding: 1px 6px;
+      padding: 2px 7px;
       border-radius: 999px;
       color: #A5F3FC;
       background: rgba(0, 240, 255, 0.14);
       border: 1px solid rgba(0, 240, 255, 0.3);
+    }
+
+    .vn-clock-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #00F0FF;
+      animation: pulseDotSoft 2s ease-in-out infinite;
+    }
+
+    @keyframes pulseDotSoft {
+      0%, 100% { opacity: 0.45; transform: scale(0.9); }
+      50% { opacity: 1; transform: scale(1.15); }
     }
 
     .vn-clock-date {
@@ -404,7 +453,7 @@
       font-weight: 600;
       color: var(--text-secondary);
       white-space: nowrap;
-      margin-top: 1px;
+      margin-top: 2px;
     }
 
     /* =====================================================================
@@ -424,8 +473,8 @@
 
     .hero-stagger {
       opacity: 0;
-      transform: translate3d(0, 16px, 0);
-      animation: heroGlideUp 0.52s var(--spring) forwards;
+      transform: translate3d(0, 14px, 0);
+      animation: heroGlideUp 0.52s var(--glide) forwards;
     }
 
     .hero-stagger--1 { animation-delay: 0.03s; }
@@ -433,7 +482,7 @@
     .hero-stagger--3 { animation-delay: 0.14s; }
 
     @keyframes heroGlideUp {
-      0% { opacity: 0; transform: translate3d(0, 16px, 0); }
+      0% { opacity: 0; transform: translate3d(0, 14px, 0); }
       100% { opacity: 1; transform: translate3d(0, 0, 0); }
     }
 
@@ -462,7 +511,7 @@
 
     @keyframes pulseOrb {
       0%, 100% { transform: scale(1); opacity: 0.85; }
-      50% { transform: scale(1.36); opacity: 1; }
+      50% { transform: scale(1.32); opacity: 1; }
     }
 
     .hero-title {
@@ -518,7 +567,7 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 16px;
-      transition: transform 0.25s var(--spring);
+      transition: transform 0.26s var(--glide);
     }
 
     .mode-card.is-active {
@@ -604,7 +653,7 @@
 
     .panel-view.is-active {
       display: block;
-      animation: fluentPanelEnter 0.32s var(--spring) both;
+      animation: fluentPanelEnter 0.3s var(--glide) both;
     }
 
     @keyframes fluentPanelEnter {
@@ -658,7 +707,7 @@
       box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.46);
       position: relative;
       overflow: hidden;
-      transition: transform 0.24s var(--spring);
+      transition: transform 0.24s var(--glide);
     }
 
     .service-dropdown.is-open .dropdown-trigger {
@@ -700,7 +749,7 @@
       height: 22px;
       flex-shrink: 0;
       color: var(--aurora-cyan);
-      transition: transform 0.28s var(--spring);
+      transition: transform 0.28s var(--glide);
     }
 
     .service-dropdown.is-open .dropdown-chevron {
@@ -715,7 +764,7 @@
 
     .service-dropdown.is-open .dropdown-menu-wrap {
       display: block;
-      animation: menuSpringOpen 0.28s var(--spring) both;
+      animation: menuSpringOpen 0.26s var(--glide) both;
     }
 
     @keyframes menuSpringOpen {
@@ -756,11 +805,11 @@
       text-align: left;
       background: rgba(255, 255, 255, 0.05);
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
-      transition: transform 0.22s var(--spring), background-color 0.16s ease;
+      transition: transform 0.22s var(--glide), background-color 0.16s ease;
     }
 
     .service-dropdown.is-open .dropdown-option {
-      animation: optionSlideIn 0.26s var(--spring) both;
+      animation: optionSlideIn 0.24s var(--glide) both;
     }
 
     @keyframes optionSlideIn {
@@ -878,7 +927,7 @@
         linear-gradient(rgba(10, 5, 28, 0.48), rgba(10, 5, 28, 0.48)) padding-box,
         linear-gradient(130deg, rgba(255, 255, 255, 0.5), rgba(0, 240, 255, 0.36), rgba(255, 0, 110, 0.36)) border-box;
       box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.38);
-      transition: box-shadow 0.22s ease, transform 0.22s var(--spring);
+      transition: box-shadow 0.22s ease, transform 0.22s var(--glide);
     }
 
     .custom-service-input::placeholder {
@@ -896,7 +945,7 @@
     }
 
     .custom-service-input.is-error {
-      animation: inputShake 0.34s var(--spring);
+      animation: inputShake 0.34s var(--glide);
       background:
         linear-gradient(135deg, rgba(255, 0, 110, 0.18), rgba(255, 255, 255, 0.05)) padding-box,
         linear-gradient(rgba(22, 6, 30, 0.56), rgba(22, 6, 30, 0.56)) padding-box,
@@ -947,7 +996,7 @@
 
     .custom-input-hint.is-shown {
       display: block;
-      animation: optionSlideIn 0.24s var(--spring) both;
+      animation: optionSlideIn 0.24s var(--glide) both;
     }
 
     .selected-result-box {
@@ -967,11 +1016,11 @@
 
     .selected-result-box.is-shown {
       display: block;
-      animation: resultBloom 0.34s var(--spring) both;
+      animation: resultBloom 0.32s var(--glide) both;
     }
 
     @keyframes resultBloom {
-      0% { opacity: 0; transform: translate3d(0, 10px, 0) scale(0.97); }
+      0% { opacity: 0; transform: translate3d(0, 10px, 0) scale(0.98); }
       100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
     }
 
@@ -1236,7 +1285,7 @@
         linear-gradient(135deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.03)),
         rgba(12, 6, 32, 0.32);
       box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.28);
-      transition: transform 0.24s var(--spring);
+      transition: transform 0.24s var(--glide);
     }
 
     @media (hover: hover) {
@@ -1283,8 +1332,8 @@
 
     .reveal-item {
       opacity: 0;
-      transform: translate3d(0, 16px, 0);
-      transition: opacity 0.42s var(--glide), transform 0.48s var(--spring);
+      transform: translate3d(0, 14px, 0);
+      transition: opacity 0.42s var(--glide), transform 0.46s var(--glide);
     }
 
     .reveal-item.is-visible {
@@ -1317,11 +1366,11 @@
 
     #devtools-guard.is-active {
       display: grid;
-      animation: guardPop 0.26s var(--spring);
+      animation: guardPop 0.26s var(--glide);
     }
 
     @keyframes guardPop {
-      0% { opacity: 0; transform: scale(0.95); }
+      0% { opacity: 0; transform: scale(0.96); }
       100% { opacity: 1; transform: scale(1); }
     }
 
@@ -1409,17 +1458,17 @@
       }
 
       .vn-clock-card {
-        padding: 6px 12px;
+        padding: 6px 12px 6px 8px;
         gap: 8px;
       }
 
       .vn-clock-badge {
-        width: 24px;
-        height: 24px;
+        width: 26px;
+        height: 26px;
       }
 
       .vn-clock-time {
-        font-size: 0.82rem;
+        font-size: 0.84rem;
       }
 
       .vn-clock-date {
@@ -1505,17 +1554,24 @@
         <!-- KHUNG NGÀY GIỜ THÁNG NĂM (GIỜ VIỆT NAM) Ở GÓC PHẢI -->
         <div class="vn-clock-card fluent-crystal fluent-blur-desktop glass-glint" aria-label="Ngày giờ Việt Nam hiện tại">
           <span class="vn-clock-badge" aria-hidden="true">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="10" />
-              <polyline points="12 6 12 12 16 14" />
+            <svg class="vn-clock-ring" id="vn-clock-ring" viewBox="0 0 36 36" fill="none">
+              <circle cx="18" cy="18" r="16" stroke="rgba(255,255,255,0.12)" stroke-width="1.5" />
+              <path d="M18 2 A16 16 0 0 1 30.8 8.4" stroke="#00F0FF" stroke-width="1.8" stroke-linecap="round" />
+            </svg>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9" />
+              <polyline points="12 7 12 12 15.5 14" />
             </svg>
           </span>
           <div class="vn-clock-meta">
             <div class="vn-clock-time-row">
               <span class="vn-clock-time">
-                <span id="vn-hour">--</span><span class="vn-clock-colon">:</span><span id="vn-min">--</span><span class="vn-clock-colon">:</span><span id="vn-sec" class="vn-clock-sec">--</span>
+                <span id="vn-hour">--</span><span class="vn-clock-colon">:</span><span id="vn-min">--</span><span class="vn-clock-colon">:</span><span class="vn-sec-reel" aria-live="off"><span id="vn-sec-a" class="vn-sec-slot is-current">--</span><span id="vn-sec-b" class="vn-sec-slot">--</span></span>
               </span>
-              <span class="vn-clock-zone">Giờ VN</span>
+              <span class="vn-clock-zone">
+                <span class="vn-clock-dot" aria-hidden="true"></span>
+                <span>Giờ VN</span>
+              </span>
             </div>
             <div class="vn-clock-date" id="vn-date">Đang cập nhật ngày...</div>
           </div>
@@ -1892,9 +1948,11 @@
         dev1Link: document.getElementById('dev-1-link'),
         dev2Link: document.getElementById('dev-2-link'),
 
+        vnClockRing: document.getElementById('vn-clock-ring'),
         vnHour: document.getElementById('vn-hour'),
         vnMin: document.getElementById('vn-min'),
-        vnSec: document.getElementById('vn-sec'),
+        vnSecA: document.getElementById('vn-sec-a'),
+        vnSecB: document.getElementById('vn-sec-b'),
         vnDate: document.getElementById('vn-date'),
 
         tabOpenTasks: document.getElementById('tab-open-tasks'),
@@ -1925,7 +1983,7 @@
       };
 
       // =========================================================================
-      // ĐỒNG HỒ NGÀY GIỜ THÁNG NĂM VIỆT NAM (ASIA/HO_CHI_MINH) — NHẸ & MƯỢT
+      // ĐỒNG HỒ GIỜ VIỆT NAM (CUỘN SỐ 2 LỚP MƯỢT KHÔNG GIẬT + ĐỒNG BỘ GIÂY THỰC)
       // =========================================================================
       const vnTimeFmt = new Intl.DateTimeFormat('en-GB', {
         timeZone: 'Asia/Ho_Chi_Minh',
@@ -1945,8 +2003,38 @@
 
       let lastSec = '';
       let lastDateStr = '';
+      let activeSlotIsA = true;
+      let ringSynced = false;
+      let clockTimer = null;
 
-      function updateVietnamClock() {
+      function rollSecondSmooth(nextSec) {
+        if (lastSec === '') {
+          lastSec = nextSec;
+          els.vnSecA.textContent = nextSec;
+          els.vnSecA.className = 'vn-sec-slot is-current';
+          els.vnSecB.className = 'vn-sec-slot';
+          return;
+        }
+        if (lastSec === nextSec) return;
+        lastSec = nextSec;
+
+        const outgoing = activeSlotIsA ? els.vnSecA : els.vnSecB;
+        const incoming = activeSlotIsA ? els.vnSecB : els.vnSecA;
+        activeSlotIsA = !activeSlotIsA;
+
+        // Đặt sẵn số mới ở vị trí chờ dưới (không transition)
+        incoming.style.transition = 'none';
+        incoming.textContent = nextSec;
+        incoming.className = 'vn-sec-slot';
+        // Đọc nhẹ transform trên đúng phần tử nhỏ này để chốt vị trí bắt đầu trước khi trượt vào
+        void incoming.offsetHeight;
+        incoming.style.transition = '';
+
+        outgoing.className = 'vn-sec-slot is-leaving';
+        incoming.className = 'vn-sec-slot is-current';
+      }
+
+      function updateVietnamClock(instantSnap = false) {
         const now = new Date();
         const parts = vnTimeFmt.formatToParts(now);
         let hh = '--';
@@ -1963,16 +2051,15 @@
         if (els.vnHour.textContent !== hh) els.vnHour.textContent = hh;
         if (els.vnMin.textContent !== mm) els.vnMin.textContent = mm;
 
-        if (lastSec !== ss) {
-          lastSec = ss;
-          els.vnSec.textContent = ss;
-          if (!rootEl.classList.contains('fluent-lite')) {
-            els.vnSec.classList.remove('is-tick');
-            requestAnimationFrame(() => {
-              els.vnSec.classList.add('is-tick');
-            });
-          }
+        if (!ringSynced && ss !== '--') {
+          ringSynced = true;
+          els.vnClockRing.style.setProperty('--sec-offset', `-${Number(ss)}s`);
         }
+
+        if (instantSnap) {
+          lastSec = '';
+        }
+        rollSecondSmooth(ss);
 
         const rawDate = vnDateFmt.format(now);
         const formattedDate = rawDate.charAt(0).toUpperCase() + rawDate.slice(1);
@@ -1980,6 +2067,17 @@
           lastDateStr = formattedDate;
           els.vnDate.textContent = formattedDate;
         }
+      }
+
+      function scheduleNextClockTick() {
+        clearTimeout(clockTimer);
+        const msUntilNextSecond = 1000 - (Date.now() % 1000) + 12;
+        clockTimer = setTimeout(() => {
+          if (!isLocked && !document.hidden) {
+            updateVietnamClock(false);
+          }
+          scheduleNextClockTick();
+        }, msUntilNextSecond);
       }
 
       function applySiteConfig() {
@@ -2282,6 +2380,7 @@
 
         if (appPlaceholder.parentNode === appParent) {
           appParent.replaceChild(appShell, appPlaceholder);
+          updateVietnamClock(true);
         }
       }
 
@@ -2359,15 +2458,12 @@
 
       // Khởi tạo
       applySiteConfig();
-      updateVietnamClock();
-      setInterval(() => {
-        if (!isLocked && !document.hidden) {
-          updateVietnamClock();
-        }
-      }, 1000);
+      updateVietnamClock(true);
+      scheduleNextClockTick();
       document.addEventListener('visibilitychange', () => {
         if (!document.hidden && !isLocked) {
-          updateVietnamClock();
+          updateVietnamClock(true);
+          scheduleNextClockTick();
         }
       });
 
