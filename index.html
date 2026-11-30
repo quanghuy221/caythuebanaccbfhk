@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#04010E" />
-  <title>Dịch Vụ Cày Thuê Blox Fruits by H và K</title>
+  <title>Dịch Vụ Cày Thuê Blox Fruits By H Và K</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -50,6 +50,15 @@
       user-select: none;
       -webkit-user-select: none;
       touch-action: manipulation;
+    }
+
+    /* Cho phép gõ, chọn và dán chữ mượt trên iOS/Android & PC */
+    input,
+    textarea {
+      font-family: inherit;
+      color: inherit;
+      user-select: text;
+      -webkit-user-select: text;
     }
 
     a,
@@ -475,7 +484,7 @@
     }
 
     /* =====================================================================
-       6. THANH TRỎ CHỌN DỊCH VỤ (100% GPU COMPOSITOR — ZERO REFLOW LAG)
+       6. THANH TRỎ CHỌN DỊCH VỤ + HOẶC TỰ ĐIỀN DỊCH VỤ + XÁC NHẬN
        ===================================================================== */
     .panel-view {
       display: none;
@@ -583,7 +592,6 @@
       transform: rotate(180deg);
     }
 
-    /* Dùng display + transform GPU thay cho grid-template-rows để không gây layout lag trên máy yếu */
     .dropdown-menu-wrap {
       display: none;
       margin-top: 10px;
@@ -682,7 +690,131 @@
       flex-shrink: 0;
     }
 
-    /* Hộp kết quả Fluent Glass nở ra ngay khi chọn dịch vụ */
+    /* Dải phân cách "Hoặc" + Khung tự điền dịch vụ & nút Xác nhận */
+    .or-divider {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 18px 0 14px;
+    }
+
+    .or-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+    }
+
+    .or-text {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      padding: 4px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26);
+    }
+
+    .custom-service-form {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: stretch;
+      gap: 10px;
+    }
+
+    .custom-input-wrap {
+      flex: 1 1 240px;
+      position: relative;
+    }
+
+    .custom-service-input {
+      width: 100%;
+      height: 100%;
+      min-height: 54px;
+      padding: 14px 18px;
+      border-radius: 18px;
+      font-size: 0.96rem;
+      font-weight: 500;
+      color: #FFFFFF;
+      outline: none;
+      border: 1.25px solid transparent;
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.04)) padding-box,
+        linear-gradient(rgba(10, 5, 28, 0.48), rgba(10, 5, 28, 0.48)) padding-box,
+        linear-gradient(130deg, rgba(255, 255, 255, 0.5), rgba(0, 240, 255, 0.36), rgba(255, 0, 110, 0.36)) border-box;
+      box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.38);
+      transition: box-shadow 0.22s ease, transform 0.22s var(--spring);
+    }
+
+    .custom-service-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .custom-service-input:focus {
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.2), rgba(0, 240, 255, 0.06)) padding-box,
+        linear-gradient(rgba(14, 7, 38, 0.56), rgba(14, 7, 38, 0.56)) padding-box,
+        linear-gradient(130deg, rgba(0, 240, 255, 0.92), rgba(255, 255, 255, 0.68), rgba(255, 0, 110, 0.84)) border-box;
+      box-shadow:
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.52),
+        0 0 18px rgba(0, 240, 255, 0.22);
+    }
+
+    .custom-service-input.is-error {
+      animation: inputShake 0.34s var(--spring);
+      background:
+        linear-gradient(135deg, rgba(255, 0, 110, 0.18), rgba(255, 255, 255, 0.05)) padding-box,
+        linear-gradient(rgba(22, 6, 30, 0.56), rgba(22, 6, 30, 0.56)) padding-box,
+        linear-gradient(130deg, rgba(255, 0, 110, 0.95), rgba(255, 110, 180, 0.85)) border-box;
+    }
+
+    @keyframes inputShake {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      25% { transform: translate3d(-6px, 0, 0); }
+      55% { transform: translate3d(6px, 0, 0); }
+      80% { transform: translate3d(-3px, 0, 0); }
+    }
+
+    .btn-confirm {
+      min-height: 54px;
+      padding: 14px 26px;
+      border-radius: 18px;
+      border: 0;
+      cursor: pointer;
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: #FFFFFF;
+      white-space: nowrap;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(130deg, var(--aurora-violet), var(--aurora-magenta), #00C8FF);
+      box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.56);
+      transition: transform 0.24s var(--spring);
+    }
+
+    @media (hover: hover) {
+      .btn-confirm:hover {
+        transform: translate3d(0, -2px, 0) scale(1.025);
+      }
+    }
+
+    .btn-confirm:active {
+      transform: scale(0.95);
+    }
+
+    .custom-input-hint {
+      display: none;
+      margin-top: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #FF85BC;
+    }
+
+    .custom-input-hint.is-shown {
+      display: block;
+      animation: optionSlideIn 0.24s var(--spring) both;
+    }
+
+    /* Hộp kết quả Fluent Glass nở ra ngay khi chọn hoặc xác nhận dịch vụ */
     .selected-result-box {
       display: none;
       margin-top: 20px;
@@ -722,6 +854,7 @@
       font-weight: 800;
       color: #FFFFFF;
       letter-spacing: -0.02em;
+      word-break: break-word;
     }
 
     .result-desc {
@@ -751,7 +884,7 @@
     }
 
     .result-price {
-      font-size: clamp(1.18rem, 2.5vw, 1.44rem);
+      font-size: clamp(1.15rem, 2.4vw, 1.4rem);
       font-weight: 900;
       color: var(--aurora-cyan);
       white-space: nowrap;
@@ -1101,6 +1234,10 @@
         height: 13px;
       }
 
+      .btn-confirm {
+        width: 100%;
+      }
+
       .result-price-wrap {
         width: 100%;
         text-align: left;
@@ -1193,7 +1330,7 @@
           </h1>
 
           <p class="hero-lead hero-stagger hero-stagger--3">
-            Bấm mở thanh chọn dịch vụ cày thuê bên dưới để trỏ danh sách dịch vụ, xem ngay mức giá và liên hệ trực tiếp Zalo của Dev 1 hoặc Dev 2.
+            Bấm mở thanh chọn dịch vụ bên dưới để chọn dịch vụ có sẵn hoặc tự điền dịch vụ bạn muốn cày, sau đó bấm xác nhận để hiện thông tin liên hệ Zalo Dev 1 và Dev 2. Chưa nhận Levi và Bán trái ! -> Coming soon
           </p>
         </div>
       </section>
@@ -1205,11 +1342,11 @@
             <button type="button" class="mode-card fluent-crystal glass-glint is-active" id="tab-open-tasks" role="tab" aria-selected="true">
               <div>
                 <div class="mode-card-head">
-                  <span class="mode-badge">Đang nhận đơn cày thuê</span>
+                  <span class="mode-badge">Đang nhận đơn</span>
                 </div>
-                <h2 class="mode-title" style="margin-top: 14px;">Mở thanh chọn dịch vụ cày thuê</h2>
+                <h2 class="mode-title" style="margin-top: 14px;">Mở thanh chọn nhiệm vụ</h2>
                 <p class="mode-desc">
-                  Bấm vào để trỏ xuống danh sách dịch vụ cày thuê, xem giá trực tiếp và chọn Zalo liên hệ.
+                  Bấm vào để trỏ xuống danh sách dịch vụ cày thuê hoặc nhập dịch vụ riêng rồi xác nhận liên hệ Zalo.
                 </p>
               </div>
               <span class="mode-foot">
@@ -1257,16 +1394,17 @@
             </button>
           </div>
 
-          <!-- PANEL 1: THANH TRỎ CHỌN DỊCH VỤ CÀY THUÊ -->
+          <!-- PANEL 1: THANH TRỎ CHỌN DỊCH VỤ + HOẶC TỰ ĐIỀN DỊCH VỤ -->
           <div class="panel-view is-active" id="panel-cay-thue" role="tabpanel">
             <div class="dropdown-studio fluent-crystal" id="dropdown-studio">
               <div class="studio-header">
                 <h2 class="studio-title">Thanh chọn dịch vụ cày thuê</h2>
                 <p class="studio-sub">
-                  Chọn dịch vụ ở thanh trỏ xuống bên dưới để xem giá và liên hệ Zalo của Dev 1 hoặc Dev 2. Bạn có thể chọn lại dịch vụ khác bất cứ lúc nào.
+                  Chọn dịch vụ ở thanh trỏ xuống hoặc tự điền dịch vụ bạn muốn ở bên dưới rồi bấm xác nhận để hiện thông tin liên hệ.
                 </p>
               </div>
 
+              <!-- Thanh trỏ xuống chọn dịch vụ có sẵn -->
               <div class="service-dropdown" id="service-dropdown">
                 <button
                   type="button"
@@ -1289,7 +1427,36 @@
                 </div>
               </div>
 
-              <!-- Hiện giá + 2 nút Zalo của Dev 1 và Dev 2 ngay khi chọn dịch vụ -->
+              <!-- Dải "Hoặc" + Tự điền dịch vụ + Nút Xác nhận -->
+              <div class="or-divider" aria-hidden="true">
+                <span class="or-line"></span>
+                <span class="or-text">Hoặc</span>
+                <span class="or-line"></span>
+              </div>
+
+              <form class="custom-service-form" id="custom-service-form" novalidate>
+                <div class="custom-input-wrap">
+                  <label for="custom-service-input" class="dropdown-label" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0);">
+                    Điền dịch vụ bạn muốn cày thuê
+                  </label>
+                  <input
+                    type="text"
+                    id="custom-service-input"
+                    class="custom-service-input"
+                    placeholder="Điền dịch vụ bạn muốn cày thuê vào đây..."
+                    maxlength="160"
+                    autocomplete="off"
+                  />
+                </div>
+                <button type="submit" class="btn-confirm glass-glint" id="custom-confirm-btn">
+                  Xác nhận
+                </button>
+              </form>
+              <p class="custom-input-hint" id="custom-input-hint">
+                Vui lòng nhập dịch vụ bạn muốn cày trước khi bấm xác nhận.
+              </p>
+
+              <!-- Hiện giá + 2 nút Zalo của Dev 1 và Dev 2 ngay khi chọn hoặc xác nhận dịch vụ -->
               <div class="selected-result-box" id="selected-result-box" aria-live="polite">
                 <div class="result-top">
                   <div>
@@ -1297,7 +1464,7 @@
                     <p class="result-desc" id="result-desc"></p>
                   </div>
                   <div class="result-price-wrap">
-                    <span class="result-price-label">Giá dịch vụ</span>
+                    <span class="result-price-label" id="result-price-label">Giá dịch vụ</span>
                     <span class="result-price" id="result-price"></span>
                   </div>
                 </div>
@@ -1337,7 +1504,7 @@
                 Mục Mua acc hiện đang được hoàn thiện và sẽ mở sớm. Trong lúc chờ, bạn có thể quay lại thanh chọn dịch vụ cày thuê hoặc nhắn qua Zalo Dev 1 và Zalo Dev 2.
               </p>
               <button type="button" class="btn-aurora glass-glint" data-back-boost>
-                <span>Quay lại mở thanh chọn dịch vụ cày thuê</span>
+                <span>Quay lại mở thanh chọn nhiệm vụ</span>
               </button>
             </div>
           </div>
@@ -1351,7 +1518,7 @@
                 Mục Mua trái ác quỷ rương và vĩnh viễn hiện đang chuẩn bị ra mắt. Trong lúc chờ, bạn có thể quay lại thanh chọn dịch vụ cày thuê hoặc liên hệ Zalo Dev 1 và Zalo Dev 2.
               </p>
               <button type="button" class="btn-aurora glass-glint" data-back-boost>
-                <span>Quay lại mở thanh chọn dịch vụ cày thuê</span>
+                <span>Quay lại mở thanh chọn nhiệm vụ</span>
               </button>
             </div>
           </div>
@@ -1426,10 +1593,10 @@
         // Link cho nút "Zalo Dev 2" ở góc phải trên cùng
         zaloHoTro2: '',
 
-        // Link cho nút "Zalo của Dev 1" hiện sau khi chọn dịch vụ
+        // Link cho nút "Zalo của Dev 1" hiện sau khi chọn/xác nhận dịch vụ
         zaloDev1: 'https://zaloapp.com/qr/p/1j3vgsm62rqom',
 
-        // Link cho nút "Zalo của Dev 2" hiện sau khi chọn dịch vụ
+        // Link cho nút "Zalo của Dev 2" hiện sau khi chọn/xác nhận dịch vụ
         zaloDev2: 'https://zaloapp.com/qr/p/tmdo55wkhkvz'
       };
 
@@ -1455,49 +1622,44 @@
           id: 'cay-level-sea1-3',
           title: 'Cày Level (Sea 1 / Sea 2 / Sea 3)',
           desc: 'Cày cấp theo mốc bạn yêu cầu hoặc cày lên cấp tối đa, qua Sea mới theo tiến độ.',
-          price: '[...]' // -- Ví dụ: '20.000đ / 500 Level'
+          price: '[5000 VND / 500 level]' // -- Ví dụ: '20.000đ / 500 Level'
         },
         {
           id: 'up-toc-v4',
-          title: 'Làm Tộc V2 / V3 / Up Tộc V4',
+          title: 'Up Tộc V2 / V3 / V4',
           desc: 'Hỗ trợ mở khóa tộc, gạt cần, đi Trial và nâng cấp bánh răng Tộc V4.',
-          price: '[...]' // -- Ví dụ: '50.000đ / 1 Gear'
+          price: '[Up V2: 5000 VND | V3:5000 VND | V4: 20000 VND / 1 Gear]' // -- Ví dụ: '50.000đ / 1 Gear'
         },
         {
           id: 'san-kiem-haki',
-          title: 'Lấy Song Kiếm Oden (CDK) / Hồn Lưỡi Hái',
+          title: 'Lấy Song Kiếm Oden (CDK) / Lưỡi Hái',
           desc: 'Làm đủ điều kiện lấy Yama, Tushita và hoàn thành chuỗi nhiệm vụ Song Kiếm.',
-          price: '[...]' // -- Ví dụ: '70.000đ'
+          price: '[40000 VND / (50000 VND nếu chưa làm nhiệm vụ)]' // -- Ví dụ: '70.000đ'
         },
         {
           id: 'lay-vo-godhuman',
-          title: 'Cày Võ Godhuman / Sanguine Art',
+          title: 'Lấy võ God Human',
           desc: 'Cày đủ điểm thông thạo các thế võ tiền đề và nguyên liệu mở khóa võ.',
-          price: '[...]' // -- Ví dụ: '80.000đ'
+          price: '[Đã đủ điều kiện: 15000 VND (Chưa đủ điều kiện: 35000 VND)]' // -- Ví dụ: '80.000đ'
         },
         {
           id: 'di-raid-thuc-tinh',
-          title: 'Kéo Raid & Thức Tỉnh Trái Ác Quỷ',
-          desc: 'Kéo Raid thường hoặc Raid đặc biệt (Dough / Phoenix) để lấy Fragment thức tỉnh.',
-          price: '[...]' // -- Ví dụ: '30.000đ / Full chiêu'
+          title: 'Raid & Thức Tỉnh Trái Ác Quỷ',
+          desc: 'Đi Raid thường hoặc Raid đặc biệt (Dough / Phoenix) để lấy Fragment thức tỉnh.',
+          price: '[Raid thường (5000 VND / Skill) Dough / Phoenix 10000 VND / Skill (Nếu chưa đủ điều kiện -> 13000 VND / Skill]' // -- Ví dụ: '30.000đ / Full chiêu'
         },
-        {
-          id: 'san-boss-leviathan',
-          title: 'Săn Boss Leviathan / Sea Event',
-          desc: 'Săn tim Leviathan, Terror Shark, Mirage Island và nguyên liệu rèn đồ biển.',
-          price: '[...]' // -- Ví dụ: '45.000đ / lượt'
-        },
+        
         {
           id: 'farm-beli-fragment',
           title: 'Farm Beli & Điểm F (Fragment)',
           desc: 'Farm số lượng Beli và Fragment theo gói để quay trái, mua vật phẩm hoặc nâng cấp.',
-          price: '[...]' // -- Ví dụ: '25.000đ / 10.000 Fragment'
+          price: '[1M Beli -> 6000 VND | 10000 F -> 10000 VND]' // -- Ví dụ: '25.000đ / 10.000 Fragment'
         },
         {
           id: 'cay-thong-thao',
           title: 'Cày Thông Thạo (Mastery) Trái / Kiếm / Súng',
           desc: 'Cày điểm thông thạo để mở toàn bộ kỹ năng cho trái ác quỷ hoặc vũ khí đang dùng.',
-          price: '[...]' // -- Ví dụ: '20.000đ / 300 Mastery'
+          price: '[1 - 300 mastery -> 15000 VND | 300 - 600 Mastery -> 15000 VND | 1 - 600 mastery -> 35000 VND]' // -- Ví dụ: '20.000đ / 300 Mastery'
         }
       ];
 
@@ -1513,20 +1675,24 @@
       // =========================================================================
       const HIRE_RULES = [
         {
-          title: '[Tự ghi tiêu đề luật số 1]', // -- Sửa tiêu đề luật 1 tại đây
-          detail: '[Tự ghi nội dung chi tiết luật số 1 tại đây — VD: Yêu cầu về tài khoản, mã bảo mật 2 lớp trước khi giao.]'
+          title: 'Cày Level và Item. Chưa Trade trái / bán trái và cày Levi -> Coming soon', // -- Sửa tiêu đề luật 1 tại đây
+          detail: 'Chỉ cày Level và Lấy Item | Nâng cấp acc. Chưa Nhận Bán trái và Levi -> Coming soon'
         },
         {
-          title: '[Tự ghi tiêu đề luật số 2]', // -- Sửa tiêu đề luật 2 tại đây
-          detail: '[Tự ghi nội dung chi tiết luật số 2 tại đây — VD: Không tự ý vào game khi Dev đang cày.]'
+          title: 'Tắt xác minh 2 bước trước khi đưa acc', // -- Sửa tiêu đề luật 2 tại đây
+          detail: 'Hãy tắt xác minh 2 bước trước khi đưa acc để Dev có thể vô cày cho bạn!'
         },
         {
-          title: '[Tự ghi tiêu đề luật số 3]', // -- Sửa tiêu đề luật 3 tại đây
-          detail: '[Tự ghi nội dung chi tiết luật số 3 tại đây — VD: Quy định thanh toán / cọc và kiểm tra đơn.]'
+          title: 'Đưa tiền trước khi cày', // -- Sửa tiêu đề luật 3 tại đây
+          detail: 'Đưa tiền để Dev có thể vô cày cho bạn!'
         },
         {
-          title: '[Tự ghi tiêu đề luật số 4]', // -- Sửa tiêu đề luật 4 tại đây
-          detail: '[Tự ghi nội dung chi tiết luật số 4 tại đây — VD: Lưu ý đổi mật khẩu sau khi hoàn tất.]'
+          title: 'Acc bị ban đền acc mới (Không tự ý xoá tài khoản)', // -- Sửa tiêu đề luật 4 tại đây
+          detail: 'Nếu acc bị ban sau khi cày thuê -> Đền acc mới (Không xoá tài khoản!)'
+        },
+        {
+          title: 'Đang cày mà vô game 3 lần -> Huỷ đơn + Không Hoàn tiền', // -- Sửa tiêu đề luật 4 tại đây
+          detail: 'Nếu Dev đang cày mà bạn vô acc 3 lần -> Dev sẽ huỷ đơn không cày nữa + không hoàn tiền!'
         }
       ];
 
@@ -1554,9 +1720,15 @@
         dropdownTrigger: document.getElementById('dropdown-trigger'),
         dropdownCurrentText: document.getElementById('dropdown-current-text'),
         dropdownList: document.getElementById('dropdown-list'),
+
+        customForm: document.getElementById('custom-service-form'),
+        customInput: document.getElementById('custom-service-input'),
+        customHint: document.getElementById('custom-input-hint'),
+
         selectedResultBox: document.getElementById('selected-result-box'),
         resultName: document.getElementById('result-name'),
         resultDesc: document.getElementById('result-desc'),
+        resultPriceLabel: document.getElementById('result-price-label'),
         resultPrice: document.getElementById('result-price'),
         reselectBtn: document.getElementById('reselect-btn'),
 
@@ -1590,6 +1762,20 @@
       function setDropdownOpen(open) {
         els.dropdown.classList.toggle('is-open', open);
         els.dropdownTrigger.setAttribute('aria-expanded', String(open));
+      }
+
+      function showResultCard({ title, desc, priceLabel, priceText }) {
+        els.resultName.textContent = title;
+        els.resultDesc.textContent = desc;
+        els.resultPriceLabel.textContent = priceLabel;
+        els.resultPrice.textContent = priceText;
+
+        els.selectedResultBox.classList.remove('is-shown');
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            els.selectedResultBox.classList.add('is-shown');
+          });
+        });
       }
 
       function switchMode(mode, autoOpenDropdown = false) {
@@ -1664,20 +1850,56 @@
 
         state.dropdownSelectedId = found.id;
         els.dropdownCurrentText.textContent = `${found.title} — ${found.price}`;
-        els.resultName.textContent = found.title;
-        els.resultDesc.textContent = found.desc;
-        els.resultPrice.textContent = found.price;
+        els.customInput.classList.remove('is-error');
+        els.customHint.classList.remove('is-shown');
 
-        els.selectedResultBox.classList.remove('is-shown');
-        requestAnimationFrame(() => {
-          requestAnimationFrame(() => {
-            els.selectedResultBox.classList.add('is-shown');
-          });
+        showResultCard({
+          title: found.title,
+          desc: found.desc,
+          priceLabel: 'Giá dịch vụ',
+          priceText: found.price
         });
 
         renderDropdownOptions();
         setDropdownOpen(false);
       }
+
+      // Xử lý khi người dùng tự điền dịch vụ và bấm Xác nhận
+      els.customForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const customValue = els.customInput.value.trim();
+
+        if (!customValue) {
+          els.customInput.classList.remove('is-error');
+          requestAnimationFrame(() => {
+            els.customInput.classList.add('is-error');
+          });
+          els.customHint.classList.add('is-shown');
+          els.customInput.focus();
+          return;
+        }
+
+        els.customInput.classList.remove('is-error');
+        els.customHint.classList.remove('is-shown');
+        state.dropdownSelectedId = null;
+        els.dropdownCurrentText.textContent = 'Bấm để trỏ xuống chọn dịch vụ...';
+        renderDropdownOptions();
+        setDropdownOpen(false);
+
+        showResultCard({
+          title: customValue,
+          desc: 'Dịch vụ bạn tự nhập — bấm liên hệ Zalo của Dev 1 hoặc Dev 2 bên dưới để báo giá và nhận đơn.',
+          priceLabel: 'Hình thức',
+          priceText: 'Báo giá qua Zalo'
+        });
+      });
+
+      els.customInput.addEventListener('input', () => {
+        if (els.customInput.value.trim()) {
+          els.customInput.classList.remove('is-error');
+          els.customHint.classList.remove('is-shown');
+        }
+      });
 
       els.dropdownTrigger.addEventListener('click', () => {
         const nextState = !els.dropdown.classList.contains('is-open');
