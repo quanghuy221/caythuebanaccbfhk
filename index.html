@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#050210" />
+  <meta name="theme-color" content="#04010E" />
   <title>Dịch Vụ Cày Thuê Blox Fruits</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -12,7 +12,7 @@
 
   <style>
     :root {
-      --bg-void: #050210;
+      --bg-void: #04010E;
       --aurora-violet: #5D34D0;
       --aurora-magenta: #FF006E;
       --aurora-cyan: #00F0FF;
@@ -20,18 +20,23 @@
       --aurora-orchid: #A855F7;
 
       --text-primary: #F8FAFC;
-      --text-secondary: rgba(234, 240, 255, 0.84);
-      --text-muted: rgba(203, 213, 235, 0.64);
+      --text-secondary: rgba(236, 242, 255, 0.85);
+      --text-muted: rgba(203, 213, 235, 0.65);
 
-      --glass-blur: 14px;
-      --spring: cubic-bezier(0.22, 1.32, 0.36, 1);
-      --spring-soft: cubic-bezier(0.2, 1.16, 0.34, 1);
+      --blur-header: 14px;
+      --blur-card: 12px;
+      --blur-menu: 14px;
+
+      --spring: cubic-bezier(0.22, 1.3, 0.36, 1);
+      --spring-soft: cubic-bezier(0.2, 1.15, 0.34, 1);
       --glide: cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    /* Giảm tải blur cho thiết bị cấu hình thấp nhưng vẫn giữ nguyên độ trong suốt kính */
-    html.low-power-gpu {
-      --glass-blur: 6px;
+    /* Chế độ tối ưu tự động cho máy yếu: giữ nguyên vẻ trong suốt lộng lẫy nhưng bỏ blur nặng ở thẻ lớn để đạt 60fps */
+    html.fluent-lite {
+      --blur-header: 8px;
+      --blur-card: 0px;
+      --blur-menu: 8px;
     }
 
     *,
@@ -67,7 +72,7 @@
     }
 
     /* =====================================================================
-       1. TRƯỜNG CỰC QUANG SIÊU NHẸ (GPU COMPOSITOR ONLY — CONTAIN: STRICT)
+       1. TRƯỜNG ÁNH SÁNG CỰC QUANG PHÍA SAU KÍNH (CONTAIN: STRICT — ZERO LAG)
        ===================================================================== */
     .aurora-stage {
       position: fixed;
@@ -77,10 +82,10 @@
       pointer-events: none;
       contain: strict;
       background:
-        radial-gradient(120% 80% at 14% 10%, rgba(93, 52, 208, 0.56) 0%, transparent 56%),
-        radial-gradient(105% 75% at 86% 18%, rgba(255, 0, 110, 0.44) 0%, transparent 54%),
-        radial-gradient(115% 85% at 50% 92%, rgba(0, 240, 255, 0.32) 0%, transparent 58%),
-        linear-gradient(155deg, #050210 0%, #130738 48%, #070316 100%);
+        radial-gradient(115% 80% at 12% 8%, rgba(93, 52, 208, 0.58) 0%, transparent 56%),
+        radial-gradient(100% 75% at 88% 16%, rgba(255, 0, 110, 0.46) 0%, transparent 54%),
+        radial-gradient(110% 85% at 50% 94%, rgba(0, 240, 255, 0.34) 0%, transparent 58%),
+        linear-gradient(155deg, #04010E 0%, #14073D 48%, #070316 100%);
     }
 
     .aurora-orb {
@@ -91,124 +96,141 @@
     }
 
     .aurora-orb--violet {
-      width: min(82vw, 860px);
-      height: min(82vw, 860px);
-      top: -24%;
-      left: -16%;
-      background: radial-gradient(circle, rgba(124, 58, 237, 0.55) 0%, rgba(93, 52, 208, 0.22) 44%, transparent 70%);
-      animation: orbDriftA 18s ease-in-out infinite alternate;
+      width: min(80vw, 820px);
+      height: min(80vw, 820px);
+      top: -22%;
+      left: -15%;
+      background: radial-gradient(circle, rgba(139, 92, 246, 0.56) 0%, rgba(93, 52, 208, 0.22) 45%, transparent 70%);
+      animation: orbFloatOne 20s ease-in-out infinite alternate;
     }
 
     .aurora-orb--magenta {
-      width: min(72vw, 720px);
-      height: min(72vw, 720px);
-      top: 10%;
+      width: min(70vw, 700px);
+      height: min(70vw, 700px);
+      top: 12%;
       right: -18%;
-      background: radial-gradient(circle, rgba(255, 0, 110, 0.48) 0%, rgba(236, 72, 153, 0.18) 45%, transparent 70%);
-      animation: orbDriftB 22s ease-in-out infinite alternate;
+      background: radial-gradient(circle, rgba(255, 0, 110, 0.5) 0%, rgba(236, 72, 153, 0.18) 45%, transparent 70%);
+      animation: orbFloatTwo 24s ease-in-out infinite alternate;
     }
 
     .aurora-orb--cyan {
-      width: min(76vw, 780px);
-      height: min(76vw, 780px);
+      width: min(74vw, 760px);
+      height: min(74vw, 760px);
       bottom: -24%;
       left: 20%;
       background: radial-gradient(circle, rgba(0, 240, 255, 0.42) 0%, rgba(59, 130, 246, 0.16) 46%, transparent 70%);
-      animation: orbDriftC 20s ease-in-out infinite alternate;
+      animation: orbFloatThree 22s ease-in-out infinite alternate;
     }
 
-    @keyframes orbDriftA {
+    html.fluent-lite .aurora-orb {
+      animation: none;
+    }
+
+    @keyframes orbFloatOne {
       0% { transform: translate3d(0, 0, 0) scale(1); }
-      100% { transform: translate3d(6vw, 5vh, 0) scale(1.1); }
+      100% { transform: translate3d(5vw, 4vh, 0) scale(1.08); }
     }
 
-    @keyframes orbDriftB {
-      0% { transform: translate3d(0, 0, 0) scale(1.05); }
-      100% { transform: translate3d(-6vw, 7vh, 0) scale(0.95); }
+    @keyframes orbFloatTwo {
+      0% { transform: translate3d(0, 0, 0) scale(1.04); }
+      100% { transform: translate3d(-5vw, 6vh, 0) scale(0.96); }
     }
 
-    @keyframes orbDriftC {
-      0% { transform: translate3d(0, 0, 0) scale(0.96); }
-      100% { transform: translate3d(5vw, -6vh, 0) scale(1.08); }
+    @keyframes orbFloatThree {
+      0% { transform: translate3d(0, 0, 0) scale(0.97); }
+      100% { transform: translate3d(4vw, -5vh, 0) scale(1.07); }
     }
 
     /* =====================================================================
-       2. LIQUID GLASS TRONG SUỐT PHA LÊ + VỆT SÁNG LƯỚT PURE CSS
+       2. FLUENT LIQUID GLASS UI — VIỀN LĂNG KÍNH BORDER-BOX (KHÔNG MASK NẶNG)
        ===================================================================== */
-    .crystal-glass {
+    .fluent-glass {
       position: relative;
-      isolation: isolate;
       overflow: hidden;
+      border: 1.25px solid transparent;
       background:
+        /* Lớp ánh sáng thủy tinh trong suốt bên trong */
         linear-gradient(
           148deg,
-          rgba(255, 255, 255, 0.19) 0%,
-          rgba(255, 255, 255, 0.05) 38%,
-          rgba(0, 240, 255, 0.05) 72%,
+          rgba(255, 255, 255, 0.2) 0%,
+          rgba(255, 255, 255, 0.05) 36%,
+          rgba(0, 240, 255, 0.06) 72%,
           rgba(255, 255, 255, 0.12) 100%
-        ),
-        rgba(14, 7, 38, 0.28);
-      backdrop-filter: blur(var(--glass-blur)) saturate(145%);
-      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(145%);
+        ) padding-box,
+        linear-gradient(rgba(12, 6, 36, 0.24), rgba(12, 6, 36, 0.24)) padding-box,
+        /* Viền khúc xạ lăng kính Fluent Acrylic quanh cạnh */
+        linear-gradient(
+          132deg,
+          rgba(255, 255, 255, 0.72) 0%,
+          rgba(0, 240, 255, 0.5) 28%,
+          rgba(255, 255, 255, 0.12) 54%,
+          rgba(255, 0, 110, 0.5) 82%,
+          rgba(255, 255, 255, 0.52) 100%
+        ) border-box;
       box-shadow:
-        0 20px 52px rgba(2, 1, 12, 0.42),
-        inset 0 1.5px 0 rgba(255, 255, 255, 0.48),
-        inset 0 -1px 0 rgba(255, 255, 255, 0.14),
-        inset 0 18px 34px -22px rgba(255, 255, 255, 0.34);
+        0 18px 46px rgba(2, 1, 12, 0.38),
+        inset 0 1px 0 rgba(255, 255, 255, 0.42),
+        inset 0 16px 30px -22px rgba(255, 255, 255, 0.36);
     }
 
-    /* Viền khúc xạ lăng kính quanh mép kính */
-    .crystal-glass::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      padding: 1.25px;
-      background: linear-gradient(
-        132deg,
-        rgba(255, 255, 255, 0.72) 0%,
-        rgba(0, 240, 255, 0.45) 28%,
-        rgba(255, 255, 255, 0.1) 54%,
-        rgba(255, 0, 110, 0.45) 82%,
-        rgba(255, 255, 255, 0.5) 100%
-      );
-      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-      -webkit-mask-composite: xor;
-      mask-composite: exclude;
-      pointer-events: none;
-      opacity: 0.78;
-      transition: opacity 0.3s ease;
+    /* Chỉ bật backdrop-filter khi var(--blur-card) > 0 */
+    @supports (backdrop-filter: blur(1px)) {
+      .fluent-glass--blur {
+        backdrop-filter: blur(var(--blur-card)) saturate(145%);
+        -webkit-backdrop-filter: blur(var(--blur-card)) saturate(145%);
+      }
+      html.fluent-lite .fluent-glass--blur {
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        background:
+          linear-gradient(
+            148deg,
+            rgba(255, 255, 255, 0.17) 0%,
+            rgba(255, 255, 255, 0.04) 40%,
+            rgba(0, 240, 255, 0.05) 75%,
+            rgba(255, 255, 255, 0.11) 100%
+          ) padding-box,
+          linear-gradient(rgba(16, 8, 44, 0.52), rgba(12, 6, 34, 0.56)) padding-box,
+          linear-gradient(
+            132deg,
+            rgba(255, 255, 255, 0.72) 0%,
+            rgba(0, 240, 255, 0.5) 28%,
+            rgba(255, 255, 255, 0.12) 54%,
+            rgba(255, 0, 110, 0.5) 82%,
+            rgba(255, 255, 255, 0.52) 100%
+          ) border-box;
+      }
     }
 
-    /* Vệt ánh sáng thủy tinh lướt chéo (chỉ animate transform, cực nhẹ) */
-    .glass-sweep::after {
+    /* Vệt sáng Fluent Sweep chạy bằng transform GPU thuần túy */
+    .fluent-sweep::after {
       content: "";
       position: absolute;
       top: -20%;
       left: 0;
-      width: 46%;
+      width: 44%;
       height: 140%;
       pointer-events: none;
       background: linear-gradient(
         105deg,
         transparent 0%,
-        rgba(255, 255, 255, 0.04) 35%,
-        rgba(255, 255, 255, 0.22) 50%,
-        rgba(255, 255, 255, 0.04) 65%,
+        rgba(255, 255, 255, 0.04) 34%,
+        rgba(255, 255, 255, 0.24) 50%,
+        rgba(255, 255, 255, 0.04) 66%,
         transparent 100%
       );
-      transform: translate3d(-160%, 0, 0) skewX(-18deg);
-      transition: transform 0.75s var(--glide);
+      transform: translate3d(-170%, 0, 0) skewX(-18deg);
+      transition: transform 0.72s var(--glide);
     }
 
     @media (hover: hover) {
-      .glass-sweep:hover::after {
-        transform: translate3d(320%, 0, 0) skewX(-18deg);
+      .fluent-sweep:hover::after {
+        transform: translate3d(330%, 0, 0) skewX(-18deg);
       }
     }
 
     /* =====================================================================
-       3. HEADER LIQUID GLASS — GÓC PHẢI: ZALO HỖ TRỢ 1 & ZALO HỖ TRỢ 2
+       3. HEADER FLUENT GLASS — GÓC PHẢI: ZALO DEV 1 & ZALO DEV 2
        ===================================================================== */
     .site-header {
       position: sticky;
@@ -226,11 +248,13 @@
       gap: 10px;
       padding: 8px 10px 8px 14px;
       border-radius: 999px;
-      animation: navDropIn 0.75s var(--spring) both;
+      backdrop-filter: blur(var(--blur-header)) saturate(145%);
+      -webkit-backdrop-filter: blur(var(--blur-header)) saturate(145%);
+      animation: navDropIn 0.72s var(--spring) both;
     }
 
     @keyframes navDropIn {
-      0% { opacity: 0; transform: translate3d(0, -22px, 0) scale(0.97); }
+      0% { opacity: 0; transform: translate3d(0, -20px, 0) scale(0.97); }
       100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
     }
 
@@ -240,8 +264,6 @@
       gap: 10px;
       text-decoration: none;
       min-width: 0;
-      position: relative;
-      z-index: 1;
     }
 
     .brand-mark {
@@ -251,9 +273,9 @@
       border-radius: 12px;
       display: grid;
       place-items: center;
-      background: linear-gradient(135deg, rgba(0, 240, 255, 0.72), rgba(93, 52, 208, 0.82), rgba(255, 0, 110, 0.78));
+      background: linear-gradient(135deg, rgba(0, 240, 255, 0.76), rgba(93, 52, 208, 0.84), rgba(255, 0, 110, 0.8));
       box-shadow:
-        inset 0 1.5px 0 rgba(255, 255, 255, 0.6),
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.62),
         0 0 20px rgba(0, 240, 255, 0.42);
     }
 
@@ -271,8 +293,6 @@
       align-items: center;
       gap: 8px;
       flex-shrink: 0;
-      position: relative;
-      z-index: 1;
     }
 
     .zalo-pill {
@@ -288,22 +308,20 @@
       white-space: nowrap;
       position: relative;
       overflow: hidden;
-      transition: transform 0.34s var(--spring), opacity 0.25s ease;
+      transition: transform 0.34s var(--spring);
     }
 
     .zalo-pill--one {
-      background: linear-gradient(135deg, rgba(0, 240, 255, 0.32), rgba(59, 130, 246, 0.42));
+      background: linear-gradient(135deg, rgba(0, 240, 255, 0.34), rgba(59, 130, 246, 0.44));
       box-shadow:
-        inset 0 1.5px 0 rgba(255, 255, 255, 0.56),
-        inset 0 -1px 0 rgba(0, 240, 255, 0.25),
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.58),
         0 6px 18px rgba(0, 240, 255, 0.24);
     }
 
     .zalo-pill--two {
-      background: linear-gradient(135deg, rgba(255, 0, 110, 0.34), rgba(168, 85, 247, 0.44));
+      background: linear-gradient(135deg, rgba(255, 0, 110, 0.36), rgba(168, 85, 247, 0.46));
       box-shadow:
-        inset 0 1.5px 0 rgba(255, 255, 255, 0.56),
-        inset 0 -1px 0 rgba(255, 0, 110, 0.25),
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.58),
         0 6px 18px rgba(255, 0, 110, 0.24);
     }
 
@@ -345,16 +363,16 @@
 
     .hero-stagger {
       opacity: 0;
-      transform: translate3d(0, 24px, 0) scale(0.98);
-      animation: heroGlideUp 0.78s var(--spring-soft) forwards;
+      transform: translate3d(0, 22px, 0) scale(0.98);
+      animation: heroGlideUp 0.74s var(--spring-soft) forwards;
     }
 
-    .hero-stagger--1 { animation-delay: 0.06s; }
-    .hero-stagger--2 { animation-delay: 0.14s; }
-    .hero-stagger--3 { animation-delay: 0.22s; }
+    .hero-stagger--1 { animation-delay: 0.05s; }
+    .hero-stagger--2 { animation-delay: 0.13s; }
+    .hero-stagger--3 { animation-delay: 0.21s; }
 
     @keyframes heroGlideUp {
-      0% { opacity: 0; transform: translate3d(0, 24px, 0) scale(0.975); }
+      0% { opacity: 0; transform: translate3d(0, 22px, 0) scale(0.975); }
       100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
     }
 
@@ -415,7 +433,7 @@
     }
 
     /* =====================================================================
-       5. HAI THẺ KÍNH LỎNG CHỌN Ở TRÊN: MỞ THANH CHỌN NHIỆM VỤ & MUA ACC
+       5. HAI THẺ KÍNH FLUENT CHỌN Ở TRÊN: MỞ THANH CHỌN NHIỆM VỤ & MUA ACC
        ===================================================================== */
     .mode-section {
       padding: clamp(12px, 3vw, 22px) 0 clamp(26px, 5vw, 48px);
@@ -431,7 +449,6 @@
     .mode-card {
       text-align: left;
       width: 100%;
-      border: 0;
       cursor: pointer;
       padding: clamp(22px, 3.2vw, 30px);
       border-radius: 30px;
@@ -439,38 +456,30 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 18px;
-      transition: transform 0.42s var(--spring), background 0.3s ease;
+      transition: transform 0.4s var(--spring);
     }
 
     .mode-card.is-active {
+      border: 1.5px solid transparent;
       background:
         linear-gradient(
           145deg,
           rgba(255, 255, 255, 0.24) 0%,
           rgba(0, 240, 255, 0.1) 46%,
           rgba(255, 0, 110, 0.14) 100%
-        ),
-        rgba(28, 14, 70, 0.36);
+        ) padding-box,
+        linear-gradient(rgba(28, 14, 70, 0.36), rgba(28, 14, 70, 0.36)) padding-box,
+        linear-gradient(132deg, rgba(0, 240, 255, 0.92), rgba(255, 255, 255, 0.65), rgba(255, 0, 110, 0.9)) border-box;
       box-shadow:
-        0 24px 60px rgba(93, 52, 208, 0.3),
-        0 0 32px rgba(0, 240, 255, 0.18),
+        0 22px 54px rgba(93, 52, 208, 0.32),
+        0 0 28px rgba(0, 240, 255, 0.16),
         inset 0 1.5px 0 rgba(255, 255, 255, 0.58),
-        inset 0 -1px 0 rgba(255, 255, 255, 0.16),
-        inset 0 20px 36px -18px rgba(255, 255, 255, 0.34);
-    }
-
-    .mode-card.is-active::before {
-      opacity: 1;
-      padding: 1.75px;
-      background: linear-gradient(132deg, rgba(0, 240, 255, 0.9), rgba(255, 255, 255, 0.6), rgba(255, 0, 110, 0.88));
+        inset 0 18px 34px -20px rgba(255, 255, 255, 0.34);
     }
 
     @media (hover: hover) {
       .mode-card:hover {
         transform: translate3d(0, -4px, 0) scale(1.01);
-      }
-      .mode-card:hover::before {
-        opacity: 0.98;
       }
     }
 
@@ -491,13 +500,13 @@
       border-radius: 999px;
       font-size: 0.78rem;
       font-weight: 700;
-      background: linear-gradient(135deg, rgba(0, 240, 255, 0.25), rgba(59, 130, 246, 0.28));
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42);
+      background: linear-gradient(135deg, rgba(0, 240, 255, 0.26), rgba(59, 130, 246, 0.3));
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.46);
       color: #A5F3FC;
     }
 
     .mode-badge--soon {
-      background: linear-gradient(135deg, rgba(255, 0, 110, 0.28), rgba(168, 85, 247, 0.3));
+      background: linear-gradient(135deg, rgba(255, 0, 110, 0.28), rgba(168, 85, 247, 0.32));
       color: #FBCFE8;
     }
 
@@ -525,18 +534,18 @@
     }
 
     /* =====================================================================
-       6. STUDIO THANH TRỎ CHỌN DỊCH VỤ LIQUID GLASS + KẾT QUẢ GIÁ & 2 ZALO
+       6. STUDIO THANH TRỎ CHỌN DỊCH VỤ + KẾT QUẢ GIÁ & 2 ZALO
        ===================================================================== */
     .panel-view {
       display: none;
-      animation: liquidPanelEnter 0.48s var(--spring) both;
+      animation: fluentPanelEnter 0.45s var(--spring) both;
     }
 
     .panel-view.is-active {
       display: block;
     }
 
-    @keyframes liquidPanelEnter {
+    @keyframes fluentPanelEnter {
       0% { opacity: 0; transform: translate3d(0, 16px, 0) scale(0.98); }
       100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
     }
@@ -548,8 +557,6 @@
 
     .studio-header {
       margin-bottom: 20px;
-      position: relative;
-      z-index: 1;
     }
 
     .studio-title {
@@ -567,12 +574,10 @@
     .service-dropdown {
       position: relative;
       width: 100%;
-      z-index: 2;
     }
 
     .dropdown-trigger {
       width: 100%;
-      border: 0;
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -581,21 +586,27 @@
       padding: 18px 22px;
       border-radius: 22px;
       text-align: left;
+      border: 1.25px solid transparent;
       background:
-        linear-gradient(135deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.05)),
-        rgba(12, 6, 34, 0.36);
+        linear-gradient(135deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.05)) padding-box,
+        linear-gradient(rgba(12, 6, 34, 0.36), rgba(12, 6, 34, 0.36)) padding-box,
+        linear-gradient(130deg, rgba(255, 255, 255, 0.56), rgba(0, 240, 255, 0.36), rgba(255, 0, 110, 0.36)) border-box;
       box-shadow:
-        inset 0 1.5px 0 rgba(255, 255, 255, 0.46),
-        inset 0 -1px 0 rgba(255, 255, 255, 0.12),
-        0 12px 30px rgba(2, 1, 10, 0.36);
-      transition: transform 0.36s var(--spring), box-shadow 0.3s var(--glide);
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.44),
+        0 12px 30px rgba(2, 1, 10, 0.34);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.34s var(--spring);
     }
 
     .service-dropdown.is-open .dropdown-trigger {
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.24), rgba(0, 240, 255, 0.08)) padding-box,
+        linear-gradient(rgba(14, 7, 40, 0.44), rgba(14, 7, 40, 0.44)) padding-box,
+        linear-gradient(130deg, rgba(0, 240, 255, 0.88), rgba(255, 255, 255, 0.6), rgba(255, 0, 110, 0.78)) border-box;
       box-shadow:
-        inset 0 1.5px 0 rgba(255, 255, 255, 0.62),
-        inset 0 0 0 1.5px rgba(0, 240, 255, 0.72),
-        0 0 28px rgba(0, 240, 255, 0.26);
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.6),
+        0 0 26px rgba(0, 240, 255, 0.24);
     }
 
     @media (hover: hover) {
@@ -635,7 +646,7 @@
       height: 22px;
       flex-shrink: 0;
       color: var(--aurora-cyan);
-      transition: transform 0.4s var(--spring);
+      transition: transform 0.38s var(--spring);
     }
 
     .service-dropdown.is-open .dropdown-chevron {
@@ -649,10 +660,10 @@
       margin-top: 0;
       transform: translate3d(0, -8px, 0);
       transition:
-        grid-template-rows 0.4s var(--glide),
-        opacity 0.28s ease,
-        margin-top 0.35s var(--glide),
-        transform 0.4s var(--spring);
+        grid-template-rows 0.38s var(--glide),
+        opacity 0.26s ease,
+        margin-top 0.34s var(--glide),
+        transform 0.38s var(--spring);
     }
 
     .service-dropdown.is-open .dropdown-menu-wrap {
@@ -672,14 +683,15 @@
       -webkit-overflow-scrolling: touch;
       padding: 10px;
       border-radius: 24px;
+      border: 1.25px solid transparent;
       background:
-        linear-gradient(155deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.04)),
-        rgba(12, 6, 36, 0.74);
-      backdrop-filter: blur(var(--glass-blur));
-      -webkit-backdrop-filter: blur(var(--glass-blur));
+        linear-gradient(155deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.04)) padding-box,
+        linear-gradient(rgba(12, 6, 36, 0.78), rgba(12, 6, 36, 0.78)) padding-box,
+        linear-gradient(132deg, rgba(255, 255, 255, 0.56), rgba(0, 240, 255, 0.38), rgba(255, 0, 110, 0.38)) border-box;
+      backdrop-filter: blur(var(--blur-menu));
+      -webkit-backdrop-filter: blur(var(--blur-menu));
       box-shadow:
         inset 0 1.5px 0 rgba(255, 255, 255, 0.4),
-        inset 0 0 0 1px rgba(255, 255, 255, 0.14),
         0 22px 48px rgba(0, 0, 0, 0.5);
       display: flex;
       flex-direction: column;
@@ -698,13 +710,13 @@
       border-radius: 16px;
       text-align: left;
       background: rgba(255, 255, 255, 0.05);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
-      transition: transform 0.32s var(--spring), background 0.22s ease;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09);
+      transition: transform 0.3s var(--spring), background 0.2s ease;
     }
 
     @media (hover: hover) {
       .dropdown-option:hover {
-        background: linear-gradient(120deg, rgba(93, 52, 208, 0.42), rgba(0, 240, 255, 0.18));
+        background: linear-gradient(120deg, rgba(93, 52, 208, 0.44), rgba(0, 240, 255, 0.18));
         transform: translate3d(5px, 0, 0);
       }
     }
@@ -714,7 +726,7 @@
     }
 
     .dropdown-option.is-chosen {
-      background: linear-gradient(120deg, rgba(93, 52, 208, 0.56), rgba(0, 240, 255, 0.24));
+      background: linear-gradient(120deg, rgba(93, 52, 208, 0.58), rgba(0, 240, 255, 0.24));
       box-shadow:
         inset 0 1.5px 0 rgba(255, 255, 255, 0.48),
         inset 0 0 0 1px rgba(0, 240, 255, 0.54);
@@ -741,26 +753,25 @@
       flex-shrink: 0;
     }
 
-    /* Hộp kết quả Liquid Glass trong suốt nở ra khi chọn dịch vụ */
+    /* Hộp kết quả Fluent Glass trong suốt nở ra khi chọn dịch vụ */
     .selected-result-box {
       display: none;
       margin-top: 22px;
       padding: clamp(20px, 3.2vw, 28px);
       border-radius: 26px;
+      border: 1.25px solid transparent;
       background:
-        linear-gradient(140deg, rgba(255, 255, 255, 0.22) 0%, rgba(0, 240, 255, 0.11) 48%, rgba(255, 0, 110, 0.15) 100%),
-        rgba(24, 12, 58, 0.36);
+        linear-gradient(140deg, rgba(255, 255, 255, 0.22) 0%, rgba(0, 240, 255, 0.11) 48%, rgba(255, 0, 110, 0.15) 100%) padding-box,
+        linear-gradient(rgba(22, 11, 56, 0.34), rgba(22, 11, 56, 0.34)) padding-box,
+        linear-gradient(132deg, rgba(0, 240, 255, 0.78), rgba(255, 255, 255, 0.54), rgba(255, 0, 110, 0.78)) border-box;
       box-shadow:
         inset 0 1.5px 0 rgba(255, 255, 255, 0.54),
-        inset 0 -1px 0 rgba(255, 255, 255, 0.14),
-        0 20px 46px rgba(4, 2, 16, 0.38);
-      position: relative;
-      z-index: 1;
+        0 18px 44px rgba(4, 2, 16, 0.36);
     }
 
     .selected-result-box.is-shown {
       display: block;
-      animation: resultBloom 0.46s var(--spring) both;
+      animation: resultBloom 0.44s var(--spring) both;
     }
 
     @keyframes resultBloom {
@@ -796,12 +807,11 @@
     .result-price-wrap {
       padding: 13px 20px;
       border-radius: 18px;
+      border: 1px solid rgba(0, 240, 255, 0.42);
       background:
         linear-gradient(145deg, rgba(255, 255, 255, 0.16), rgba(0, 240, 255, 0.08)),
-        rgba(8, 4, 22, 0.42);
-      box-shadow:
-        inset 0 1.5px 0 rgba(255, 255, 255, 0.42),
-        inset 0 0 0 1px rgba(0, 240, 255, 0.42);
+        rgba(8, 4, 22, 0.4);
+      box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.44);
       text-align: right;
     }
 
@@ -857,20 +867,20 @@
       color: #FFFFFF;
       position: relative;
       overflow: hidden;
-      transition: transform 0.36s var(--spring);
+      transition: transform 0.34s var(--spring);
     }
 
     .btn-dev--1 {
-      background: linear-gradient(135deg, rgba(0, 210, 255, 0.56), rgba(59, 130, 246, 0.72));
+      background: linear-gradient(135deg, rgba(0, 210, 255, 0.58), rgba(59, 130, 246, 0.74));
       box-shadow:
-        inset 0 1.5px 0 rgba(255, 255, 255, 0.56),
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.58),
         0 10px 24px rgba(59, 130, 246, 0.34);
     }
 
     .btn-dev--2 {
-      background: linear-gradient(135deg, rgba(255, 0, 110, 0.58), rgba(147, 51, 234, 0.72));
+      background: linear-gradient(135deg, rgba(255, 0, 110, 0.6), rgba(147, 51, 234, 0.74));
       box-shadow:
-        inset 0 1.5px 0 rgba(255, 255, 255, 0.56),
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.58),
         0 10px 24px rgba(255, 0, 110, 0.34);
     }
 
@@ -887,8 +897,8 @@
       font-weight: 600;
       color: var(--text-primary);
       background: linear-gradient(135deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.06));
-      box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.36);
-      transition: transform 0.34s var(--spring), background 0.25s ease;
+      box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.38);
+      transition: transform 0.32s var(--spring);
     }
 
     @media (hover: hover) {
@@ -949,9 +959,9 @@
       overflow: hidden;
       background: linear-gradient(125deg, var(--aurora-violet), var(--aurora-magenta), #00C8FF);
       box-shadow:
-        inset 0 1.5px 0 rgba(255, 255, 255, 0.52),
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.54),
         0 14px 34px rgba(93, 52, 208, 0.42);
-      transition: transform 0.36s var(--spring);
+      transition: transform 0.34s var(--spring);
     }
 
     @media (hover: hover) {
@@ -965,7 +975,7 @@
     }
 
     /* =====================================================================
-       8. CUỐI TRANG — LUẬT KHI CÀY THUÊ LIQUID GLASS
+       8. CUỐI TRANG — LUẬT KHI CÀY THUÊ FLUENT GLASS
        ===================================================================== */
     .rules-section {
       padding: clamp(20px, 4vw, 44px) 0 clamp(44px, 7vw, 72px);
@@ -995,8 +1005,6 @@
       display: grid;
       gap: 14px;
       margin-top: 22px;
-      position: relative;
-      z-index: 1;
     }
 
     .rule-item {
@@ -1005,13 +1013,12 @@
       gap: 14px;
       padding: 17px 19px;
       border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
       background:
         linear-gradient(135deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.03)),
-        rgba(12, 6, 32, 0.28);
-      box-shadow:
-        inset 0 1.5px 0 rgba(255, 255, 255, 0.28),
-        inset 0 -1px 0 rgba(255, 255, 255, 0.08);
-      transition: transform 0.34s var(--spring), background 0.25s ease;
+        rgba(12, 6, 32, 0.26);
+      box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.28);
+      transition: transform 0.32s var(--spring), background 0.22s ease;
     }
 
     @media (hover: hover) {
@@ -1019,7 +1026,7 @@
         transform: translate3d(4px, -2px, 0);
         background:
           linear-gradient(135deg, rgba(255, 255, 255, 0.16), rgba(0, 240, 255, 0.06)),
-          rgba(20, 10, 48, 0.42);
+          rgba(20, 10, 48, 0.38);
       }
     }
 
@@ -1053,8 +1060,8 @@
 
     .reveal-item {
       opacity: 0;
-      transform: translate3d(0, 24px, 0) scale(0.98);
-      transition: opacity 0.56s var(--glide), transform 0.68s var(--spring);
+      transform: translate3d(0, 22px, 0) scale(0.98);
+      transition: opacity 0.54s var(--glide), transform 0.66s var(--spring);
     }
 
     .reveal-item.is-visible {
@@ -1087,7 +1094,7 @@
 
     #devtools-guard.is-active {
       display: grid;
-      animation: guardPop 0.32s var(--spring);
+      animation: guardPop 0.3s var(--spring);
     }
 
     @keyframes guardPop {
@@ -1210,7 +1217,7 @@
   <!-- Toàn bộ giao diện đặt trong #app-shell để tách khỏi DOM khi bị soi code / bật F12 -->
   <div id="app-shell">
     <header class="site-header">
-      <div class="header-bar crystal-glass">
+      <div class="header-bar fluent-glass">
         <a href="#top" class="brand">
           <span class="brand-mark" aria-hidden="true">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
@@ -1220,12 +1227,12 @@
           <span class="brand-name" id="brand-name-text">Cày Thuê Blox Fruits</span>
         </a>
 
-        <!-- GÓC PHẢI: ZALO HỖ TRỢ 1 & ZALO HỖ TRỢ 2 -->
+        <!-- GÓC PHẢI: ZALO DEV 1 & ZALO DEV 2 -->
         <!-- Dán link Zalo vào href="..." bên dưới HOẶC điền ở SITE_CONFIG trong phần <script> -->
         <nav class="header-zalo-group" aria-label="Zalo hỗ trợ">
           <a
             id="header-zalo-1"
-            class="zalo-pill zalo-pill--one glass-sweep"
+            class="zalo-pill zalo-pill--one fluent-sweep"
             href="https://zaloapp.com/qr/p/1j3vgsm62rqom"
             target="_blank"
             rel="noopener noreferrer"
@@ -1238,7 +1245,7 @@
 
           <a
             id="header-zalo-2"
-            class="zalo-pill zalo-pill--two glass-sweep"
+            class="zalo-pill zalo-pill--two fluent-sweep"
             href="https://zaloapp.com/qr/p/tmdo55wkhkvz"
             target="_blank"
             rel="noopener noreferrer"
@@ -1256,7 +1263,7 @@
       <section class="hero">
         <div class="container">
           <div class="hero-parallax" id="hero-parallax">
-            <div class="hero-eyebrow crystal-glass hero-stagger hero-stagger--1">
+            <div class="hero-eyebrow fluent-glass fluent-glass--blur hero-stagger hero-stagger--1">
               <span class="hero-pulse" aria-hidden="true"></span>
               <span>Hỗ trợ trực tiếp qua Zalo Dev 1 &amp; Zalo Dev 2</span>
             </div>
@@ -1277,7 +1284,7 @@
       <section class="mode-section" id="chon-muc">
         <div class="container">
           <div class="mode-switcher-grid" role="tablist" aria-label="Chọn dịch vụ chính">
-            <button type="button" class="mode-card crystal-glass glass-sweep is-active" id="tab-open-tasks" role="tab" aria-selected="true">
+            <button type="button" class="mode-card fluent-glass fluent-glass--blur fluent-sweep is-active" id="tab-open-tasks" role="tab" aria-selected="true">
               <div>
                 <div class="mode-card-head">
                   <span class="mode-badge">Đang nhận đơn</span>
@@ -1295,7 +1302,7 @@
               </span>
             </button>
 
-            <button type="button" class="mode-card crystal-glass glass-sweep" id="tab-mua-acc" role="tab" aria-selected="false">
+            <button type="button" class="mode-card fluent-glass fluent-glass--blur fluent-sweep" id="tab-mua-acc" role="tab" aria-selected="false">
               <div>
                 <div class="mode-card-head">
                   <span class="mode-badge mode-badge--soon">Coming soon...</span>
@@ -1314,9 +1321,9 @@
             </button>
           </div>
 
-          <!-- PANEL CHÍNH: THANH TRỎ CHỌN DỊCH VỤ LIQUID GLASS -->
+          <!-- PANEL CHÍNH: THANH TRỎ CHỌN DỊCH VỤ FLUENT GLASS -->
           <div class="panel-view is-active" id="panel-cay-thue">
-            <div class="dropdown-studio crystal-glass" id="dropdown-studio">
+            <div class="dropdown-studio fluent-glass fluent-glass--blur" id="dropdown-studio">
               <div class="studio-header">
                 <h2 class="studio-title">Thanh chọn dịch vụ cày thuê</h2>
                 <p class="studio-sub">
@@ -1327,7 +1334,7 @@
               <div class="service-dropdown" id="service-dropdown">
                 <button
                   type="button"
-                  class="dropdown-trigger glass-sweep"
+                  class="dropdown-trigger fluent-sweep"
                   id="dropdown-trigger"
                   aria-expanded="false"
                   aria-controls="dropdown-list"
@@ -1364,14 +1371,14 @@
                 <div class="dev-contact-row">
                   <span class="dev-contact-label">Liên hệ để được cày thuê:</span>
                   <div class="dev-contact-buttons">
-                    <a id="dev-1-link" class="btn-dev btn-dev--1 glass-sweep" href="#" target="_blank" rel="noopener noreferrer">
+                    <a id="dev-1-link" class="btn-dev btn-dev--1 fluent-sweep" href="#" target="_blank" rel="noopener noreferrer">
                       <svg class="zalo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
                       </svg>
                       <span>Zalo của Dev 1</span>
                     </a>
 
-                    <a id="dev-2-link" class="btn-dev btn-dev--2 glass-sweep" href="#" target="_blank" rel="noopener noreferrer">
+                    <a id="dev-2-link" class="btn-dev btn-dev--2 fluent-sweep" href="#" target="_blank" rel="noopener noreferrer">
                       <svg class="zalo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
                       </svg>
@@ -1389,12 +1396,12 @@
 
           <!-- PANEL MUA ACC (COMING SOON...) -->
           <div class="panel-view" id="panel-mua-acc">
-            <div class="coming-soon-box crystal-glass glass-sweep">
+            <div class="coming-soon-box fluent-glass fluent-glass--blur fluent-sweep">
               <h2 class="coming-soon-title">Coming soon...</h2>
               <p class="coming-soon-desc">
-                Mục Mua acc hiện đang được hoàn thiện và sẽ mở sớm. Trong lúc chờ, bạn có thể quay lại thanh chọn dịch vụ cày thuê hoặc nhắn qua Zalo hỗ trợ 1 và Zalo hỗ trợ 2.
+                Mục Mua acc hiện đang được hoàn thiện và sẽ mở sớm. Trong lúc chờ, bạn có thể quay lại thanh chọn dịch vụ cày thuê hoặc nhắn qua Zalo Dev 1 và Zalo Dev 2.
               </p>
-              <button type="button" class="btn-aurora glass-sweep" id="back-to-boost-btn">
+              <button type="button" class="btn-aurora fluent-sweep" id="back-to-boost-btn">
                 <span>Quay lại mở thanh chọn nhiệm vụ</span>
               </button>
             </div>
@@ -1405,7 +1412,7 @@
       <!-- CUỐI TRANG: LUẬT KHI CÀY THUÊ (TỰ GHI TRONG MẢNG HIRE_RULES Ở SCRIPT) -->
       <section class="rules-section" id="luat-cay-thue">
         <div class="container">
-          <div class="rules-panel crystal-glass reveal-item">
+          <div class="rules-panel fluent-glass fluent-glass--blur reveal-item">
             <h2 class="section-title">Luật khi cày thuê</h2>
             <p class="section-desc">
               Vui lòng đọc kỹ các quy định dưới đây trước khi giao tài khoản và bắt đầu cày thuê.
@@ -1418,14 +1425,14 @@
 
     <footer class="site-footer">
       <div class="container">
-        <p>Liên hệ hỗ trợ trực tiếp qua Zalo hỗ trợ 1 và Zalo hỗ trợ 2 ở thanh trên cùng.</p>
+        <p>Liên hệ hỗ trợ trực tiếp qua Zalo Dev 1 và Zalo Dev 2 ở thanh trên cùng.</p>
       </div>
     </footer>
   </div>
 
   <!-- Màn hình cảnh báo khi bật F12 / DevTools / Soi code -->
   <div id="devtools-guard" role="alertdialog" aria-modal="true" aria-labelledby="guard-title">
-    <div class="guard-card crystal-glass">
+    <div class="guard-card fluent-glass fluent-glass--blur">
       <div class="guard-icon" aria-hidden="true">
         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
           <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
@@ -1438,7 +1445,7 @@
         Nội dung trang đã được tạm ẩn để bảo vệ mã nguồn. Vui lòng đóng F12 / Công cụ cho nhà phát triển để tiếp tục sử dụng trang bình thường.
       </p>
       <p class="guard-status" id="guard-status">Đang tạm ẩn giao diện...</p>
-      <button type="button" class="btn-aurora glass-sweep" id="guard-resume-btn">
+      <button type="button" class="btn-aurora fluent-sweep" id="guard-resume-btn">
         Quay lại trang
       </button>
     </div>
@@ -1448,33 +1455,50 @@
     (() => {
       'use strict';
 
-      // Tối ưu tự động cho thiết bị RAM/CPU thấp để giữ 60fps mượt tuyệt đối
-      const lowMem = typeof navigator.deviceMemory === 'number' && navigator.deviceMemory <= 3;
-      const lowCpu = typeof navigator.hardwareConcurrency === 'number' && navigator.hardwareConcurrency <= 2;
+      // =========================================================================
+      // TỐI ƯU HIỆU NĂNG TỰ ĐỘNG CHO MỌI MÁY MẠNH / YẾU (60/120FPS)
+      // =========================================================================
+      const rootEl = document.documentElement;
+      const lowMem = typeof navigator.deviceMemory === 'number' && navigator.deviceMemory <= 4;
+      const lowCpu = typeof navigator.hardwareConcurrency === 'number' && navigator.hardwareConcurrency <= 4;
       if (lowMem || lowCpu) {
-        document.documentElement.classList.add('low-power-gpu');
+        rootEl.classList.add('fluent-lite');
+      } else {
+        // Đo khung hình thực tế trong ~350ms đầu; nếu máy bị sụt khung hình tự bật chế độ nhẹ
+        let frames = 0;
+        let firstTs = 0;
+        const probeFps = (ts) => {
+          if (!firstTs) firstTs = ts;
+          frames++;
+          const elapsed = ts - firstTs;
+          if (elapsed < 380) {
+            requestAnimationFrame(probeFps);
+            return;
+          }
+          const fps = (frames * 1000) / elapsed;
+          if (fps < 46) {
+            rootEl.classList.add('fluent-lite');
+          }
+        };
+        requestAnimationFrame(probeFps);
       }
 
       // =========================================================================
-      // 1. CẤU HÌNH TÊN SHOP & LINK ZALO (BẠN TỰ ĐIỀN LINK VÀO ĐÂY)
+      // 1. CẤU HÌNH TÊN SHOP & LINK ZALO (GIỮ NGUYÊN THÔNG TIN CỦA BẠN)
       // =========================================================================
       const SITE_CONFIG = {
         brandName: 'Cày Thuê Blox Fruits',
 
-        // Link cho nút "Zalo hỗ trợ 1" ở góc phải trên cùng
-        // Ví dụ: 'https://zalo.me/0912345678'
+        // Link cho nút "Zalo Dev 1" ở góc phải trên cùng
         zaloHoTro1: '',
 
-        // Link cho nút "Zalo hỗ trợ 2" ở góc phải trên cùng
-        // Ví dụ: 'https://zalo.me/0987654321'
+        // Link cho nút "Zalo Dev 2" ở góc phải trên cùng
         zaloHoTro2: '',
 
         // Link cho nút "Zalo của Dev 1" hiện sau khi chọn dịch vụ
-        // Nếu để trống '', hệ thống tự lấy theo zaloHoTro1
         zaloDev1: 'https://zaloapp.com/qr/p/1j3vgsm62rqom',
 
         // Link cho nút "Zalo của Dev 2" hiện sau khi chọn dịch vụ
-        // Nếu để trống '', hệ thống tự lấy theo zaloHoTro2
         zaloDev2: 'https://zaloapp.com/qr/p/tmdo55wkhkvz'
       };
 
@@ -1701,7 +1725,6 @@
         els.resultDesc.textContent = found.desc;
         els.resultPrice.textContent = found.price;
 
-        // Tái kích hoạt animation bằng double-rAF để không gây reflow đồng bộ
         els.selectedResultBox.classList.remove('is-shown');
         requestAnimationFrame(() => {
           requestAnimationFrame(() => {
@@ -1773,19 +1796,19 @@
         items.forEach((el) => observer.observe(el));
       }
 
-      // Parallax cục bộ chỉ tác động trực tiếp lên #hero-parallax (không tính lại style toàn trang)
+      // Parallax cục bộ chỉ chạy trên máy không giảm chuyển động và không vào chế độ lite
       const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (!reducedMotion && els.heroParallax) {
         let ticking = false;
         window.addEventListener(
           'scroll',
           () => {
-            if (ticking) return;
+            if (ticking || rootEl.classList.contains('fluent-lite')) return;
             ticking = true;
             requestAnimationFrame(() => {
               const y = window.scrollY || 0;
-              if (y <= 640) {
-                els.heroParallax.style.transform = `translate3d(0, ${(y * 0.12).toFixed(1)}px, 0)`;
+              if (y <= 620) {
+                els.heroParallax.style.transform = `translate3d(0, ${(y * 0.11).toFixed(1)}px, 0)`;
               }
               ticking = false;
             });
