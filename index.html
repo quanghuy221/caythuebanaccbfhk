@@ -1,0 +1,1955 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#050210" />
+  <title>Dịch Vụ Cày Thuê Blox Fruits</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..900&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-void: #050210;
+      --aurora-violet: #5D34D0;
+      --aurora-magenta: #FF006E;
+      --aurora-cyan: #00F0FF;
+      --aurora-blue: #3B82F6;
+      --aurora-orchid: #A855F7;
+
+      --text-primary: #F8FAFC;
+      --text-secondary: rgba(234, 240, 255, 0.84);
+      --text-muted: rgba(203, 213, 235, 0.64);
+
+      --glass-blur: 14px;
+      --spring: cubic-bezier(0.22, 1.32, 0.36, 1);
+      --spring-soft: cubic-bezier(0.2, 1.16, 0.34, 1);
+      --glide: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Giảm tải blur cho thiết bị cấu hình thấp nhưng vẫn giữ nguyên độ trong suốt kính */
+    html.low-power-gpu {
+      --glass-blur: 6px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-void);
+      color: var(--text-primary);
+      line-height: 1.5;
+      overflow-x: clip;
+      min-height: 100dvh;
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    a,
+    button {
+      font-family: inherit;
+      color: inherit;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* =====================================================================
+       1. TRƯỜNG CỰC QUANG SIÊU NHẸ (GPU COMPOSITOR ONLY — CONTAIN: STRICT)
+       ===================================================================== */
+    .aurora-stage {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none;
+      contain: strict;
+      background:
+        radial-gradient(120% 80% at 14% 10%, rgba(93, 52, 208, 0.56) 0%, transparent 56%),
+        radial-gradient(105% 75% at 86% 18%, rgba(255, 0, 110, 0.44) 0%, transparent 54%),
+        radial-gradient(115% 85% at 50% 92%, rgba(0, 240, 255, 0.32) 0%, transparent 58%),
+        linear-gradient(155deg, #050210 0%, #130738 48%, #070316 100%);
+    }
+
+    .aurora-orb {
+      position: absolute;
+      border-radius: 50%;
+      will-change: transform;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .aurora-orb--violet {
+      width: min(82vw, 860px);
+      height: min(82vw, 860px);
+      top: -24%;
+      left: -16%;
+      background: radial-gradient(circle, rgba(124, 58, 237, 0.55) 0%, rgba(93, 52, 208, 0.22) 44%, transparent 70%);
+      animation: orbDriftA 18s ease-in-out infinite alternate;
+    }
+
+    .aurora-orb--magenta {
+      width: min(72vw, 720px);
+      height: min(72vw, 720px);
+      top: 10%;
+      right: -18%;
+      background: radial-gradient(circle, rgba(255, 0, 110, 0.48) 0%, rgba(236, 72, 153, 0.18) 45%, transparent 70%);
+      animation: orbDriftB 22s ease-in-out infinite alternate;
+    }
+
+    .aurora-orb--cyan {
+      width: min(76vw, 780px);
+      height: min(76vw, 780px);
+      bottom: -24%;
+      left: 20%;
+      background: radial-gradient(circle, rgba(0, 240, 255, 0.42) 0%, rgba(59, 130, 246, 0.16) 46%, transparent 70%);
+      animation: orbDriftC 20s ease-in-out infinite alternate;
+    }
+
+    @keyframes orbDriftA {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(6vw, 5vh, 0) scale(1.1); }
+    }
+
+    @keyframes orbDriftB {
+      0% { transform: translate3d(0, 0, 0) scale(1.05); }
+      100% { transform: translate3d(-6vw, 7vh, 0) scale(0.95); }
+    }
+
+    @keyframes orbDriftC {
+      0% { transform: translate3d(0, 0, 0) scale(0.96); }
+      100% { transform: translate3d(5vw, -6vh, 0) scale(1.08); }
+    }
+
+    /* =====================================================================
+       2. LIQUID GLASS TRONG SUỐT PHA LÊ + VỆT SÁNG LƯỚT PURE CSS
+       ===================================================================== */
+    .crystal-glass {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      background:
+        linear-gradient(
+          148deg,
+          rgba(255, 255, 255, 0.19) 0%,
+          rgba(255, 255, 255, 0.05) 38%,
+          rgba(0, 240, 255, 0.05) 72%,
+          rgba(255, 255, 255, 0.12) 100%
+        ),
+        rgba(14, 7, 38, 0.28);
+      backdrop-filter: blur(var(--glass-blur)) saturate(145%);
+      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(145%);
+      box-shadow:
+        0 20px 52px rgba(2, 1, 12, 0.42),
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.48),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.14),
+        inset 0 18px 34px -22px rgba(255, 255, 255, 0.34);
+    }
+
+    /* Viền khúc xạ lăng kính quanh mép kính */
+    .crystal-glass::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1.25px;
+      background: linear-gradient(
+        132deg,
+        rgba(255, 255, 255, 0.72) 0%,
+        rgba(0, 240, 255, 0.45) 28%,
+        rgba(255, 255, 255, 0.1) 54%,
+        rgba(255, 0, 110, 0.45) 82%,
+        rgba(255, 255, 255, 0.5) 100%
+      );
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+      opacity: 0.78;
+      transition: opacity 0.3s ease;
+    }
+
+    /* Vệt ánh sáng thủy tinh lướt chéo (chỉ animate transform, cực nhẹ) */
+    .glass-sweep::after {
+      content: "";
+      position: absolute;
+      top: -20%;
+      left: 0;
+      width: 46%;
+      height: 140%;
+      pointer-events: none;
+      background: linear-gradient(
+        105deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.04) 35%,
+        rgba(255, 255, 255, 0.22) 50%,
+        rgba(255, 255, 255, 0.04) 65%,
+        transparent 100%
+      );
+      transform: translate3d(-160%, 0, 0) skewX(-18deg);
+      transition: transform 0.75s var(--glide);
+    }
+
+    @media (hover: hover) {
+      .glass-sweep:hover::after {
+        transform: translate3d(320%, 0, 0) skewX(-18deg);
+      }
+    }
+
+    /* =====================================================================
+       3. HEADER LIQUID GLASS — GÓC PHẢI: ZALO HỖ TRỢ 1 & ZALO HỖ TRỢ 2
+       ===================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      padding: max(12px, env(safe-area-inset-top)) clamp(12px, 4vw, 40px) 10px;
+    }
+
+    .header-bar {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 10px 8px 14px;
+      border-radius: 999px;
+      animation: navDropIn 0.75s var(--spring) both;
+    }
+
+    @keyframes navDropIn {
+      0% { opacity: 0; transform: translate3d(0, -22px, 0) scale(0.97); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      min-width: 0;
+      position: relative;
+      z-index: 1;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(0, 240, 255, 0.72), rgba(93, 52, 208, 0.82), rgba(255, 0, 110, 0.78));
+      box-shadow:
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.6),
+        0 0 20px rgba(0, 240, 255, 0.42);
+    }
+
+    .brand-name {
+      font-weight: 800;
+      font-size: clamp(0.86rem, 1.5vw, 1.06rem);
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-zalo-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 1;
+    }
+
+    .zalo-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 15px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.34s var(--spring), opacity 0.25s ease;
+    }
+
+    .zalo-pill--one {
+      background: linear-gradient(135deg, rgba(0, 240, 255, 0.32), rgba(59, 130, 246, 0.42));
+      box-shadow:
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.56),
+        inset 0 -1px 0 rgba(0, 240, 255, 0.25),
+        0 6px 18px rgba(0, 240, 255, 0.24);
+    }
+
+    .zalo-pill--two {
+      background: linear-gradient(135deg, rgba(255, 0, 110, 0.34), rgba(168, 85, 247, 0.44));
+      box-shadow:
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.56),
+        inset 0 -1px 0 rgba(255, 0, 110, 0.25),
+        0 6px 18px rgba(255, 0, 110, 0.24);
+    }
+
+    @media (hover: hover) {
+      .zalo-pill:hover {
+        transform: translate3d(0, -2px, 0) scale(1.04);
+      }
+    }
+
+    .zalo-pill:active {
+      transform: scale(0.94);
+    }
+
+    .zalo-icon {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    /* =====================================================================
+       4. HERO — OVERSIZED AURORA DISPLAY + PARALLAX CỤC BỘ
+       ===================================================================== */
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 clamp(16px, 4vw, 40px);
+    }
+
+    .hero {
+      position: relative;
+      padding: clamp(28px, 5vw, 66px) 0 clamp(20px, 3.5vw, 38px);
+    }
+
+    .hero-parallax {
+      transform: translate3d(0, 0, 0);
+      will-change: transform;
+    }
+
+    .hero-stagger {
+      opacity: 0;
+      transform: translate3d(0, 24px, 0) scale(0.98);
+      animation: heroGlideUp 0.78s var(--spring-soft) forwards;
+    }
+
+    .hero-stagger--1 { animation-delay: 0.06s; }
+    .hero-stagger--2 { animation-delay: 0.14s; }
+    .hero-stagger--3 { animation-delay: 0.22s; }
+
+    @keyframes heroGlideUp {
+      0% { opacity: 0; transform: translate3d(0, 24px, 0) scale(0.975); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: #F8FAFC;
+      margin-bottom: clamp(16px, 3vw, 22px);
+    }
+
+    .hero-pulse {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--aurora-cyan);
+      box-shadow: 0 0 14px var(--aurora-cyan);
+      animation: pulseOrb 2.4s ease-in-out infinite;
+    }
+
+    @keyframes pulseOrb {
+      0%, 100% { transform: scale(1); opacity: 0.85; }
+      50% { transform: scale(1.42); opacity: 1; }
+    }
+
+    .hero-title {
+      font-size: clamp(2.85rem, 13.5vw, 9.4rem);
+      font-weight: 900;
+      line-height: 0.93;
+      letter-spacing: -0.048em;
+      background: linear-gradient(115deg, #FFFFFF 10%, #E0E7FF 38%, #00F0FF 70%, #FF4DA6 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 36px rgba(93, 52, 208, 0.34);
+      margin-bottom: clamp(16px, 3vw, 22px);
+      word-break: break-word;
+    }
+
+    .hero-title-accent {
+      display: block;
+      background: linear-gradient(95deg, var(--aurora-cyan) 0%, #C084FC 48%, var(--aurora-magenta) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 28px rgba(0, 240, 255, 0.42);
+    }
+
+    .hero-lead {
+      max-width: 640px;
+      font-size: clamp(1rem, 2vw, 1.18rem);
+      color: var(--text-secondary);
+      line-height: 1.64;
+    }
+
+    /* =====================================================================
+       5. HAI THẺ KÍNH LỎNG CHỌN Ở TRÊN: MỞ THANH CHỌN NHIỆM VỤ & MUA ACC
+       ===================================================================== */
+    .mode-section {
+      padding: clamp(12px, 3vw, 22px) 0 clamp(26px, 5vw, 48px);
+    }
+
+    .mode-switcher-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+      gap: clamp(14px, 2.2vw, 22px);
+      margin-bottom: clamp(22px, 4vw, 32px);
+    }
+
+    .mode-card {
+      text-align: left;
+      width: 100%;
+      border: 0;
+      cursor: pointer;
+      padding: clamp(22px, 3.2vw, 30px);
+      border-radius: 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      transition: transform 0.42s var(--spring), background 0.3s ease;
+    }
+
+    .mode-card.is-active {
+      background:
+        linear-gradient(
+          145deg,
+          rgba(255, 255, 255, 0.24) 0%,
+          rgba(0, 240, 255, 0.1) 46%,
+          rgba(255, 0, 110, 0.14) 100%
+        ),
+        rgba(28, 14, 70, 0.36);
+      box-shadow:
+        0 24px 60px rgba(93, 52, 208, 0.3),
+        0 0 32px rgba(0, 240, 255, 0.18),
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.58),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.16),
+        inset 0 20px 36px -18px rgba(255, 255, 255, 0.34);
+    }
+
+    .mode-card.is-active::before {
+      opacity: 1;
+      padding: 1.75px;
+      background: linear-gradient(132deg, rgba(0, 240, 255, 0.9), rgba(255, 255, 255, 0.6), rgba(255, 0, 110, 0.88));
+    }
+
+    @media (hover: hover) {
+      .mode-card:hover {
+        transform: translate3d(0, -4px, 0) scale(1.01);
+      }
+      .mode-card:hover::before {
+        opacity: 0.98;
+      }
+    }
+
+    .mode-card:active {
+      transform: scale(0.975);
+    }
+
+    .mode-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      width: 100%;
+    }
+
+    .mode-badge {
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, rgba(0, 240, 255, 0.25), rgba(59, 130, 246, 0.28));
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42);
+      color: #A5F3FC;
+    }
+
+    .mode-badge--soon {
+      background: linear-gradient(135deg, rgba(255, 0, 110, 0.28), rgba(168, 85, 247, 0.3));
+      color: #FBCFE8;
+    }
+
+    .mode-title {
+      font-size: clamp(1.38rem, 2.8vw, 1.82rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 6px;
+    }
+
+    .mode-desc {
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+      line-height: 1.56;
+    }
+
+    .mode-foot {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--aurora-cyan);
+      text-shadow: 0 0 16px rgba(0, 240, 255, 0.36);
+    }
+
+    /* =====================================================================
+       6. STUDIO THANH TRỎ CHỌN DỊCH VỤ LIQUID GLASS + KẾT QUẢ GIÁ & 2 ZALO
+       ===================================================================== */
+    .panel-view {
+      display: none;
+      animation: liquidPanelEnter 0.48s var(--spring) both;
+    }
+
+    .panel-view.is-active {
+      display: block;
+    }
+
+    @keyframes liquidPanelEnter {
+      0% { opacity: 0; transform: translate3d(0, 16px, 0) scale(0.98); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+
+    .dropdown-studio {
+      padding: clamp(22px, 3.8vw, 36px);
+      border-radius: 32px;
+    }
+
+    .studio-header {
+      margin-bottom: 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .studio-title {
+      font-size: clamp(1.38rem, 2.8vw, 1.9rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      margin-bottom: 6px;
+    }
+
+    .studio-sub {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+    }
+
+    .service-dropdown {
+      position: relative;
+      width: 100%;
+      z-index: 2;
+    }
+
+    .dropdown-trigger {
+      width: 100%;
+      border: 0;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 18px 22px;
+      border-radius: 22px;
+      text-align: left;
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.05)),
+        rgba(12, 6, 34, 0.36);
+      box-shadow:
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.46),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.12),
+        0 12px 30px rgba(2, 1, 10, 0.36);
+      transition: transform 0.36s var(--spring), box-shadow 0.3s var(--glide);
+    }
+
+    .service-dropdown.is-open .dropdown-trigger {
+      box-shadow:
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.62),
+        inset 0 0 0 1.5px rgba(0, 240, 255, 0.72),
+        0 0 28px rgba(0, 240, 255, 0.26);
+    }
+
+    @media (hover: hover) {
+      .dropdown-trigger:hover {
+        transform: translate3d(0, -2px, 0);
+      }
+    }
+
+    .dropdown-trigger:active {
+      transform: scale(0.985);
+    }
+
+    .dropdown-trigger-main {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .dropdown-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .dropdown-value {
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .dropdown-chevron {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+      color: var(--aurora-cyan);
+      transition: transform 0.4s var(--spring);
+    }
+
+    .service-dropdown.is-open .dropdown-chevron {
+      transform: rotate(180deg);
+    }
+
+    .dropdown-menu-wrap {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      margin-top: 0;
+      transform: translate3d(0, -8px, 0);
+      transition:
+        grid-template-rows 0.4s var(--glide),
+        opacity 0.28s ease,
+        margin-top 0.35s var(--glide),
+        transform 0.4s var(--spring);
+    }
+
+    .service-dropdown.is-open .dropdown-menu-wrap {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      margin-top: 12px;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .dropdown-menu-inner {
+      overflow: hidden;
+    }
+
+    .dropdown-list {
+      max-height: 360px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 10px;
+      border-radius: 24px;
+      background:
+        linear-gradient(155deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.04)),
+        rgba(12, 6, 36, 0.74);
+      backdrop-filter: blur(var(--glass-blur));
+      -webkit-backdrop-filter: blur(var(--glass-blur));
+      box-shadow:
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.4),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.14),
+        0 22px 48px rgba(0, 0, 0, 0.5);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .dropdown-option {
+      width: 100%;
+      border: 0;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      text-align: left;
+      background: rgba(255, 255, 255, 0.05);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      transition: transform 0.32s var(--spring), background 0.22s ease;
+    }
+
+    @media (hover: hover) {
+      .dropdown-option:hover {
+        background: linear-gradient(120deg, rgba(93, 52, 208, 0.42), rgba(0, 240, 255, 0.18));
+        transform: translate3d(5px, 0, 0);
+      }
+    }
+
+    .dropdown-option:active {
+      transform: scale(0.985);
+    }
+
+    .dropdown-option.is-chosen {
+      background: linear-gradient(120deg, rgba(93, 52, 208, 0.56), rgba(0, 240, 255, 0.24));
+      box-shadow:
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.48),
+        inset 0 0 0 1px rgba(0, 240, 255, 0.54);
+    }
+
+    .dropdown-opt-name {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+
+    .dropdown-opt-desc {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .dropdown-opt-price {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--aurora-cyan);
+      text-shadow: 0 0 14px rgba(0, 240, 255, 0.38);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Hộp kết quả Liquid Glass trong suốt nở ra khi chọn dịch vụ */
+    .selected-result-box {
+      display: none;
+      margin-top: 22px;
+      padding: clamp(20px, 3.2vw, 28px);
+      border-radius: 26px;
+      background:
+        linear-gradient(140deg, rgba(255, 255, 255, 0.22) 0%, rgba(0, 240, 255, 0.11) 48%, rgba(255, 0, 110, 0.15) 100%),
+        rgba(24, 12, 58, 0.36);
+      box-shadow:
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.54),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.14),
+        0 20px 46px rgba(4, 2, 16, 0.38);
+      position: relative;
+      z-index: 1;
+    }
+
+    .selected-result-box.is-shown {
+      display: block;
+      animation: resultBloom 0.46s var(--spring) both;
+    }
+
+    @keyframes resultBloom {
+      0% { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.96); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+
+    .result-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 18px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .result-name {
+      font-size: clamp(1.18rem, 2.5vw, 1.44rem);
+      font-weight: 800;
+      color: #FFFFFF;
+      letter-spacing: -0.02em;
+    }
+
+    .result-desc {
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+      margin-top: 5px;
+      max-width: 620px;
+    }
+
+    .result-price-wrap {
+      padding: 13px 20px;
+      border-radius: 18px;
+      background:
+        linear-gradient(145deg, rgba(255, 255, 255, 0.16), rgba(0, 240, 255, 0.08)),
+        rgba(8, 4, 22, 0.42);
+      box-shadow:
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.42),
+        inset 0 0 0 1px rgba(0, 240, 255, 0.42);
+      text-align: right;
+    }
+
+    .result-price-label {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .result-price {
+      font-size: clamp(1.2rem, 2.5vw, 1.48rem);
+      font-weight: 900;
+      color: var(--aurora-cyan);
+      text-shadow: 0 0 20px rgba(0, 240, 255, 0.52);
+      white-space: nowrap;
+    }
+
+    .dev-contact-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .dev-contact-label {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+
+    .dev-contact-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-dev {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 20px;
+      border-radius: 16px;
+      border: 0;
+      cursor: pointer;
+      text-decoration: none;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.36s var(--spring);
+    }
+
+    .btn-dev--1 {
+      background: linear-gradient(135deg, rgba(0, 210, 255, 0.56), rgba(59, 130, 246, 0.72));
+      box-shadow:
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.56),
+        0 10px 24px rgba(59, 130, 246, 0.34);
+    }
+
+    .btn-dev--2 {
+      background: linear-gradient(135deg, rgba(255, 0, 110, 0.58), rgba(147, 51, 234, 0.72));
+      box-shadow:
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.56),
+        0 10px 24px rgba(255, 0, 110, 0.34);
+    }
+
+    .btn-reselect {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 13px 17px;
+      border-radius: 16px;
+      border: 0;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.06));
+      box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.36);
+      transition: transform 0.34s var(--spring), background 0.25s ease;
+    }
+
+    @media (hover: hover) {
+      .btn-dev:hover,
+      .btn-reselect:hover {
+        transform: translate3d(0, -2px, 0) scale(1.035);
+      }
+    }
+
+    .btn-dev:active,
+    .btn-reselect:active {
+      transform: scale(0.95);
+    }
+
+    /* =====================================================================
+       7. MỤC MUA ACC — COMING SOON...
+       ===================================================================== */
+    .coming-soon-box {
+      padding: clamp(36px, 6vw, 68px) clamp(20px, 4vw, 40px);
+      border-radius: 32px;
+      text-align: center;
+    }
+
+    .coming-soon-title {
+      font-size: clamp(2.1rem, 6.2vw, 4rem);
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      background: linear-gradient(110deg, var(--aurora-cyan), #FFFFFF, var(--aurora-magenta));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 28px rgba(0, 240, 255, 0.38);
+      margin-bottom: 12px;
+    }
+
+    .coming-soon-desc {
+      max-width: 520px;
+      margin: 0 auto 26px;
+      color: var(--text-secondary);
+      font-size: 1rem;
+      line-height: 1.62;
+    }
+
+    .btn-aurora {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 26px;
+      border-radius: 18px;
+      border: 0;
+      cursor: pointer;
+      text-decoration: none;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(125deg, var(--aurora-violet), var(--aurora-magenta), #00C8FF);
+      box-shadow:
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.52),
+        0 14px 34px rgba(93, 52, 208, 0.42);
+      transition: transform 0.36s var(--spring);
+    }
+
+    @media (hover: hover) {
+      .btn-aurora:hover {
+        transform: translate3d(0, -3px, 0) scale(1.03);
+      }
+    }
+
+    .btn-aurora:active {
+      transform: scale(0.96);
+    }
+
+    /* =====================================================================
+       8. CUỐI TRANG — LUẬT KHI CÀY THUÊ LIQUID GLASS
+       ===================================================================== */
+    .rules-section {
+      padding: clamp(20px, 4vw, 44px) 0 clamp(44px, 7vw, 72px);
+    }
+
+    .rules-panel {
+      padding: clamp(22px, 3.8vw, 38px);
+      border-radius: 32px;
+    }
+
+    .section-title {
+      font-size: clamp(1.65rem, 4vw, 2.6rem);
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.08;
+    }
+
+    .section-desc {
+      max-width: 560px;
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+      margin-top: 8px;
+    }
+
+    .rules-list {
+      list-style: none;
+      display: grid;
+      gap: 14px;
+      margin-top: 22px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .rule-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 17px 19px;
+      border-radius: 20px;
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.03)),
+        rgba(12, 6, 32, 0.28);
+      box-shadow:
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.28),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+      transition: transform 0.34s var(--spring), background 0.25s ease;
+    }
+
+    @media (hover: hover) {
+      .rule-item:hover {
+        transform: translate3d(4px, -2px, 0);
+        background:
+          linear-gradient(135deg, rgba(255, 255, 255, 0.16), rgba(0, 240, 255, 0.06)),
+          rgba(20, 10, 48, 0.42);
+      }
+    }
+
+    .rule-index {
+      width: 32px;
+      height: 32px;
+      border-radius: 11px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      font-size: 0.86rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--aurora-violet), var(--aurora-magenta));
+      box-shadow:
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.48),
+        0 0 16px rgba(255, 0, 110, 0.3);
+    }
+
+    .rule-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      margin-bottom: 4px;
+    }
+
+    .rule-body {
+      font-size: 0.93rem;
+      color: var(--text-secondary);
+      line-height: 1.58;
+    }
+
+    .reveal-item {
+      opacity: 0;
+      transform: translate3d(0, 24px, 0) scale(0.98);
+      transition: opacity 0.56s var(--glide), transform 0.68s var(--spring);
+    }
+
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    .site-footer {
+      padding: 16px 0 max(28px, env(safe-area-inset-bottom));
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    /* =====================================================================
+       9. CẢNH BÁO F12 / DEVTOOLS / SOI CODE
+       ===================================================================== */
+    #devtools-guard {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: none;
+      place-items: center;
+      padding: 20px;
+      background:
+        radial-gradient(circle at 30% 25%, rgba(255, 0, 110, 0.36), transparent 55%),
+        radial-gradient(circle at 75% 80%, rgba(93, 52, 208, 0.45), transparent 60%),
+        #05020E;
+    }
+
+    #devtools-guard.is-active {
+      display: grid;
+      animation: guardPop 0.32s var(--spring);
+    }
+
+    @keyframes guardPop {
+      0% { opacity: 0; transform: scale(0.95); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    .guard-card {
+      max-width: 480px;
+      width: 100%;
+      padding: clamp(24px, 5vw, 36px);
+      border-radius: 30px;
+      text-align: center;
+    }
+
+    .guard-icon {
+      width: 60px;
+      height: 60px;
+      margin: 0 auto 18px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      color: #FF4DA6;
+      background: linear-gradient(135deg, rgba(255, 0, 110, 0.28), rgba(93, 52, 208, 0.38));
+      box-shadow:
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.36),
+        0 0 24px rgba(255, 0, 110, 0.36);
+    }
+
+    .guard-title {
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      margin-bottom: 10px;
+    }
+
+    .guard-text {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: 22px;
+    }
+
+    .guard-status {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--aurora-cyan);
+      margin-bottom: 16px;
+    }
+
+    /* Tối ưu màn hình nhỏ điện thoại */
+    @media (max-width: 560px) {
+      .header-bar {
+        padding: 7px 9px;
+        gap: 6px;
+      }
+
+      .brand-mark {
+        width: 28px;
+        height: 28px;
+        border-radius: 9px;
+      }
+
+      .brand-name {
+        font-size: 0.78rem;
+      }
+
+      .header-zalo-group {
+        gap: 5px;
+      }
+
+      .zalo-pill {
+        padding: 7px 10px;
+        font-size: 0.74rem;
+        gap: 4px;
+      }
+
+      .zalo-icon {
+        width: 13px;
+        height: 13px;
+      }
+
+      .result-price-wrap {
+        width: 100%;
+        text-align: left;
+      }
+
+      .dev-contact-buttons {
+        width: 100%;
+      }
+
+      .btn-dev,
+      .btn-reselect {
+        flex: 1 1 auto;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .hero-parallax {
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="aurora-stage" aria-hidden="true">
+    <div class="aurora-orb aurora-orb--violet"></div>
+    <div class="aurora-orb aurora-orb--magenta"></div>
+    <div class="aurora-orb aurora-orb--cyan"></div>
+  </div>
+
+  <!-- Toàn bộ giao diện đặt trong #app-shell để tách khỏi DOM khi bị soi code / bật F12 -->
+  <div id="app-shell">
+    <header class="site-header">
+      <div class="header-bar crystal-glass">
+        <a href="#top" class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+            </svg>
+          </span>
+          <span class="brand-name" id="brand-name-text">Cày Thuê Blox Fruits</span>
+        </a>
+
+        <!-- GÓC PHẢI: ZALO HỖ TRỢ 1 & ZALO HỖ TRỢ 2 -->
+        <!-- Dán link Zalo vào href="..." bên dưới HOẶC điền ở SITE_CONFIG trong phần <script> -->
+        <nav class="header-zalo-group" aria-label="Zalo hỗ trợ">
+          <a
+            id="header-zalo-1"
+            class="zalo-pill zalo-pill--one glass-sweep"
+            href="https://zaloapp.com/qr/p/1j3vgsm62rqom"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg class="zalo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+            </svg>
+            <span>Zalo Dev 1</span>
+          </a>
+
+          <a
+            id="header-zalo-2"
+            class="zalo-pill zalo-pill--two glass-sweep"
+            href="https://zaloapp.com/qr/p/tmdo55wkhkvz"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg class="zalo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+            </svg>
+            <span>Zalo Dev 2</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="container">
+          <div class="hero-parallax" id="hero-parallax">
+            <div class="hero-eyebrow crystal-glass hero-stagger hero-stagger--1">
+              <span class="hero-pulse" aria-hidden="true"></span>
+              <span>Hỗ trợ trực tiếp qua Zalo Dev 1 &amp; Zalo Dev 2</span>
+            </div>
+
+            <h1 class="hero-title hero-stagger hero-stagger--2">
+              BLOX FRUITS
+              <span class="hero-title-accent">CÀY THUÊ</span>
+            </h1>
+
+            <p class="hero-lead hero-stagger hero-stagger--3">
+              Bấm mở thanh chọn nhiệm vụ bên dưới để trỏ danh sách dịch vụ, xem ngay mức giá và liên hệ trực tiếp Zalo của Dev 1 hoặc Dev 2.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHỌN Ở TRÊN: MỞ THANH CHỌN NHIỆM VỤ & MUA ACC (COMING SOON...) -->
+      <section class="mode-section" id="chon-muc">
+        <div class="container">
+          <div class="mode-switcher-grid" role="tablist" aria-label="Chọn dịch vụ chính">
+            <button type="button" class="mode-card crystal-glass glass-sweep is-active" id="tab-open-tasks" role="tab" aria-selected="true">
+              <div>
+                <div class="mode-card-head">
+                  <span class="mode-badge">Đang nhận đơn</span>
+                </div>
+                <h2 class="mode-title" style="margin-top: 14px;">Mở thanh chọn nhiệm vụ</h2>
+                <p class="mode-desc">
+                  Bấm vào để trỏ xuống danh sách dịch vụ cày thuê, xem giá trực tiếp và chọn Zalo liên hệ.
+                </p>
+              </div>
+              <span class="mode-foot">
+                <span>Bấm mở thanh chọn dịch vụ</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9" />
+                </svg>
+              </span>
+            </button>
+
+            <button type="button" class="mode-card crystal-glass glass-sweep" id="tab-mua-acc" role="tab" aria-selected="false">
+              <div>
+                <div class="mode-card-head">
+                  <span class="mode-badge mode-badge--soon">Coming soon...</span>
+                </div>
+                <h2 class="mode-title" style="margin-top: 14px;">Mua acc</h2>
+                <p class="mode-desc">
+                  Gian hàng tài khoản Blox Fruits hiện đang ở trạng thái Coming soon...
+                </p>
+              </div>
+              <span class="mode-foot">
+                <span>Xem trạng thái</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6" />
+                </svg>
+              </span>
+            </button>
+          </div>
+
+          <!-- PANEL CHÍNH: THANH TRỎ CHỌN DỊCH VỤ LIQUID GLASS -->
+          <div class="panel-view is-active" id="panel-cay-thue">
+            <div class="dropdown-studio crystal-glass" id="dropdown-studio">
+              <div class="studio-header">
+                <h2 class="studio-title">Thanh chọn dịch vụ cày thuê</h2>
+                <p class="studio-sub">
+                  Chọn dịch vụ ở thanh trỏ xuống bên dưới để xem giá và liên hệ Zalo của Dev 1 hoặc Dev 2. Bạn có thể chọn lại dịch vụ khác bất cứ lúc nào.
+                </p>
+              </div>
+
+              <div class="service-dropdown" id="service-dropdown">
+                <button
+                  type="button"
+                  class="dropdown-trigger glass-sweep"
+                  id="dropdown-trigger"
+                  aria-expanded="false"
+                  aria-controls="dropdown-list"
+                >
+                  <span class="dropdown-trigger-main">
+                    <span class="dropdown-label">Chọn nhiệm vụ / dịch vụ</span>
+                    <span class="dropdown-value" id="dropdown-current-text">Bấm để trỏ xuống chọn dịch vụ...</span>
+                  </span>
+                  <svg class="dropdown-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="6 9 12 15 18 9" />
+                  </svg>
+                </button>
+
+                <div class="dropdown-menu-wrap">
+                  <div class="dropdown-menu-inner">
+                    <div class="dropdown-list" id="dropdown-list" role="listbox" aria-label="Danh sách dịch vụ cày thuê"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Hiện giá + 2 nút Zalo của Dev 1 và Dev 2 ngay khi chọn dịch vụ -->
+              <div class="selected-result-box" id="selected-result-box" aria-live="polite">
+                <div class="result-top">
+                  <div>
+                    <div class="result-name" id="result-name"></div>
+                    <p class="result-desc" id="result-desc"></p>
+                  </div>
+                  <div class="result-price-wrap">
+                    <span class="result-price-label">Giá dịch vụ</span>
+                    <span class="result-price" id="result-price"></span>
+                  </div>
+                </div>
+
+                <div class="dev-contact-row">
+                  <span class="dev-contact-label">Liên hệ để được cày thuê:</span>
+                  <div class="dev-contact-buttons">
+                    <a id="dev-1-link" class="btn-dev btn-dev--1 glass-sweep" href="#" target="_blank" rel="noopener noreferrer">
+                      <svg class="zalo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+                      </svg>
+                      <span>Zalo của Dev 1</span>
+                    </a>
+
+                    <a id="dev-2-link" class="btn-dev btn-dev--2 glass-sweep" href="#" target="_blank" rel="noopener noreferrer">
+                      <svg class="zalo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+                      </svg>
+                      <span>Zalo của Dev 2</span>
+                    </a>
+
+                    <button type="button" class="btn-reselect" id="reselect-btn">
+                      Chọn lại dịch vụ
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANEL MUA ACC (COMING SOON...) -->
+          <div class="panel-view" id="panel-mua-acc">
+            <div class="coming-soon-box crystal-glass glass-sweep">
+              <h2 class="coming-soon-title">Coming soon...</h2>
+              <p class="coming-soon-desc">
+                Mục Mua acc hiện đang được hoàn thiện và sẽ mở sớm. Trong lúc chờ, bạn có thể quay lại thanh chọn dịch vụ cày thuê hoặc nhắn qua Zalo hỗ trợ 1 và Zalo hỗ trợ 2.
+              </p>
+              <button type="button" class="btn-aurora glass-sweep" id="back-to-boost-btn">
+                <span>Quay lại mở thanh chọn nhiệm vụ</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CUỐI TRANG: LUẬT KHI CÀY THUÊ (TỰ GHI TRONG MẢNG HIRE_RULES Ở SCRIPT) -->
+      <section class="rules-section" id="luat-cay-thue">
+        <div class="container">
+          <div class="rules-panel crystal-glass reveal-item">
+            <h2 class="section-title">Luật khi cày thuê</h2>
+            <p class="section-desc">
+              Vui lòng đọc kỹ các quy định dưới đây trước khi giao tài khoản và bắt đầu cày thuê.
+            </p>
+            <ul class="rules-list" id="rules-list"></ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>Liên hệ hỗ trợ trực tiếp qua Zalo hỗ trợ 1 và Zalo hỗ trợ 2 ở thanh trên cùng.</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Màn hình cảnh báo khi bật F12 / DevTools / Soi code -->
+  <div id="devtools-guard" role="alertdialog" aria-modal="true" aria-labelledby="guard-title">
+    <div class="guard-card crystal-glass">
+      <div class="guard-icon" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+          <line x1="12" y1="8" x2="12" y2="12" />
+          <line x1="12" y1="16" x2="12.01" y2="16" />
+        </svg>
+      </div>
+      <h2 class="guard-title" id="guard-title">Đã phát hiện công cụ kiểm tra</h2>
+      <p class="guard-text" id="guard-message">
+        Nội dung trang đã được tạm ẩn để bảo vệ mã nguồn. Vui lòng đóng F12 / Công cụ cho nhà phát triển để tiếp tục sử dụng trang bình thường.
+      </p>
+      <p class="guard-status" id="guard-status">Đang tạm ẩn giao diện...</p>
+      <button type="button" class="btn-aurora glass-sweep" id="guard-resume-btn">
+        Quay lại trang
+      </button>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      // Tối ưu tự động cho thiết bị RAM/CPU thấp để giữ 60fps mượt tuyệt đối
+      const lowMem = typeof navigator.deviceMemory === 'number' && navigator.deviceMemory <= 3;
+      const lowCpu = typeof navigator.hardwareConcurrency === 'number' && navigator.hardwareConcurrency <= 2;
+      if (lowMem || lowCpu) {
+        document.documentElement.classList.add('low-power-gpu');
+      }
+
+      // =========================================================================
+      // 1. CẤU HÌNH TÊN SHOP & LINK ZALO (BẠN TỰ ĐIỀN LINK VÀO ĐÂY)
+      // =========================================================================
+      const SITE_CONFIG = {
+        brandName: 'Cày Thuê Blox Fruits',
+
+        // Link cho nút "Zalo hỗ trợ 1" ở góc phải trên cùng
+        // Ví dụ: 'https://zalo.me/0912345678'
+        zaloHoTro1: '',
+
+        // Link cho nút "Zalo hỗ trợ 2" ở góc phải trên cùng
+        // Ví dụ: 'https://zalo.me/0987654321'
+        zaloHoTro2: '',
+
+        // Link cho nút "Zalo của Dev 1" hiện sau khi chọn dịch vụ
+        // Nếu để trống '', hệ thống tự lấy theo zaloHoTro1
+        zaloDev1: 'https://zaloapp.com/qr/p/1j3vgsm62rqom',
+
+        // Link cho nút "Zalo của Dev 2" hiện sau khi chọn dịch vụ
+        // Nếu để trống '', hệ thống tự lấy theo zaloHoTro2
+        zaloDev2: 'https://zaloapp.com/qr/p/tmdo55wkhkvz'
+      };
+
+      // =========================================================================
+      // 2. DANH SÁCH DỊCH VỤ TRONG THANH TRỎ XUỐNG (BẠN TỰ ĐIỀN GIÁ VÀO ĐÂY)
+      //
+      // HƯỚNG DẪN SỬA & THÊM MỚI:
+      // - id: Mã riêng không trùng nhau
+      // - title: Tên dịch vụ / nhiệm vụ hiện trong thanh trỏ xuống
+      // - desc: Mô tả ngắn hiện khi khách chọn xong dịch vụ đó
+      // - price: ĐIỀN GIÁ CỦA BẠN VÀO ĐÂY (vd: '25.000đ', '50.000đ / lần')
+      //
+      // MẪU THÊM DỊCH VỤ MỚI (copy đoạn dưới, bỏ dấu // đầu dòng):
+      // {
+      //   id: 'ten-ma-moi',
+      //   title: 'Tên nhiệm vụ cày thuê',
+      //   desc: 'Mô tả công việc bạn sẽ làm.',
+      //   price: '50.000đ'
+      // },
+      // =========================================================================
+      const SERVICE_CATALOG = [
+        {
+          id: 'cay-level-sea1-3',
+          title: 'Cày Level (Sea 1 / Sea 2 / Sea 3)',
+          desc: 'Cày cấp theo mốc bạn yêu cầu hoặc cày lên cấp tối đa, qua Sea mới theo tiến độ.',
+          price: '[...]' // -- Ví dụ: '20.000đ / 500 Level'
+        },
+        {
+          id: 'up-toc-v4',
+          title: 'Làm Tộc V2 / V3 / Up Tộc V4',
+          desc: 'Hỗ trợ mở khóa tộc, gạt cần, đi Trial và nâng cấp bánh răng Tộc V4.',
+          price: '[...]' // -- Ví dụ: '50.000đ / 1 Gear'
+        },
+        {
+          id: 'san-kiem-haki',
+          title: 'Lấy Song Kiếm Oden (CDK) / Hồn Lưỡi Hái',
+          desc: 'Làm đủ điều kiện lấy Yama, Tushita và hoàn thành chuỗi nhiệm vụ Song Kiếm.',
+          price: '[...]' // -- Ví dụ: '70.000đ'
+        },
+        {
+          id: 'lay-vo-godhuman',
+          title: 'Cày Võ Godhuman / Sanguine Art',
+          desc: 'Cày đủ điểm thông thạo các thế võ tiền đề và nguyên liệu mở khóa võ.',
+          price: '[...]' // -- Ví dụ: '80.000đ'
+        },
+        {
+          id: 'di-raid-thuc-tinh',
+          title: 'Kéo Raid & Thức Tỉnh Trái Ác Quỷ',
+          desc: 'Kéo Raid thường hoặc Raid đặc biệt (Dough / Phoenix) để lấy Fragment thức tỉnh.',
+          price: '[...]' // -- Ví dụ: '30.000đ / Full chiêu'
+        },
+        {
+          id: 'san-boss-leviathan',
+          title: 'Săn Boss Leviathan / Sea Event',
+          desc: 'Săn tim Leviathan, Terror Shark, Mirage Island và nguyên liệu rèn đồ biển.',
+          price: '[...]' // -- Ví dụ: '45.000đ / lượt'
+        },
+        {
+          id: 'farm-beli-fragment',
+          title: 'Farm Beli & Điểm F (Fragment)',
+          desc: 'Farm số lượng Beli và Fragment theo gói để quay trái, mua vật phẩm hoặc nâng cấp.',
+          price: '[...]' // -- Ví dụ: '25.000đ / 10.000 Fragment'
+        },
+        {
+          id: 'cay-thong-thao',
+          title: 'Cày Thông Thạo (Mastery) Trái / Kiếm / Súng',
+          desc: 'Cày điểm thông thạo để mở toàn bộ kỹ năng cho trái ác quỷ hoặc vũ khí đang dùng.',
+          price: '[...]' // -- Ví dụ: '20.000đ / 300 Mastery'
+        }
+      ];
+
+      // =========================================================================
+      // 3. LUẬT KHI CÀY THUÊ Ở CUỐI TRANG (BẠN TỰ GHI CHI TIẾT VÀO ĐÂY)
+      //
+      // HƯỚNG DẪN TỰ GHI LUẬT:
+      // - Mỗi khối { title: '...', detail: '...' } là 1 điều luật hiện ở cuối trang.
+      // - Sửa chữ bên trong dấu nháy đơn '...' ở title (tiêu đề luật) và detail (nội dung chi tiết).
+      // - Muốn thêm luật mới: copy 1 khối { title: '...', detail: '...' } dán xuống dưới,
+      //   nhớ có dấu phẩy (,) giữa các khối.
+      // - Muốn bớt luật: xóa cả khối đó đi.
+      // =========================================================================
+      const HIRE_RULES = [
+        {
+          title: '[Tự ghi tiêu đề luật số 1]', // -- Sửa tiêu đề luật 1 tại đây
+          detail: '[Tự ghi nội dung chi tiết luật số 1 tại đây — VD: Yêu cầu về tài khoản, mã bảo mật 2 lớp trước khi giao.]'
+        },
+        {
+          title: '[Tự ghi tiêu đề luật số 2]', // -- Sửa tiêu đề luật 2 tại đây
+          detail: '[Tự ghi nội dung chi tiết luật số 2 tại đây — VD: Không tự ý vào game khi Dev đang cày.]'
+        },
+        {
+          title: '[Tự ghi tiêu đề luật số 3]', // -- Sửa tiêu đề luật 3 tại đây
+          detail: '[Tự ghi nội dung chi tiết luật số 3 tại đây — VD: Quy định thanh toán / cọc và kiểm tra đơn.]'
+        },
+        {
+          title: '[Tự ghi tiêu đề luật số 4]', // -- Sửa tiêu đề luật 4 tại đây
+          detail: '[Tự ghi nội dung chi tiết luật số 4 tại đây — VD: Lưu ý đổi mật khẩu sau khi hoàn tất.]'
+        }
+      ];
+
+      const state = {
+        activeMode: 'cay-thue',
+        dropdownSelectedId: null
+      };
+
+      const els = {
+        brandName: document.getElementById('brand-name-text'),
+        headerZalo1: document.getElementById('header-zalo-1'),
+        headerZalo2: document.getElementById('header-zalo-2'),
+        dev1Link: document.getElementById('dev-1-link'),
+        dev2Link: document.getElementById('dev-2-link'),
+
+        heroParallax: document.getElementById('hero-parallax'),
+        tabOpenTasks: document.getElementById('tab-open-tasks'),
+        tabMuaAcc: document.getElementById('tab-mua-acc'),
+        panelCayThue: document.getElementById('panel-cay-thue'),
+        panelMuaAcc: document.getElementById('panel-mua-acc'),
+        backToBoostBtn: document.getElementById('back-to-boost-btn'),
+
+        dropdownStudio: document.getElementById('dropdown-studio'),
+        dropdown: document.getElementById('service-dropdown'),
+        dropdownTrigger: document.getElementById('dropdown-trigger'),
+        dropdownCurrentText: document.getElementById('dropdown-current-text'),
+        dropdownList: document.getElementById('dropdown-list'),
+        selectedResultBox: document.getElementById('selected-result-box'),
+        resultName: document.getElementById('result-name'),
+        resultDesc: document.getElementById('result-desc'),
+        resultPrice: document.getElementById('result-price'),
+        reselectBtn: document.getElementById('reselect-btn'),
+
+        rulesList: document.getElementById('rules-list')
+      };
+
+      function applySiteConfig() {
+        if (SITE_CONFIG.brandName) {
+          els.brandName.textContent = SITE_CONFIG.brandName;
+        }
+        const link1 = SITE_CONFIG.zaloHoTro1.trim() || els.headerZalo1.getAttribute('href');
+        const link2 = SITE_CONFIG.zaloHoTro2.trim() || els.headerZalo2.getAttribute('href');
+        const devLink1 = SITE_CONFIG.zaloDev1.trim() || link1;
+        const devLink2 = SITE_CONFIG.zaloDev2.trim() || link2;
+
+        els.headerZalo1.href = link1;
+        els.headerZalo2.href = link2;
+        els.dev1Link.href = devLink1;
+        els.dev2Link.href = devLink2;
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function setDropdownOpen(open) {
+        els.dropdown.classList.toggle('is-open', open);
+        els.dropdownTrigger.setAttribute('aria-expanded', String(open));
+      }
+
+      function switchMode(mode, autoOpenDropdown = false) {
+        state.activeMode = mode;
+        const isBoost = mode === 'cay-thue';
+
+        els.tabOpenTasks.classList.toggle('is-active', isBoost);
+        els.tabOpenTasks.setAttribute('aria-selected', String(isBoost));
+        els.tabMuaAcc.classList.toggle('is-active', !isBoost);
+        els.tabMuaAcc.setAttribute('aria-selected', String(!isBoost));
+
+        els.panelCayThue.classList.toggle('is-active', isBoost);
+        els.panelMuaAcc.classList.toggle('is-active', !isBoost);
+
+        if (isBoost && autoOpenDropdown) {
+          setDropdownOpen(true);
+          els.dropdownStudio.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      }
+
+      els.tabOpenTasks.addEventListener('click', () => {
+        if (state.activeMode !== 'cay-thue') {
+          switchMode('cay-thue', true);
+        } else {
+          const willOpen = !els.dropdown.classList.contains('is-open');
+          setDropdownOpen(willOpen);
+          if (willOpen) {
+            els.dropdownStudio.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+        }
+      });
+
+      els.tabMuaAcc.addEventListener('click', () => {
+        setDropdownOpen(false);
+        switchMode('mua-acc', false);
+      });
+
+      els.backToBoostBtn.addEventListener('click', () => {
+        switchMode('cay-thue', true);
+      });
+
+      function renderDropdownOptions() {
+        els.dropdownList.innerHTML = SERVICE_CATALOG.map((item) => {
+          const isChosen = state.dropdownSelectedId === item.id;
+          return `
+            <button type="button" class="dropdown-option ${isChosen ? 'is-chosen' : ''}" role="option" aria-selected="${isChosen}" data-dropdown-id="${escapeHtml(item.id)}">
+              <div>
+                <div class="dropdown-opt-name">${escapeHtml(item.title)}</div>
+                <div class="dropdown-opt-desc">${escapeHtml(item.desc)}</div>
+              </div>
+              <span class="dropdown-opt-price">${escapeHtml(item.price)}</span>
+            </button>
+          `;
+        }).join('');
+      }
+
+      function selectDropdownService(id) {
+        const found = SERVICE_CATALOG.find((item) => item.id === id);
+        if (!found) return;
+
+        state.dropdownSelectedId = found.id;
+        els.dropdownCurrentText.textContent = `${found.title} — ${found.price}`;
+        els.resultName.textContent = found.title;
+        els.resultDesc.textContent = found.desc;
+        els.resultPrice.textContent = found.price;
+
+        // Tái kích hoạt animation bằng double-rAF để không gây reflow đồng bộ
+        els.selectedResultBox.classList.remove('is-shown');
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            els.selectedResultBox.classList.add('is-shown');
+          });
+        });
+
+        renderDropdownOptions();
+        setDropdownOpen(false);
+      }
+
+      els.dropdownTrigger.addEventListener('click', () => {
+        const nextState = !els.dropdown.classList.contains('is-open');
+        setDropdownOpen(nextState);
+      });
+
+      els.dropdownList.addEventListener('click', (e) => {
+        const opt = e.target.closest('[data-dropdown-id]');
+        if (!opt) return;
+        selectDropdownService(opt.dataset.dropdownId);
+      });
+
+      els.reselectBtn.addEventListener('click', () => {
+        setDropdownOpen(true);
+        els.dropdownTrigger.focus();
+      });
+
+      document.addEventListener('click', (e) => {
+        const clickedInside =
+          els.dropdown.contains(e.target) ||
+          els.tabOpenTasks.contains(e.target) ||
+          els.reselectBtn.contains(e.target) ||
+          els.backToBoostBtn.contains(e.target);
+
+        if (!clickedInside && els.dropdown.classList.contains('is-open')) {
+          setDropdownOpen(false);
+        }
+      });
+
+      function renderRules() {
+        els.rulesList.innerHTML = HIRE_RULES.map((rule, index) => `
+          <li class="rule-item">
+            <span class="rule-index">${index + 1}</span>
+            <div>
+              <h3 class="rule-title">${escapeHtml(rule.title)}</h3>
+              <p class="rule-body">${escapeHtml(rule.detail)}</p>
+            </div>
+          </li>
+        `).join('');
+      }
+
+      function observeReveals() {
+        const items = document.querySelectorAll('.reveal-item:not(.is-visible)');
+        if (!('IntersectionObserver' in window)) {
+          items.forEach((el) => el.classList.add('is-visible'));
+          return;
+        }
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.08, rootMargin: '0px 0px -20px 0px' }
+        );
+        items.forEach((el) => observer.observe(el));
+      }
+
+      // Parallax cục bộ chỉ tác động trực tiếp lên #hero-parallax (không tính lại style toàn trang)
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!reducedMotion && els.heroParallax) {
+        let ticking = false;
+        window.addEventListener(
+          'scroll',
+          () => {
+            if (ticking) return;
+            ticking = true;
+            requestAnimationFrame(() => {
+              const y = window.scrollY || 0;
+              if (y <= 640) {
+                els.heroParallax.style.transform = `translate3d(0, ${(y * 0.12).toFixed(1)}px, 0)`;
+              }
+              ticking = false;
+            });
+          },
+          { passive: true }
+        );
+      }
+
+      // =========================================================================
+      // BẢO VỆ CHỐNG SOI CODE / BẬT F12 / ẨN ELEMENT & TỰ THẢ RA KHI ĐÓNG
+      // =========================================================================
+      const appShell = document.getElementById('app-shell');
+      const guardEl = document.getElementById('devtools-guard');
+      const guardTitle = document.getElementById('guard-title');
+      const guardMessage = document.getElementById('guard-message');
+      const guardStatus = document.getElementById('guard-status');
+      const guardResumeBtn = document.getElementById('guard-resume-btn');
+
+      let isLocked = false;
+      let lockReason = '';
+      let shortcutAutoReleaseTimer = null;
+      const appParent = appShell.parentNode;
+      const appPlaceholder = document.createComment('protected-view');
+
+      const isDesktopFinePointer =
+        window.matchMedia('(pointer: fine)').matches &&
+        !/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+
+      function detectDockedDevtools() {
+        if (!isDesktopFinePointer) return false;
+        const zoomScale = window.visualViewport ? window.visualViewport.scale : 1;
+        if (Math.abs(zoomScale - 1) > 0.08) return false;
+        return (window.outerWidth - window.innerWidth > 180) || (window.outerHeight - window.innerHeight > 180);
+      }
+
+      function detectTimingDevtools() {
+        if (!isDesktopFinePointer) return false;
+        const start = performance.now();
+        // eslint-disable-next-line no-debugger
+        debugger;
+        return performance.now() - start > 120;
+      }
+
+      function lockPage(reason, title, msg) {
+        lockReason = reason;
+        clearTimeout(shortcutAutoReleaseTimer);
+
+        if (!isLocked) {
+          isLocked = true;
+          if (appShell.parentNode === appParent) {
+            appParent.replaceChild(appPlaceholder, appShell);
+          }
+          guardEl.classList.add('is-active');
+        }
+
+        guardTitle.textContent = title;
+        guardMessage.textContent = msg;
+
+        if (reason === 'devtools') {
+          guardStatus.textContent = 'Đóng F12 / Công cụ kiểm tra, trang sẽ tự mở lại ngay.';
+          guardResumeBtn.style.display = 'none';
+        } else {
+          guardStatus.textContent = 'Trang sẽ tự mở lại sau giây lát hoặc bạn bấm nút bên dưới.';
+          guardResumeBtn.style.display = 'inline-flex';
+          shortcutAutoReleaseTimer = setTimeout(() => {
+            if (!detectDockedDevtools()) {
+              unlockPage();
+            }
+          }, 2600);
+        }
+      }
+
+      function unlockPage() {
+        if (!isLocked) return;
+        if (detectDockedDevtools()) return;
+
+        clearTimeout(shortcutAutoReleaseTimer);
+        isLocked = false;
+        lockReason = '';
+        guardEl.classList.remove('is-active');
+
+        if (appPlaceholder.parentNode === appParent) {
+          appParent.replaceChild(appShell, appPlaceholder);
+        }
+      }
+
+      document.addEventListener('contextmenu', (e) => {
+        e.preventDefault();
+        lockPage(
+          'contextmenu',
+          'Chuột phải đã bị khóa',
+          'Chức năng chuột phải và kiểm tra phần tử tạm thời bị chặn trên trang này.'
+        );
+      });
+
+      document.addEventListener('keydown', (e) => {
+        const key = (e.key || '').toUpperCase();
+        const isCtrlOrCmd = e.ctrlKey || e.metaKey;
+        const isDevShortcut =
+          key === 'F12' ||
+          (isCtrlOrCmd && e.shiftKey && ['I', 'J', 'C', 'K'].includes(key)) ||
+          (e.metaKey && e.altKey && ['I', 'J', 'C', 'U'].includes(key)) ||
+          (isCtrlOrCmd && key === 'U');
+
+        if (isDevShortcut) {
+          e.preventDefault();
+          e.stopPropagation();
+          lockPage(
+            'shortcut',
+            'Phát hiện phím tắt kiểm tra mã nguồn',
+            'Vui lòng không dùng F12 hoặc phím tắt DevTools. Thả ra để tiếp tục sử dụng trang.'
+          );
+        }
+      }, true);
+
+      guardResumeBtn.addEventListener('click', () => {
+        if (detectDockedDevtools() || detectTimingDevtools()) {
+          lockPage(
+            'devtools',
+            'Công cụ phát triển vẫn đang mở',
+            'Bạn hãy đóng cửa sổ F12 / DevTools trước, trang sẽ tự động mở lại.'
+          );
+          return;
+        }
+        unlockPage();
+      });
+
+      if (isDesktopFinePointer) {
+        const checkEnvironment = () => {
+          const docked = detectDockedDevtools();
+          const timed = docked ? true : detectTimingDevtools();
+
+          if (docked || timed) {
+            lockPage(
+              'devtools',
+              'Đã phát hiện công cụ kiểm tra (F12)',
+              'Toàn bộ phần tử trang đã được tạm ẩn. Vui lòng đóng cửa sổ kiểm tra để tiếp tục sử dụng.'
+            );
+          } else if (isLocked && lockReason === 'devtools') {
+            unlockPage();
+          }
+        };
+
+        window.addEventListener('resize', () => {
+          if (detectDockedDevtools()) {
+            lockPage(
+              'devtools',
+              'Đã phát hiện công cụ kiểm tra (F12)',
+              'Toàn bộ phần tử trang đã được tạm ẩn. Vui lòng đóng cửa sổ kiểm tra để tiếp tục sử dụng.'
+            );
+          } else if (isLocked && lockReason === 'devtools') {
+            unlockPage();
+          }
+        });
+
+        setInterval(checkEnvironment, 900);
+      }
+
+      // Khởi tạo
+      applySiteConfig();
+      renderDropdownOptions();
+      renderRules();
+      observeReveals();
+    })();
+  </script>
+</body>
+</html>
